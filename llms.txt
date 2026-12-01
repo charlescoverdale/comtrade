@@ -12,15 +12,15 @@ stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://
 MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
 **comtrade** provides clean, tidy access to international trade data
-from the [United Nations Comtrade](https://comtradeplus.un.org/)
-database directly from R, plus built-in trade analytics (RCA, HHI, trade
-balance, growth rates, concordance).
+from the [United Nations Comtrade](https://comtrade.un.org/) database
+directly from R, plus built-in trade analytics (RCA, HHI, trade balance,
+growth rates, concordance).
 
 ## What is UN Comtrade?
 
-The [United Nations Comtrade](https://comtradeplus.un.org/) database is
-the largest repository of international merchandise trade statistics in
-the world. Over 200 countries and territories report their annual and
+The [United Nations Comtrade](https://comtrade.un.org/) database is the
+largest repository of international merchandise trade statistics in the
+world. Over 200 countries and territories report their annual and
 monthly trade data to the UN Statistics Division, which standardises,
 validates, and publishes it in a consistent format. The database covers
 goods trade from 1962 to the present and services trade from 2000, with
@@ -249,8 +249,8 @@ are instant and don’t touch the API. The cache directory defaults to
 ## Data source
 
 All data comes from the [United Nations
-Comtrade](https://comtradeplus.un.org/) database via the Comtrade Plus
-API. API keys are issued through the [UN Comtrade developer
+Comtrade](https://comtrade.un.org/) database via the Comtrade Plus API.
+API keys are issued through the [UN Comtrade developer
 portal](https://comtradedeveloper.un.org/). This package is not
 affiliated with or endorsed by the United Nations.
 

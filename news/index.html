@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">comtrade</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,7 +33,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="comtrade-development-version">comtrade (development version)<a class="anchor" aria-label="anchor" href="#comtrade-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.1.2" id="comtrade-012">comtrade 0.1.2<a class="anchor" aria-label="anchor" href="#comtrade-012"></a></h2>
 <ul><li>Requests to the Comtrade API now time out instead of hanging. httr2 sets no transfer timeout, so a server that accepted the connection and then stopped sending stalled the session indefinitely. Every request now aborts if the connection takes over 20 seconds to open or the transfer moves under 1 byte per second for 60 seconds, and surfaces as the usual “Failed to connect to the Comtrade API” error. Set <code>options(comtrade.timeout = &lt;seconds&gt;)</code> for a hard cap on the whole request.</li>
 </ul></div>
     <div class="section level2">
