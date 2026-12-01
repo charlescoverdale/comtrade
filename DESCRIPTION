@@ -5,7 +5,7 @@ Authors@R:
     person("Charles", "Coverdale", , "charlesfcoverdale@gmail.com", role = c("aut", "cre"))
 Description: Download and analyse international merchandise and services trade
     data from the United Nations Comtrade database
-    <https://comtradeplus.un.org/>. Retrieve bilateral trade flows, compute
+    <https://comtrade.un.org/>. Retrieve bilateral trade flows, compute
     trade analytics (revealed comparative advantage, trade concentration,
     trade balance), and convert between commodity classifications
     (Harmonised System 'HS', Standard International Trade Classification
