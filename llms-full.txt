@@ -1,8 +1,8 @@
-# comtrade — full API reference
+# comtrade: full API reference
 
 > Download and analyse international merchandise and services trade data from the United Nations Comtrade database.
 
-- Version: 0.1.1
+- Version: 0.1.2
 - Install: `install.packages("comtrade")`
 - CRAN: https://CRAN.R-project.org/package=comtrade
 - GitHub: https://github.com/charlescoverdale/comtrade
@@ -27,8 +27,8 @@ ct_available(reporter, cache = TRUE)
 
 **Arguments**
 
-- `reporter` — Character. Reporter country ISO3 code.
-- `cache` — Logical. Cache results. Default `TRUE`.
+- `reporter`: Character. Reporter country ISO3 code.
+- `cache`: Logical. Cache results. Default `TRUE`.
 
 **Returns**
 
@@ -38,7 +38,8 @@ A data.frame with columns: year, classification, type (C/S), frequency (A/M).
 
 ```r
 op <- options(comtrade.cache_dir = tempdir())
-ct_available("GBR")
+avail <- tryCatch(ct_available("GBR"), error = function(e) NULL)
+if (!is.null(avail)) head(avail)
 options(op)
 ```
 
@@ -64,11 +65,11 @@ ct_balance(
 
 **Arguments**
 
-- `reporter` — Character. Reporter country ISO3 code.
-- `partner` — Character. Partner country code, or `"0"` for World. Default `"0"`.
-- `year` — Integer. Year(s) to query.
-- `commodity` — Character. Commodity code. Default `"TOTAL"`.
-- `cache` — Logical. Default `TRUE`.
+- `reporter`: Character. Reporter country ISO3 code.
+- `partner`: Character. Partner country code, or `"0"` for World. Default `"0"`.
+- `year`: Integer. Year(s) to query.
+- `commodity`: Character. Commodity code. Default `"TOTAL"`.
+- `cache`: Logical. Default `TRUE`.
 
 **Returns**
 
@@ -78,7 +79,13 @@ A data.frame with columns: partner, partner_desc, year, exports, imports, balanc
 
 ```r
 op <- options(comtrade.cache_dir = tempdir())
-ct_balance("GBR", year = 2023)
+
+# The Comtrade API is rate-limited and can return a non-JSON response
+# under load. tryCatch so the example degrades gracefully if that
+# happens during the CRAN check.
+bal <- tryCatch(ct_balance("GBR", year = 2023), error = function(e) NULL)
+if (!is.null(bal)) head(bal)
+
 options(op)
 ```
 
@@ -124,8 +131,8 @@ ct_commodities(query = NULL, level = NULL)
 
 **Arguments**
 
-- `query` — Character. Search term (matched against commodity descriptions) or a partial HS code (e.g., `"27"` for mineral fuels). Default `NULL` (return all).
-- `level` — Integer. HS digit level to return. Currently only level 2 is available from the built-in table. Default `NULL` (all levels).
+- `query`: Character. Search term (matched against commodity descriptions) or a partial HS code (e.g., `"27"` for mineral fuels). Default `NULL` (return all).
+- `level`: Integer. HS digit level to return. Currently only level 2 is available from the built-in table. Default `NULL` (all levels).
 
 **Returns**
 
@@ -160,10 +167,10 @@ ct_compare(reporters, commodity = "TOTAL", year = NULL, cache = TRUE)
 
 **Arguments**
 
-- `reporters` — Character vector. ISO3 codes for countries to compare.
-- `commodity` — Character. Commodity code. Default `"TOTAL"`.
-- `year` — Integer. Year to query.
-- `cache` — Logical. Default `TRUE`.
+- `reporters`: Character vector. ISO3 codes for countries to compare.
+- `commodity`: Character. Commodity code. Default `"TOTAL"`.
+- `year`: Integer. Year to query.
+- `cache`: Logical. Default `TRUE`.
 
 **Returns**
 
@@ -173,7 +180,12 @@ A data.frame with columns: reporter, reporter_desc, exports, imports, balance, r
 
 ```r
 op <- options(comtrade.cache_dir = tempdir())
-ct_compare(c("GBR", "DEU", "FRA"), commodity = "87", year = 2023)
+
+cmp <- tryCatch(ct_compare(c("GBR", "DEU", "FRA"), commodity = "87",
+                           year = 2023),
+                error = function(e) NULL)
+if (!is.null(cmp)) head(cmp)
+
 options(op)
 ```
 
@@ -193,9 +205,9 @@ ct_concordance(code, from = "HS", to = "SITC")
 
 **Arguments**
 
-- `code` — Character. The commodity code(s) to convert.
-- `from` — Character. Source classification: `"HS"`, `"SITC"`, or `"BEC"`.
-- `to` — Character. Target classification: `"HS"`, `"SITC"`, or `"BEC"`.
+- `code`: Character. The commodity code(s) to convert.
+- `from`: Character. Source classification: `"HS"`, `"SITC"`, or `"BEC"`.
+- `to`: Character. Target classification: `"HS"`, `"SITC"`, or `"BEC"`.
 
 **Returns**
 
@@ -234,12 +246,12 @@ ct_growth(
 
 **Arguments**
 
-- `reporter` — Character. Reporter country ISO3 code.
-- `partner` — Character. Partner country code. Default `"0"` (World).
-- `commodity` — Character. Commodity code. Default `"TOTAL"`.
-- `flow` — Character. `"X"` or `"M"`. Default `"X"`.
-- `years` — Integer vector. Years to query (at least 2).
-- `cache` — Logical. Default `TRUE`.
+- `reporter`: Character. Reporter country ISO3 code.
+- `partner`: Character. Partner country code. Default `"0"` (World).
+- `commodity`: Character. Commodity code. Default `"TOTAL"`.
+- `flow`: Character. `"X"` or `"M"`. Default `"X"`.
+- `years`: Integer vector. Years to query (at least 2).
+- `cache`: Logical. Default `TRUE`.
 
 **Returns**
 
@@ -249,7 +261,11 @@ A data.frame with columns: year, value, growth_yoy, growth_cumulative, index_100
 
 ```r
 op <- options(comtrade.cache_dir = tempdir())
-ct_growth("GBR", flow = "X", years = 2018:2023)
+
+g <- tryCatch(ct_growth("GBR", flow = "X", years = 2018:2023),
+              error = function(e) NULL)
+if (!is.null(g)) head(g)
+
 options(op)
 ```
 
@@ -276,12 +292,12 @@ ct_hhi(
 
 **Arguments**
 
-- `reporter` — Character. Reporter country ISO3 code.
-- `flow` — Character. `"X"` or `"M"`. Default `"X"`.
-- `year` — Integer. Year to query.
-- `by` — Character. Concentrate by `"partner"` or `"product"`. Default `"partner"`.
-- `level` — Integer. HS digit level (only used when `by = "product"`). Default 2.
-- `cache` — Logical. Default `TRUE`.
+- `reporter`: Character. Reporter country ISO3 code.
+- `flow`: Character. `"X"` or `"M"`. Default `"X"`.
+- `year`: Integer. Year to query.
+- `by`: Character. Concentrate by `"partner"` or `"product"`. Default `"partner"`.
+- `level`: Integer. HS digit level (only used when `by = "product"`). Default 2.
+- `cache`: Logical. Default `TRUE`.
 
 **Returns**
 
@@ -293,10 +309,12 @@ A data.frame with columns: year, hhi, concentration, n_items, top_item, top_shar
 op <- options(comtrade.cache_dir = tempdir())
 
 # Export partner concentration
-ct_hhi("AUS", flow = "X", year = 2023, by = "partner")
+tryCatch(ct_hhi("AUS", flow = "X", year = 2023, by = "partner"),
+         error = function(e) NULL)
 
 # Export product concentration
-ct_hhi("AUS", flow = "X", year = 2023, by = "product")
+tryCatch(ct_hhi("AUS", flow = "X", year = 2023, by = "product"),
+         error = function(e) NULL)
 
 options(op)
 ```
@@ -317,10 +335,10 @@ ct_rca(reporter, year = NULL, level = 2L, cache = TRUE)
 
 **Arguments**
 
-- `reporter` — Character. Reporter country ISO3 code.
-- `year` — Integer. Year to query.
-- `level` — Integer. HS digit level: 2, 4, or 6. Default 2.
-- `cache` — Logical. Default `TRUE`.
+- `reporter`: Character. Reporter country ISO3 code.
+- `year`: Integer. Year to query.
+- `level`: Integer. HS digit level: 2, 4, or 6. Default 2.
+- `cache`: Logical. Default `TRUE`.
 
 **Returns**
 
@@ -330,9 +348,11 @@ A data.frame with columns: commodity_code, commodity_desc, reporter_value, world
 
 ```r
 op <- options(comtrade.cache_dir = tempdir())
-rca <- ct_rca("AUS", year = 2023)
+
+rca <- tryCatch(ct_rca("AUS", year = 2023), error = function(e) NULL)
 # Products where Australia has comparative advantage
-rca[rca$has_advantage, ]
+if (!is.null(rca)) rca[rca$has_advantage, ]
+
 options(op)
 ```
 
@@ -352,7 +372,7 @@ ct_reporters(cache = TRUE)
 
 **Arguments**
 
-- `cache` — Logical. Cache the reference table locally. Default `TRUE`.
+- `cache`: Logical. Cache the reference table locally. Default `TRUE`.
 
 **Returns**
 
@@ -362,8 +382,11 @@ A data.frame with columns: codeM49 numeric country code (used in API queries) is
 
 ```r
 op <- options(comtrade.cache_dir = tempdir())
-reporters <- ct_reporters()
-head(reporters)
+# The Comtrade API is rate-limited and can return a non-JSON response
+# under load. tryCatch so the example degrades gracefully if that
+# happens during the CRAN check.
+reporters <- tryCatch(ct_reporters(), error = function(e) NULL)
+if (!is.null(reporters)) head(reporters)
 options(op)
 ```
 
@@ -390,12 +413,12 @@ ct_services(
 
 **Arguments**
 
-- `reporter` — Character. Reporter country ISO3 code.
-- `partner` — Character. Partner country code. Default `"0"` (World).
-- `service` — Character. EBOPS service code. Default `"TOTAL"`.
-- `flow` — Character. Trade flow: `"X"` (exports), `"M"` (imports). Can be a vector. Default `c("X", "M")`.
-- `year` — Integer. Year(s) to query (2000-present). Default: most recent available year.
-- `cache` — Logical. Cache results locally. Default `TRUE`.
+- `reporter`: Character. Reporter country ISO3 code.
+- `partner`: Character. Partner country code. Default `"0"` (World).
+- `service`: Character. EBOPS service code. Default `"TOTAL"`.
+- `flow`: Character. Trade flow: `"X"` (exports), `"M"` (imports). Can be a vector. Default `c("X", "M")`.
+- `year`: Integer. Year(s) to query (2000-present). Default: most recent available year.
+- `cache`: Logical. Cache results locally. Default `TRUE`.
 
 **Returns**
 
@@ -407,7 +430,9 @@ A data.frame with columns: reporter, reporter_desc, partner, partner_desc, flow,
 op <- options(comtrade.cache_dir = tempdir())
 
 # UK services exports to the world
-ct_services("GBR", year = 2022, flow = "X")
+srv <- tryCatch(ct_services("GBR", year = 2022, flow = "X"),
+                error = function(e) NULL)
+if (!is.null(srv)) head(srv)
 
 options(op)
 ```
@@ -428,8 +453,8 @@ ct_set_key(key, install = FALSE)
 
 **Arguments**
 
-- `key` — Character. Your Comtrade API subscription key.
-- `install` — Logical. If `TRUE`, also sets the `COMTRADE_API_KEY` environment variable via `Sys.setenv()`, which persists for the current R session. For permanent storage, add `COMTRADE_API_KEY=your-key` to your `.Renviron` file. Default `FALSE`.
+- `key`: Character. Your Comtrade API subscription key.
+- `install`: Logical. If `TRUE`, also sets the `COMTRADE_API_KEY` environment variable via `Sys.setenv()`, which persists for the current R session. For permanent storage, add `COMTRADE_API_KEY=your-key` to your `.Renviron` file. Default `FALSE`.
 
 **Returns**
 
@@ -457,11 +482,11 @@ ct_share(reporter, commodity = "TOTAL", flow = "X", year = NULL, cache = TRUE)
 
 **Arguments**
 
-- `reporter` — Character. Reporter country ISO3 code.
-- `commodity` — Character. Commodity code. Default `"TOTAL"`.
-- `flow` — Character. `"X"` or `"M"`. Default `"X"`.
-- `year` — Integer. Year to query.
-- `cache` — Logical. Default `TRUE`.
+- `reporter`: Character. Reporter country ISO3 code.
+- `commodity`: Character. Commodity code. Default `"TOTAL"`.
+- `flow`: Character. `"X"` or `"M"`. Default `"X"`.
+- `year`: Integer. Year to query.
+- `cache`: Logical. Default `TRUE`.
 
 **Returns**
 
@@ -471,7 +496,11 @@ A data.frame with columns: commodity_code, reporter_value, world_value, share_pc
 
 ```r
 op <- options(comtrade.cache_dir = tempdir())
-ct_share("AUS", commodity = "2601", flow = "X", year = 2023)
+
+sh <- tryCatch(ct_share("AUS", commodity = "2601", flow = "X", year = 2023),
+               error = function(e) NULL)
+if (!is.null(sh)) head(sh)
+
 options(op)
 ```
 
@@ -491,11 +520,11 @@ ct_top_partners(reporter, flow = "X", year = NULL, n = 20L, cache = TRUE)
 
 **Arguments**
 
-- `reporter` — Character. Reporter country ISO3 code.
-- `flow` — Character. `"X"` for exports, `"M"` for imports. Default `"X"`.
-- `year` — Integer. Year to query.
-- `n` — Integer. Number of top partners to return. Default 20.
-- `cache` — Logical. Default `TRUE`.
+- `reporter`: Character. Reporter country ISO3 code.
+- `flow`: Character. `"X"` for exports, `"M"` for imports. Default `"X"`.
+- `year`: Integer. Year to query.
+- `n`: Integer. Number of top partners to return. Default 20.
+- `cache`: Logical. Default `TRUE`.
 
 **Returns**
 
@@ -505,7 +534,11 @@ A data.frame with columns: partner, partner_desc, value, share_pct, rank.
 
 ```r
 op <- options(comtrade.cache_dir = tempdir())
-ct_top_partners("GBR", flow = "X", year = 2023)
+
+top <- tryCatch(ct_top_partners("GBR", flow = "X", year = 2023),
+                error = function(e) NULL)
+if (!is.null(top)) head(top)
+
 options(op)
 ```
 
@@ -532,12 +565,12 @@ ct_top_products(
 
 **Arguments**
 
-- `reporter` — Character. Reporter country ISO3 code.
-- `flow` — Character. `"X"` for exports, `"M"` for imports.
-- `year` — Integer. Year to query.
-- `n` — Integer. Number of top products to return. Default 20.
-- `level` — Integer. HS digit level: 2, 4, or 6. Default 2.
-- `cache` — Logical. Default `TRUE`.
+- `reporter`: Character. Reporter country ISO3 code.
+- `flow`: Character. `"X"` for exports, `"M"` for imports.
+- `year`: Integer. Year to query.
+- `n`: Integer. Number of top products to return. Default 20.
+- `level`: Integer. HS digit level: 2, 4, or 6. Default 2.
+- `cache`: Logical. Default `TRUE`.
 
 **Returns**
 
@@ -547,7 +580,11 @@ A data.frame with columns: commodity_code, commodity_desc, value, share_pct, ran
 
 ```r
 op <- options(comtrade.cache_dir = tempdir())
-ct_top_products("AUS", flow = "X", year = 2023)
+
+top <- tryCatch(ct_top_products("AUS", flow = "X", year = 2023),
+                error = function(e) NULL)
+if (!is.null(top)) head(top)
+
 options(op)
 ```
 
@@ -576,14 +613,14 @@ ct_trade(
 
 **Arguments**
 
-- `reporter` — Character. Reporter country ISO3 code (e.g., `"GBR"`, `"USA"`, `"AUS"`) or numeric M49 code. Use `"all"` for all reporters (limited to 1 per query on the free tier).
-- `partner` — Character. Partner country ISO3 code, or `"0"` / `"W00"` for World (all partners aggregated). Default `"0"` (World).
-- `commodity` — Character. HS commodity code(s). `"TOTAL"` for aggregate trade, `"AG2"` for all 2-digit chapters, or specific codes like `"2709"` (crude petroleum). Default `"TOTAL"`.
-- `flow` — Character. Trade flow: `"X"` (exports), `"M"` (imports), `"RX"` (re-exports), `"RM"` (re-imports). Can be a vector for multiple flows. Default `c("X", "M")`.
-- `year` — Integer. Year(s) to query (1962-present). Can be a vector. Maximum 12-year span per query on the free tier. Default: most recent available year.
-- `frequency` — Character. `"A"` for annual (default), `"M"` for monthly.
-- `classification` — Character. Commodity classification system. Default `"HS"` (latest Harmonized System revision). See `ct_commodities()` for available classifications.
-- `cache` — Logical. Cache results locally for 24 hours. Default `TRUE`.
+- `reporter`: Character. Reporter country ISO3 code (e.g., `"GBR"`, `"USA"`, `"AUS"`) or numeric M49 code. Use `"all"` for all reporters (limited to 1 per query on the free tier).
+- `partner`: Character. Partner country ISO3 code, or `"0"` / `"W00"` for World (all partners aggregated). Default `"0"` (World).
+- `commodity`: Character. HS commodity code(s). `"TOTAL"` for aggregate trade, `"AG2"` for all 2-digit chapters, or specific codes like `"2709"` (crude petroleum). Default `"TOTAL"`.
+- `flow`: Character. Trade flow: `"X"` (exports), `"M"` (imports), `"RX"` (re-exports), `"RM"` (re-imports). Can be a vector for multiple flows. Default `c("X", "M")`.
+- `year`: Integer. Year(s) to query (1962-present). Can be a vector. Maximum 12-year span per query on the free tier. Default: most recent available year.
+- `frequency`: Character. `"A"` for annual (default), `"M"` for monthly.
+- `classification`: Character. Commodity classification system. Default `"HS"` (latest Harmonized System revision). See `ct_commodities()` for available classifications.
+- `cache`: Logical. Cache results locally for 24 hours. Default `TRUE`.
 
 **Returns**
 
@@ -594,15 +631,23 @@ A data.frame with columns: reporterReporter country code reporter_descReporter c
 ```r
 op <- options(comtrade.cache_dir = tempdir())
 
+# The Comtrade API is rate-limited and can return a non-JSON response
+# under load. tryCatch so the examples degrade gracefully if that
+# happens during the CRAN check.
+
 # UK total exports to the world, 2023
-ct_trade("GBR", year = 2023, flow = "X")
+uk <- tryCatch(ct_trade("GBR", year = 2023, flow = "X"),
+               error = function(e) NULL)
+if (!is.null(uk)) head(uk)
 
 # US imports of crude petroleum from Saudi Arabia
-ct_trade("USA", partner = "SAU", commodity = "2709", flow = "M",
-         year = 2020:2023)
+tryCatch(ct_trade("USA", partner = "SAU", commodity = "2709", flow = "M",
+                  year = 2020:2023),
+         error = function(e) NULL)
 
 # Australia's top-level trade with China
-ct_trade("AUS", partner = "CHN", year = 2023)
+tryCatch(ct_trade("AUS", partner = "CHN", year = 2023),
+         error = function(e) NULL)
 
 options(op)
 ```
