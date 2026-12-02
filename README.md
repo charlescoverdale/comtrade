@@ -176,9 +176,9 @@ Results are cached locally after the first download so repeated calls are instan
 | Package | Description |
 |---|---|
 | [`ons`](https://github.com/charlescoverdale/ons) | UK trade flows (goods exports and imports, current account) |
-| [`readoecd`](https://github.com/charlescoverdale/readoecd) | OECD bilateral trade and trade in value added (TiVA) |
+| [`readoecd`](https://github.com/charlescoverdale/readoecd) | OECD international data (current account, GDP) |
 | [`hmrc`](https://github.com/charlescoverdale/hmrc) | UK customs duties and trade tax data |
-| [`ato`](https://github.com/charlescoverdale/ato) | Australian Taxation Office customs and trade data |
+| [`ato`](https://github.com/charlescoverdale/ato) | Australian Taxation Office data (excise clearances, international related-party dealings) |
 | [`readimf`](https://github.com/charlescoverdale/readimf) | IMF Direction of Trade Statistics (bilateral goods trade) |
 
 ## Data source
