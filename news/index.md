@@ -2,6 +2,8 @@
 
 ## comtrade 0.1.2
 
+CRAN release: 2026-12-02
+
 - Requests to the Comtrade API now time out instead of hanging. httr2
   sets no transfer timeout, so a server that accepted the connection and
   then stopped sending stalled the session indefinitely. Every request
