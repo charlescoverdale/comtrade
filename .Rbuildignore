@@ -8,3 +8,4 @@
 ^CRAN-SUBMISSION$
 ^llms.*\.txt$
 ^_pkgdown\.yml$
+^\.[^/]+$
