@@ -2,7 +2,8 @@ Package: comtrade
 Title: Access and Analyse UN Comtrade International Trade Data
 Version: 0.1.2
 Authors@R:
-    person("Charles", "Coverdale", , "charlesfcoverdale@gmail.com", role = c("aut", "cre"))
+    person("Charles", "Coverdale", , "charlesfcoverdale@gmail.com", role = c("aut", "cre"),
+      comment = c(ORCID = "0009-0005-0405-6153"))
 Description: Download and analyse international merchandise and services trade
     data from the United Nations Comtrade database
     <https://comtrade.un.org/>. Retrieve bilateral trade flows, compute
