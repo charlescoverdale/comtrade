@@ -136,7 +136,12 @@ ct_commodities(query = NULL, level = NULL)
 
 **Returns**
 
-A data.frame with columns: codeHS 2-digit chapter code descriptionChapter description levelDigit level (always 2 for built-in table) parentParent code (NA for 2-digit chapters)
+A data.frame with columns:
+
+- `code`: HS 2-digit chapter code
+- `description`: Chapter description
+- `level`: Digit level (always 2 for built-in table)
+- `parent`: Parent code (NA for 2-digit chapters)
 
 **Example**
 
@@ -376,7 +381,12 @@ ct_reporters(cache = TRUE)
 
 **Returns**
 
-A data.frame with columns: codeM49 numeric country code (used in API queries) iso3ISO 3166-1 alpha-3 code (e.g., GBR, USA, AUS) nameCountry name is_groupLogical. TRUE for country groups (e.g., EU, OECD)
+A data.frame with columns:
+
+- `code`: M49 numeric country code (used in API queries)
+- `iso3`: ISO 3166-1 alpha-3 code (e.g., GBR, USA, AUS)
+- `name`: Country name
+- `is_group`: Logical. TRUE for country groups (e.g., EU, OECD)
 
 **Example**
 
@@ -624,7 +634,22 @@ ct_trade(
 
 **Returns**
 
-A data.frame with columns: reporterReporter country code reporter_descReporter country name partnerPartner country code partner_descPartner country name flowTrade flow code (X, M, RX, RM) flow_descTrade flow description commodity_codeCommodity code commodity_descCommodity description yearReference year periodReference period (year or year-month) trade_value_usdTrade value in US dollars net_weight_kgNet weight in kilograms quantityQuantity in supplementary units quantity_unitSupplementary quantity unit
+A data.frame with columns:
+
+- `reporter`: Reporter country code
+- `reporter_desc`: Reporter country name
+- `partner`: Partner country code
+- `partner_desc`: Partner country name
+- `flow`: Trade flow code (X, M, RX, RM)
+- `flow_desc`: Trade flow description
+- `commodity_code`: Commodity code
+- `commodity_desc`: Commodity description
+- `year`: Reference year
+- `period`: Reference period (year or year-month)
+- `trade_value_usd`: Trade value in US dollars
+- `net_weight_kg`: Net weight in kilograms
+- `quantity`: Quantity in supplementary units
+- `quantity_unit`: Supplementary quantity unit
 
 **Example**
 
