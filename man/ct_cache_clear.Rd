@@ -13,9 +13,13 @@ no cache directory existed.
 \description{
 Remove all cached Comtrade API responses from the local cache directory.
 }
+\details{
+In a folder set with \code{options(comtrade.cache_dir = )}, only files that
+comtrade downloaded are deleted. Anything else there is left alone.
+}
 \examples{
 \donttest{
-op <- options(comtrade.cache_dir = tempdir())
+op <- options(comtrade.cache_dir = file.path(tempdir(), "comtrade"))
 ct_cache_clear()
 options(op)
 }

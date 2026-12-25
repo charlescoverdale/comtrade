@@ -1,3 +1,12 @@
+# comtrade (development version)
+
+## Bug fixes
+
+* `ct_cache_clear()` deletes only files that comtrade downloaded. If you had
+  pointed `options(comtrade.cache_dir = )` at a folder that held your own
+  work, it deleted every `.rds` file in it. The default cache folder was
+  never affected.
+
 # comtrade 0.1.2
 
 * Requests to the Comtrade API now time out instead of hanging. httr2 sets no

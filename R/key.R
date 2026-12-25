@@ -37,9 +37,31 @@ ct_set_key <- function(key, install = FALSE) {
   invisible(key)
 }
 
+# The files in the cache folder that this package wrote. The default folder
+# is the package's own. A folder set with options(comtrade.cache_dir = ) may
+# also hold the user's work, so there only files with the names this package
+# gives them count.
+.ct_cache_files <- function(dir) {
+  files <- list.files(dir, full.names = TRUE)
+  own <- tools::R_user_dir("comtrade", "cache")
+  if (normalizePath(dir, mustWork = FALSE) == normalizePath(own, mustWork = FALSE)) {
+    return(files)
+  }
+  pattern <- "^endpoint=.+\\.rds$"
+  files[grepl(pattern, basename(files)) & !dir.exists(files)]
+}
+
+# How many other files and folders are in the cache folder.
+.ct_cache_others <- function(dir) {
+  length(setdiff(list.files(dir), basename(.ct_cache_files(dir))))
+}
+
 #' Clear the Comtrade Cache
 #'
 #' Remove all cached Comtrade API responses from the local cache directory.
+#'
+#' In a folder set with `options(comtrade.cache_dir = )`, only files that
+#' comtrade downloaded are deleted. Anything else there is left alone.
 #'
 #' @return Invisibly returns `TRUE` if the cache was cleared, `FALSE` if
 #'   no cache directory existed.
@@ -48,7 +70,7 @@ ct_set_key <- function(key, install = FALSE) {
 #'
 #' @examples
 #' \donttest{
-#' op <- options(comtrade.cache_dir = tempdir())
+#' op <- options(comtrade.cache_dir = file.path(tempdir(), "comtrade"))
 #' ct_cache_clear()
 #' options(op)
 #' }
@@ -58,12 +80,16 @@ ct_cache_clear <- function() {
     cli::cli_inform("No cache directory found.")
     return(invisible(FALSE))
   }
-  files <- list.files(dir, pattern = "\\.rds$", full.names = TRUE)
+  files <- .ct_cache_files(dir)
+  others <- .ct_cache_others(dir)
   if (length(files) == 0L) {
     cli::cli_inform("Cache directory is already empty.")
     return(invisible(FALSE))
   }
   file.remove(files)
   cli::cli_inform("Cleared {length(files)} cached file{?s}.")
+  if (others > 0L) {
+    cli::cli_inform("Left {others} other file{?s} or folder{?s} there alone.")
+  }
   invisible(TRUE)
 }

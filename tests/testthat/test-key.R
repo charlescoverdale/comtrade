@@ -24,7 +24,7 @@ test_that("ct_set_key with install sets env var", {
 })
 
 test_that("ct_cache_clear works on empty cache", {
-  op <- options(comtrade.cache_dir = tempdir())
+  op <- options(comtrade.cache_dir = tempfile("ct_cache_"))
   on.exit(options(op))
 
   expect_no_error(ct_cache_clear())
