@@ -74,8 +74,11 @@ ct_commodities <- function(query = NULL, level = NULL, classification = "HS") {
 #' @param type `"C"` (goods, the default) or `"S"` (services).
 #' @param frequency `"A"` (annual, the default) or `"M"` (monthly, goods only).
 #' @return A data frame with columns `year`, `period` (year or month, as text),
-#'   `classification` (the edition the country used), `type` and `frequency`,
-#'   latest first.
+#'   `classification`, `type` and `frequency`, latest first. There is a row for
+#'   each classification the UN holds a period in, so most years have several:
+#'   use `unique(x$year)` to list the years. `H0` to `H6` are editions of the
+#'   Harmonised System, `S1` to `S4` revisions of SITC, and `B4` and `B5`
+#'   revisions of the Broad Economic Categories.
 #' @export
 #' @examples
 #' \donttest{

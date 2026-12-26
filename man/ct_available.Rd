@@ -17,8 +17,11 @@ ct_available(reporter, cache = TRUE, type = "C", frequency = "A")
 }
 \value{
 A data frame with columns \code{year}, \code{period} (year or month, as text),
-\code{classification} (the edition the country used), \code{type} and \code{frequency},
-latest first.
+\code{classification}, \code{type} and \code{frequency}, latest first. There is a row for
+each classification the UN holds a period in, so most years have several:
+use \code{unique(x$year)} to list the years. \code{H0} to \code{H6} are editions of the
+Harmonised System, \code{S1} to \code{S4} revisions of SITC, and \code{B4} and \code{B5}
+revisions of the Broad Economic Categories.
 }
 \description{
 The years or months for which a country has data in UN Comtrade.
