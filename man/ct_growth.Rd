@@ -2,7 +2,7 @@
 % Please edit documentation in R/analytics.R
 \name{ct_growth}
 \alias{ct_growth}
-\title{Trade Growth Over Time}
+\title{Growth in trade}
 \usage{
 ct_growth(
   reporter,
@@ -14,33 +14,35 @@ ct_growth(
 )
 }
 \arguments{
-\item{reporter}{Character. Reporter country ISO3 code.}
+\item{reporter}{ISO 3-letter code of the reporting country, such as \code{"GBR"}.}
 
-\item{partner}{Character. Partner country code. Default \code{"0"} (World).}
+\item{partner}{The country traded with. \code{"0"} (the default) is the world.}
 
-\item{commodity}{Character. Commodity code. Default \code{"TOTAL"}.}
+\item{commodity}{One product code. \code{"TOTAL"} (the default) is all goods.}
 
-\item{flow}{Character. \code{"X"} or \code{"M"}. Default \code{"X"}.}
+\item{flow}{\code{"X"} (exports, the default) or \code{"M"} (imports).}
 
-\item{years}{Integer vector. Years to query (at least 2).}
+\item{years}{Two years or more. \code{NULL} (the default) is the last five years
+reported.}
 
-\item{cache}{Logical. Default \code{TRUE}.}
+\item{cache}{If \code{TRUE} (the default), keep the reply for 24 hours.}
 }
 \value{
-A data.frame with columns: year, value, growth_yoy,
-growth_cumulative, index_100.
+A data frame with a row for each year reported and columns \code{year},
+\code{value} (US dollars), \code{growth_yoy} (percent change on the year before,
+missing if that year is), \code{growth_cumulative} (percent change since the first
+year) and \code{index_100} (first year = 100).
 }
 \description{
-Compute year-on-year and cumulative trade growth for a bilateral flow.
+The value of a country's trade by year, with growth. Values are in current US
+dollars, so growth includes changes in prices and exchange rates.
 }
 \examples{
 \donttest{
 op <- options(comtrade.cache_dir = tempdir())
-
-g <- tryCatch(ct_growth("GBR", flow = "X", years = 2018:2023),
-              error = function(e) NULL)
-if (!is.null(g)) head(g)
-
+try({
+  ct_growth("GBR", years = 2019:2023)
+})
 options(op)
 }
 }

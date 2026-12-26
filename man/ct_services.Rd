@@ -2,7 +2,7 @@
 % Please edit documentation in R/trade.R
 \name{ct_services}
 \alias{ct_services}
-\title{Get Services Trade Data}
+\title{Services trade}
 \usage{
 ct_services(
   reporter,
@@ -14,38 +14,46 @@ ct_services(
 )
 }
 \arguments{
-\item{reporter}{Character. Reporter country ISO3 code.}
+\item{reporter}{The country reporting the trade, or several: ISO 3-letter
+codes such as \code{"GBR"}, or the UN's numbers. \code{"all"} for every country.}
 
-\item{partner}{Character. Partner country code. Default \code{"0"} (World).}
+\item{partner}{The country traded with, or several. \code{"0"} (the default) or
+\code{"world"} is the total over all partners. \code{"all"} gives every partner, along
+with a row for the world, so do not add them up.}
 
-\item{service}{Character. EBOPS service code. Default \code{"TOTAL"}.}
+\item{service}{EBOPS codes as text. \code{"TOTAL"} (the default) is all services,
+whichever edition a country uses.}
 
-\item{flow}{Character. Trade flow: \code{"X"} (exports), \code{"M"} (imports).
-Can be a vector. Default \code{c("X", "M")}.}
+\item{flow}{\code{"X"} (exports) or \code{"M"} (imports).}
 
-\item{year}{Integer. Year(s) to query (2000-present). Default: most
-recent available year.}
+\item{year}{Years from 2000. \code{NULL} (the default) is the last year the country
+has reported.}
 
-\item{cache}{Logical. Cache results locally. Default \code{TRUE}.}
+\item{cache}{If \code{TRUE} (the default), keep the reply for 24 hours.}
 }
 \value{
-A data.frame with columns: reporter, reporter_desc, partner,
-partner_desc, flow, flow_desc, service_code, service_desc, year,
-trade_value_usd.
+A data frame with columns \code{reporter}, \code{reporter_desc}, \code{partner},
+\code{partner_desc}, \code{flow}, \code{flow_desc}, \code{service_code}, \code{service_desc}, \code{year},
+\code{trade_value_usd}, \code{reporter_iso} and \code{partner_iso}.
 }
 \description{
-Download international services trade data from the UN Comtrade database
-using the EBOPS (Extended Balance of Payments Services) classification.
+Imports and exports of services from the UN Comtrade database, in the
+Extended Balance of Payments Services classification (EBOPS).
+}
+\details{
+Fewer countries report services than goods, and later: the United Kingdom's
+figures stop in 2019, for example. Codes changed with the 2010 edition of the
+classification, and some countries use a third set of letters, so ask
+\code{\link[=ct_commodities]{ct_commodities()}} with \code{classification = "EBOPS"} and check which code a
+country uses.
 }
 \examples{
 \donttest{
 op <- options(comtrade.cache_dir = tempdir())
-
-# UK services exports to the world
-srv <- tryCatch(ct_services("GBR", year = 2022, flow = "X"),
-                error = function(e) NULL)
-if (!is.null(srv)) head(srv)
-
+try({
+  # German services exports and imports
+  ct_services("DEU", year = 2023)
+})
 options(op)
 }
 }

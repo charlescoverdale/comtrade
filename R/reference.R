@@ -1,245 +1,124 @@
-#' List Reporter Countries
+#' Countries and areas
 #'
-#' Get the list of countries that report trade data to UN Comtrade,
-#' with their ISO3 codes and M49 numeric codes.
+#' The UN's codes for the countries and areas that report trade.
 #'
-#' @param cache Logical. Cache the reference table locally. Default `TRUE`.
+#' The UN uses its own number for some countries: 842 for the United States, 251
+#' for France, 699 for India, 757 for Switzerland and 579 for Norway. The
+#' functions in this package take ISO 3-letter codes and look up the number.
+#' Countries that have split or merged have a code for each period, and the one
+#' for the year asked for is used.
 #'
-#' @return A data.frame with columns:
-#' \describe{
-#'   \item{code}{M49 numeric country code (used in API queries)}
-#'   \item{iso3}{ISO 3166-1 alpha-3 code (e.g., GBR, USA, AUS)}
-#'   \item{name}{Country name}
-#'   \item{is_group}{Logical. TRUE for country groups (e.g., EU, OECD)}
-#' }
-#'
+#' @param cache No longer used. The list comes with the package.
+#' @return A data frame with columns `code` (UN number), `iso3`, `name`,
+#'   `is_group`, and `from` and `to`, the first and last years of a code that is
+#'   limited to a period.
 #' @export
-#'
 #' @examples
-#' \donttest{
-#' op <- options(comtrade.cache_dir = tempdir())
-#' # The Comtrade API is rate-limited and can return a non-JSON response
-#' # under load. tryCatch so the example degrades gracefully if that
-#' # happens during the CRAN check.
-#' reporters <- tryCatch(ct_reporters(), error = function(e) NULL)
-#' if (!is.null(reporters)) head(reporters)
-#' options(op)
-#' }
+#' head(ct_reporters())
+#'
+#' # Germany before and after 1990
+#' subset(ct_reporters(), iso3 == "DEU")
 ct_reporters <- function(cache = TRUE) {
-  cache_key <- "reporters.rds"
-
-  if (cache) {
-    cached <- ct_cache_read(cache_key, max_age = 604800)
-    if (!is.null(cached)) return(cached)
-  }
-
-  body <- ct_request("public/v1/getDA/C/A/HS", params = list(), require_key = FALSE)
-
-  records <- body$data %||% body
-  if (is.null(records) || length(records) == 0L) {
-    cli::cli_abort("Failed to retrieve reporter list from Comtrade.")
-  }
-
-  reporters <- unique(vapply(records, function(x) {
-    as.integer(x$reporterCode %||% NA_integer_)
-  }, integer(1)))
-  reporters <- reporters[!is.na(reporters)]
-
-  out <- data.frame(
-    code = reporters,
-    stringsAsFactors = FALSE
-  )
-
-  ref <- ct_country_ref()
-  out <- merge(out, ref, by = "code", all.x = TRUE, sort = FALSE)
-  out <- out[order(out$name), ]
+  out <- countries[countries$reporter, c("code", "iso3", "name", "is_group", "from", "to")]
   rownames(out) <- NULL
-
-  if (cache) ct_cache_write(cache_key, out)
   out
 }
 
-
-#' Search Commodity Codes
+#' Search product codes
 #'
-#' Search the HS (Harmonized System) commodity classification for codes
-#' matching a keyword or code pattern. Uses a built-in table of 96
-#' two-digit HS chapters with descriptions.
+#' Look for products in the UN's lists, which come with the package.
 #'
-#' @param query Character. Search term (matched against commodity
-#'   descriptions) or a partial HS code (e.g., `"27"` for mineral fuels).
-#'   Default `NULL` (return all).
-#' @param level Integer. HS digit level to return. Currently only level 2
-#'   is available from the built-in table. Default `NULL` (all levels).
-#'
-#' @return A data.frame with columns:
-#' \describe{
-#'   \item{code}{HS 2-digit chapter code}
-#'   \item{description}{Chapter description}
-#'   \item{level}{Digit level (always 2 for built-in table)}
-#'   \item{parent}{Parent code (NA for 2-digit chapters)}
-#' }
-#'
+#' @param query A word or phrase to find in the descriptions, or the first digits
+#'   of a code. `NULL` (the default) returns the whole list.
+#' @param level Digits of the code: `2`, `4` or `6` for the Harmonised System.
+#'   `NULL` (the default) returns all levels.
+#' @param classification `"HS"` (Harmonised System) or `"SITC"`, each with all
+#'   its editions together, `"BEC"` (Revision 4) or `"EBOPS"` (services).
+#' @return A data frame with columns `code`, `description`, `level` (number of
+#'   characters in the code) and `parent`.
 #' @export
-#'
 #' @examples
-#' # Search for petroleum-related codes
-#' ct_commodities("petroleum")
+#' ct_commodities("petroleum", level = 4)
 #'
-#' # List all 2-digit HS chapters
-#' ct_commodities()
+#' # Everything under chapter 26, ores
+#' ct_commodities("26", level = 4)
 #'
-#' # Find codes starting with "27" (mineral fuels)
-#' ct_commodities("27")
-ct_commodities <- function(query = NULL, level = NULL) {
-  # Use built-in concordance table for HS chapter lookup
-  tbl <- ct_concordance_table()
-
-  out <- data.frame(
-    code = tbl$hs_code,
-    description = tbl$hs_desc,
-    level = 2L,
-    parent = NA_character_,
-    stringsAsFactors = FALSE
-  )
-
-  ct_filter_commodities(out, query, level)
+#' ct_commodities("transport", classification = "EBOPS")
+ct_commodities <- function(query = NULL, level = NULL, classification = "HS") {
+  type <- if (is.character(classification) && length(classification) == 1L) toupper(classification) else NA
+  tbl <- switch(type, HS = hs, SITC = sitc, BEC = bec, EBOPS = ebops, NULL)
+  if (is.null(tbl)) {
+    cli::cli_abort("{.arg classification} must be one of {.val {c('HS', 'SITC', 'BEC', 'EBOPS')}}.")
+  }
+  tbl <- tbl[!grepl("X$|^TOTAL$", tbl$code), ]
+  tbl$level <- nchar(tbl$code)
+  if (is.null(tbl$parent)) tbl$parent <- ifelse(tbl$level > 1L, substr(tbl$code, 1L, tbl$level - 1L), NA)
+  tbl <- tbl[c("code", "description", "level", "parent")]
+  if (!is.null(level)) tbl <- tbl[tbl$level %in% level, ]
+  if (!is.null(query)) {
+    if (length(query) != 1L || is.na(query)) cli::cli_abort("{.arg query} must be one word, phrase or code.")
+    query <- trimws(as.character(query))
+    tbl <- tbl[startsWith(tbl$code, toupper(query)) |
+                 grepl(tolower(query), tolower(tbl$description), fixed = TRUE), ]
+  }
+  rownames(tbl) <- NULL
+  tbl
 }
 
-
-#' Check Data Availability
+#' What a country has reported
 #'
-#' Check which years and classifications have data available for a given
-#' reporter country.
+#' The years or months for which a country has data in UN Comtrade.
 #'
-#' @param reporter Character. Reporter country ISO3 code.
-#' @param cache Logical. Cache results. Default `TRUE`.
-#'
-#' @return A data.frame with columns: year, classification, type (C/S),
-#'   frequency (A/M).
-#'
+#' @param reporter ISO 3-letter code of the country, such as `"GBR"`.
+#' @param cache If `TRUE` (the default), keep the reply for a day.
+#' @param type `"C"` (goods, the default) or `"S"` (services).
+#' @param frequency `"A"` (annual, the default) or `"M"` (monthly, goods only).
+#' @return A data frame with columns `year`, `period` (year or month, as text),
+#'   `classification` (the edition the country used), `type` and `frequency`,
+#'   latest first.
 #' @export
-#'
 #' @examples
 #' \donttest{
 #' op <- options(comtrade.cache_dir = tempdir())
-#' avail <- tryCatch(ct_available("GBR"), error = function(e) NULL)
-#' if (!is.null(avail)) head(avail)
+#' try({
+#'   head(ct_available("GBR"))
+#' })
 #' options(op)
 #' }
-ct_available <- function(reporter, cache = TRUE) {
-  if (missing(reporter)) {
-    cli::cli_abort("{.arg reporter} is required.")
+ct_available <- function(reporter, cache = TRUE, type = "C", frequency = "A") {
+  if (missing(reporter)) cli::cli_abort("{.arg reporter} is required, such as {.val GBR}.")
+  if (!identical(type, "C") && !identical(type, "S")) {
+    cli::cli_abort("{.arg type} must be {.val C} (goods) or {.val S} (services).")
   }
-
-  code <- ct_resolve_country(reporter)
-  cache_key <- ct_cache_key(endpoint = "available", reporter = code)
-
-  if (cache) {
-    cached <- ct_cache_read(cache_key, max_age = 604800)
-    if (!is.null(cached)) return(cached)
-  }
-
-  body <- ct_request(
-    "public/v1/getDA/C/A/HS",
-    params = list(reporterCode = code),
-    require_key = FALSE
-  )
-
-  records <- body$data %||% body
-  if (is.null(records) || length(records) == 0L) {
-    return(data.frame(
-      year = integer(0),
-      classification = character(0),
-      type = character(0),
-      frequency = character(0),
-      stringsAsFactors = FALSE
-    ))
-  }
-
-  rows <- lapply(records, function(x) {
-    data.frame(
-      year = as.integer(x$period %||% NA),
-      classification = x$classificationCode %||% NA_character_,
-      type = x$typeCode %||% NA_character_,
-      frequency = x$freqCode %||% NA_character_,
-      stringsAsFactors = FALSE
-    )
-  })
-
-  out <- do.call(rbind, rows)
-  out <- unique(out)
-  out <- out[order(out$year, decreasing = TRUE), ]
+  frequency <- ct_frequency(frequency)
+  now <- as.integer(format(Sys.Date(), "%Y"))
+  codes <- ct_country(reporter, "reporter", c(1962L, now), many = FALSE)
+  if (is.null(codes)) cli::cli_abort("Name one country in {.arg reporter}.")
+  lists <- if (type == "S") "EB" else c("HS", "SS")
+  out <- do.call(rbind, lapply(codes, ct_availability, type, frequency, lists, cache))
+  if (nrow(out) == 0L) ct_warn_missing(codes[1L], integer(), "any year")
+  out <- unique(out[order(-as.integer(out$period), out$classification), ])
   rownames(out) <- NULL
-
-  if (cache) ct_cache_write(cache_key, out)
   out
 }
 
-
-# --- Internal helpers ---
-
-#' Resolve a country name/ISO3 to M49 code
-#' @noRd
-ct_resolve_country <- function(x) {
-  if (is.numeric(x)) return(as.character(x))
-  x <- toupper(trimws(x))
-  if (x == "WORLD" || x == "W00") return("0")
-  if (nchar(x) == 3L && grepl("^[A-Z]+$", x)) {
-    ref <- ct_country_ref()
-    match_row <- ref[toupper(ref$iso3) == x, ]
-    if (nrow(match_row) > 0L) return(as.character(match_row$code[1]))
+ct_availability <- function(code, type, frequency, classification, cache) {
+  one <- function(class) {
+    name <- ct_cache_name("available", list(code, type, frequency, class))
+    if (cache && !is.null(hit <- ct_cache_read(name))) return(hit)
+    body <- ct_request(paste("public/v1/getDA", type, frequency, class, sep = "/"),
+                       list(reporterCode = code), what = paste("the years reported by", ct_name(code)))
+    d <- body$data
+    if (!is.data.frame(d) || nrow(d) == 0L) return(NULL)
+    out <- data.frame(year = ct_years(as.character(d$period)), period = as.character(d$period),
+                      classification = as.character(d$classificationCode), type = type, frequency = frequency)
+    if (cache) ct_cache_write(name, out)
+    out
   }
-  if (grepl("^[0-9]+$", x)) return(x)
-  cli::cli_warn("Country code {.val {x}} not found in reference table. Passing to API as-is.")
-  x
-}
-
-#' Built-in country reference table (common countries)
-#' @noRd
-ct_country_ref <- function() {
-  data.frame(
-    code = c(
-      36L, 40L, 56L, 76L, 124L, 156L, 170L, 208L, 246L, 250L,
-      276L, 300L, 344L, 348L, 356L, 360L, 372L, 376L, 380L, 392L,
-      410L, 458L, 484L, 528L, 554L, 566L, 578L, 586L, 604L, 608L,
-      616L, 620L, 642L, 643L, 682L, 702L, 710L, 724L, 752L, 756L,
-      764L, 792L, 804L, 826L, 840L, 704L
-    ),
-    iso3 = c(
-      "AUS", "AUT", "BEL", "BRA", "CAN", "CHN", "COL", "DNK", "FIN", "FRA",
-      "DEU", "GRC", "HKG", "HUN", "IND", "IDN", "IRL", "ISR", "ITA", "JPN",
-      "KOR", "MYS", "MEX", "NLD", "NZL", "NGA", "NOR", "PAK", "PER", "PHL",
-      "POL", "PRT", "ROU", "RUS", "SAU", "SGP", "ZAF", "ESP", "SWE", "CHE",
-      "THA", "TUR", "UKR", "GBR", "USA", "VNM"
-    ),
-    name = c(
-      "Australia", "Austria", "Belgium", "Brazil", "Canada", "China", "Colombia",
-      "Denmark", "Finland", "France", "Germany", "Greece", "Hong Kong", "Hungary",
-      "India", "Indonesia", "Ireland", "Israel", "Italy", "Japan", "Korea, Rep.",
-      "Malaysia", "Mexico", "Netherlands", "New Zealand", "Nigeria", "Norway",
-      "Pakistan", "Peru", "Philippines", "Poland", "Portugal", "Romania",
-      "Russian Federation", "Saudi Arabia", "Singapore", "South Africa", "Spain",
-      "Sweden", "Switzerland", "Thailand", "Turkiye", "Ukraine",
-      "United Kingdom", "United States", "Viet Nam"
-    ),
-    is_group = FALSE,
-    stringsAsFactors = FALSE
-  )
-}
-
-#' Filter commodities by query and level
-#' @noRd
-ct_filter_commodities <- function(df, query = NULL, level = NULL) {
-  if (!is.null(level)) {
-    df <- df[df$level == level, ]
+  out <- do.call(rbind, lapply(classification, one))
+  if (is.null(out)) {
+    out <- data.frame(year = integer(), period = character(), classification = character(),
+                      type = character(), frequency = character())
   }
-  if (!is.null(query) && nchar(query) > 0L) {
-    query_lower <- tolower(query)
-    match_code <- grepl(paste0("^", query), df$code)
-    match_desc <- grepl(query_lower, tolower(df$description %||% ""), fixed = TRUE)
-    df <- df[match_code | match_desc, ]
-  }
-  rownames(df) <- NULL
-  df
+  out
 }

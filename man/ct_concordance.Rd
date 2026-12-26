@@ -2,33 +2,48 @@
 % Please edit documentation in R/concordance.R
 \name{ct_concordance}
 \alias{ct_concordance}
-\title{Convert Between Trade Classifications}
+\title{Convert between product classifications}
+\source{
+United Nations Statistics Division, HS-SITC-BEC correlation table 2022,
+\url{https://unstats.un.org/unsd/classifications/Econ}
+}
 \usage{
-ct_concordance(code, from = "HS", to = "SITC")
+ct_concordance(code, from = "HS", to = "SITC", digits = NULL)
 }
 \arguments{
-\item{code}{Character. The commodity code(s) to convert.}
+\item{code}{Codes to convert, as text, at any level: \code{"27"}, \code{"2709"} or
+\code{"270900"}.}
 
-\item{from}{Character. Source classification: \code{"HS"}, \code{"SITC"}, or \code{"BEC"}.}
+\item{from, to}{\code{"HS"}, \code{"SITC"} or \code{"BEC"}.}
 
-\item{to}{Character. Target classification: \code{"HS"}, \code{"SITC"}, or \code{"BEC"}.}
+\item{digits}{Digits of the codes to return. By default 2 for HS, and 1 for
+SITC and BEC.}
 }
 \value{
-A data.frame with columns: from_code, from_desc, to_code, to_desc.
+A data frame with columns \code{from_code}, \code{from_desc}, \code{to_code},
+\code{to_desc} and \code{products}, the closest match first for each code.
 }
 \description{
-Convert commodity codes between HS (Harmonized System), SITC, and BEC
-classifications. Uses a built-in concordance table covering the most
-common 2-digit HS chapters mapped to SITC sections and BEC categories.
+Finds the codes in one classification that match those in another: the
+Harmonised System (HS), the Standard International Trade Classification (SITC,
+Revision 4) and Broad Economic Categories (BEC, Revision 4).
 }
 \details{
-For detailed 4/6-digit concordances, see the \code{concordance} R package
-on CRAN.
+The links are the UN's own, between six-digit HS products, SITC and BEC. A
+chapter often spans several groups, so there is a row for each, with the
+number of six-digit products in it. That is a count of products and not of
+trade, so use it to see how clean a match is and not to share out values.
+
+HS codes are from the 2022 edition. A six-digit code that only an earlier
+edition had is found there.
 }
 \examples{
-# Convert HS chapter 27 (mineral fuels) to SITC
+# Most of chapter 27, mineral fuels, is SITC section 3
 ct_concordance("27", from = "HS", to = "SITC")
 
-# Convert SITC section 0 (food) to HS
-ct_concordance("0", from = "SITC", to = "HS")
+# Crude oil, in full
+ct_concordance("270900", from = "HS", to = "SITC", digits = 4)
+
+# The chapters in SITC section 7, machinery and transport
+ct_concordance("7", from = "SITC", to = "HS")
 }

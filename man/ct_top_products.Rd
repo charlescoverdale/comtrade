@@ -2,7 +2,7 @@
 % Please edit documentation in R/analytics.R
 \name{ct_top_products}
 \alias{ct_top_products}
-\title{Top Export or Import Products}
+\title{Largest traded products}
 \usage{
 ct_top_products(
   reporter,
@@ -14,34 +14,35 @@ ct_top_products(
 )
 }
 \arguments{
-\item{reporter}{Character. Reporter country ISO3 code.}
+\item{reporter}{ISO 3-letter code of the reporting country, such as \code{"GBR"}.}
 
-\item{flow}{Character. \code{"X"} for exports, \code{"M"} for imports.}
+\item{flow}{\code{"X"} (exports, the default) or \code{"M"} (imports).}
 
-\item{year}{Integer. Year to query.}
+\item{year}{One year. \code{NULL} (the default) is the last year reported.}
 
-\item{n}{Integer. Number of top products to return. Default 20.}
+\item{n}{Number of products to return.}
 
-\item{level}{Integer. HS digit level: 2, 4, or 6. Default 2.}
+\item{level}{Digits of the Harmonised System: \code{2} (the default, 97 chapters),
+\code{4} or \code{6}. Without a key, level 6 takes about 15 requests.}
 
-\item{cache}{Logical. Default \code{TRUE}.}
+\item{cache}{If \code{TRUE} (the default), keep the reply for 24 hours.}
 }
 \value{
-A data.frame with columns: commodity_code, commodity_desc, value,
-share_pct, rank.
+A data frame with columns \code{commodity_code}, \code{commodity_desc}, \code{value}
+(US dollars), \code{share_pct} (percent of all the country's exports or imports)
+and \code{rank}. Chapter 99 is trade the country did not assign to a product.
 }
 \description{
-Rank a country's traded products by value, showing the top N with
-percentage shares.
+A country's exports or imports by product, largest first, with the share of
+its total trade.
 }
 \examples{
 \donttest{
 op <- options(comtrade.cache_dir = tempdir())
-
-top <- tryCatch(ct_top_products("AUS", flow = "X", year = 2023),
-                error = function(e) NULL)
-if (!is.null(top)) head(top)
-
+try({
+  # Australia's five largest exports
+  ct_top_products("AUS", year = 2023, n = 5)
+})
 options(op)
 }
 }

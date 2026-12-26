@@ -2,31 +2,32 @@
 % Please edit documentation in R/key.R
 \name{ct_set_key}
 \alias{ct_set_key}
-\title{Set the Comtrade API Key}
+\title{Set your UN Comtrade key}
 \usage{
 ct_set_key(key, install = FALSE)
 }
 \arguments{
-\item{key}{Character. Your Comtrade API subscription key.}
+\item{key}{Your key, as text.}
 
-\item{install}{Logical. If \code{TRUE}, also sets the \code{COMTRADE_API_KEY}
-environment variable via \code{\link[=Sys.setenv]{Sys.setenv()}}, which persists for the
-current R session. For permanent storage, add
-\code{COMTRADE_API_KEY=your-key} to your \code{.Renviron} file. Default \code{FALSE}.}
+\item{install}{If \code{TRUE}, also set the environment variable \code{COMTRADE_API_KEY},
+for programs that you start from this session. It is not saved.}
 }
 \value{
-Invisibly returns the key.
+The key, invisibly.
 }
 \description{
-Store your UN Comtrade API key for the current session. The key is saved
-as an R option and optionally as an environment variable for persistence.
+A key is optional. Without one the UN sends at most 500 rows for one year at a
+time, and the package splits larger requests. With a free key from
+\url{https://comtradedeveloper.un.org/} the limits are 100,000 rows and 12
+years.
 }
 \details{
-Get a free API key at \url{https://comtradedeveloper.un.org/}. The free
-tier allows 500 calls per day and up to 100,000 records per call.
+The key lasts for the session. To keep it, add the line
+\code{COMTRADE_API_KEY=your-key} to your \code{.Renviron} file (\code{file.edit("~/.Renviron")}
+opens it) and restart R.
 }
 \examples{
-\donttest{
-ct_set_key("your-subscription-key-here")
-}
+op <- options(comtrade.key = NULL)
+ct_set_key("your-key")
+options(op)
 }

@@ -2,36 +2,41 @@
 % Please edit documentation in R/analytics.R
 \name{ct_share}
 \alias{ct_share}
-\title{World Trade Share}
+\title{Share of world trade}
 \usage{
 ct_share(reporter, commodity = "TOTAL", flow = "X", year = NULL, cache = TRUE)
 }
 \arguments{
-\item{reporter}{Character. Reporter country ISO3 code.}
+\item{reporter}{ISO 3-letter code of the reporting country, such as \code{"GBR"}.}
 
-\item{commodity}{Character. Commodity code. Default \code{"TOTAL"}.}
+\item{commodity}{Product codes, one or more. \code{"TOTAL"} (the default) is all
+goods.}
 
-\item{flow}{Character. \code{"X"} or \code{"M"}. Default \code{"X"}.}
+\item{flow}{\code{"X"} (exports, the default) or \code{"M"} (imports).}
 
-\item{year}{Integer. Year to query.}
+\item{year}{One year. \code{NULL} (the default) is the last year reported.}
 
-\item{cache}{Logical. Default \code{TRUE}.}
+\item{cache}{If \code{TRUE} (the default), keep the reply for 24 hours.}
 }
 \value{
-A data.frame with columns: commodity_code, reporter_value,
-world_value, share_pct.
+A data frame with columns \code{commodity_code}, \code{reporter_value} and
+\code{world_value} (US dollars), \code{share_pct} and \code{commodity_desc}, highest share
+first.
 }
 \description{
-Compute a country's share of world trade in a given commodity.
+A country's share of world exports or imports of a product.
+}
+\details{
+The world is the sum over the countries that have reported for the year, so
+shares for a recent year fall as more report.
 }
 \examples{
 \donttest{
 op <- options(comtrade.cache_dir = tempdir())
-
-sh <- tryCatch(ct_share("AUS", commodity = "2601", flow = "X", year = 2023),
-               error = function(e) NULL)
-if (!is.null(sh)) head(sh)
-
+try({
+  # Australia's share of world iron ore exports
+  ct_share("AUS", commodity = "2601", year = 2023)
+})
 options(op)
 }
 }

@@ -2,7 +2,7 @@
 % Please edit documentation in R/trade.R
 \name{ct_trade}
 \alias{ct_trade}
-\title{Get Bilateral Trade Data}
+\title{Goods trade between countries}
 \usage{
 ct_trade(
   reporter,
@@ -16,79 +16,76 @@ ct_trade(
 )
 }
 \arguments{
-\item{reporter}{Character. Reporter country ISO3 code (e.g., \code{"GBR"},
-\code{"USA"}, \code{"AUS"}) or numeric M49 code. Use \code{"all"} for all reporters
-(limited to 1 per query on the free tier).}
+\item{reporter}{The country reporting the trade, or several: ISO 3-letter
+codes such as \code{"GBR"}, or the UN's numbers. \code{"all"} for every country.}
 
-\item{partner}{Character. Partner country ISO3 code, or \code{"0"} / \code{"W00"}
-for World (all partners aggregated). Default \code{"0"} (World).}
+\item{partner}{The country traded with, or several. \code{"0"} (the default) or
+\code{"world"} is the total over all partners. \code{"all"} gives every partner, along
+with a row for the world, so do not add them up.}
 
-\item{commodity}{Character. HS commodity code(s). \code{"TOTAL"} for aggregate
-trade, \code{"AG2"} for all 2-digit chapters, or specific codes like \code{"2709"}
-(crude petroleum). Default \code{"TOTAL"}.}
+\item{commodity}{Product codes as text: \code{"TOTAL"} (the default), a
+Harmonised System code of 2, 4 or 6 digits such as \code{"2709"} for crude oil,
+or \code{"AG2"}, \code{"AG4"} or \code{"AG6"} for every code with so many digits.
+\code{\link[=ct_commodities]{ct_commodities()}} searches the codes. SITC also has \code{"AG1"}, \code{"AG3"} and
+\code{"AG5"}, but many products stop short of five digits, so those rows do not
+add up to the total.}
 
-\item{flow}{Character. Trade flow: \code{"X"} (exports), \code{"M"} (imports),
-\code{"RX"} (re-exports), \code{"RM"} (re-imports). Can be a vector for multiple
-flows. Default \code{c("X", "M")}.}
+\item{flow}{\code{"X"} (exports), \code{"M"} (imports), \code{"RX"} (re-exports) or \code{"RM"}
+(re-imports). Re-exports are part of exports and re-imports part of imports.}
 
-\item{year}{Integer. Year(s) to query (1962-present). Can be a vector.
-Maximum 12-year span per query on the free tier. Default: most recent
-available year.}
+\item{year}{Years from 1962. With monthly data also months, such as \code{202301}.
+\code{NULL} (the default) is the last year the country has reported.}
 
-\item{frequency}{Character. \code{"A"} for annual (default), \code{"M"} for monthly.}
+\item{frequency}{\code{"A"} (annual) or \code{"M"} (monthly). A year of monthly data is
+twelve requests without a key.}
 
-\item{classification}{Character. Commodity classification system. Default
-\code{"HS"} (latest Harmonized System revision). See \code{ct_commodities()} for
-available classifications.}
+\item{classification}{\code{"HS"} (Harmonised System, from 1988) or \code{"SS"} (SITC,
+from 1962), each in the edition the country used. A single edition is \code{"H0"}
+to \code{"H6"} or \code{"S1"} to \code{"S4"}, and \code{"B4"} or \code{"B5"} is Broad Economic
+Categories.}
 
-\item{cache}{Logical. Cache results locally for 24 hours. Default \code{TRUE}.}
+\item{cache}{If \code{TRUE} (the default), keep the reply for 24 hours.}
 }
 \value{
-A data.frame with columns:
+A data frame with a row for each reporter, partner, flow, product and
+period:
 \describe{
-\item{reporter}{Reporter country code}
-\item{reporter_desc}{Reporter country name}
-\item{partner}{Partner country code}
-\item{partner_desc}{Partner country name}
-\item{flow}{Trade flow code (X, M, RX, RM)}
-\item{flow_desc}{Trade flow description}
-\item{commodity_code}{Commodity code}
-\item{commodity_desc}{Commodity description}
-\item{year}{Reference year}
-\item{period}{Reference period (year or year-month)}
-\item{trade_value_usd}{Trade value in US dollars}
-\item{net_weight_kg}{Net weight in kilograms}
-\item{quantity}{Quantity in supplementary units}
-\item{quantity_unit}{Supplementary quantity unit}
+\item{reporter, reporter_desc}{UN code and name of the reporting country}
+\item{partner, partner_desc}{UN code and name of the partner}
+\item{flow, flow_desc}{Trade flow}
+\item{commodity_code, commodity_desc}{Product}
+\item{year, period}{Year, and the year or month (\code{"202301"}) as text}
+\item{trade_value_usd}{Value in US dollars}
+\item{net_weight_kg}{Net weight in kilograms, missing if not reported}
+\item{quantity, quantity_unit}{Quantity in the unit for the product, missing
+if not reported}
+\item{reporter_iso, partner_iso}{ISO 3-letter codes}
 }
+No rows means that no trade was reported. A warning names any reporter with
+none at all.
 }
 \description{
-Download merchandise trade data from the UN Comtrade database.
-Returns bilateral trade flows between reporter and partner countries,
-optionally filtered by commodity code and trade flow direction.
+Imports and exports of goods from the UN Comtrade database, by reporting
+country, partner and product.
+}
+\details{
+Exports are valued free on board and imports with insurance and freight, so
+one country's exports to another rarely equal the other's reported imports.
+
+Without a key the UN sends at most 500 rows for one year at a time. Larger
+requests are split and joined, which is slower. A free key raises the limit:
+see \code{\link[=ct_set_key]{ct_set_key()}}.
 }
 \examples{
 \donttest{
 op <- options(comtrade.cache_dir = tempdir())
+try({
+  # UK exports and imports of goods
+  ct_trade("GBR", year = 2023)
 
-# The Comtrade API is rate-limited and can return a non-JSON response
-# under load. tryCatch so the examples degrade gracefully if that
-# happens during the CRAN check.
-
-# UK total exports to the world, 2023
-uk <- tryCatch(ct_trade("GBR", year = 2023, flow = "X"),
-               error = function(e) NULL)
-if (!is.null(uk)) head(uk)
-
-# US imports of crude petroleum from Saudi Arabia
-tryCatch(ct_trade("USA", partner = "SAU", commodity = "2709", flow = "M",
-                  year = 2020:2023),
-         error = function(e) NULL)
-
-# Australia's top-level trade with China
-tryCatch(ct_trade("AUS", partner = "CHN", year = 2023),
-         error = function(e) NULL)
-
+  # US imports of crude oil from Saudi Arabia
+  ct_trade("USA", partner = "SAU", commodity = "2709", flow = "M", year = 2023)
+})
 options(op)
 }
 }

@@ -1,0 +1,10 @@
+citHeader("To cite the comtrade package in publications, please use:")
+
+bibentry(
+  bibtype = "Manual",
+  title   = "{comtrade}: Access and Analyse UN Comtrade International Trade Data",
+  author  = person("Charles", "Coverdale"),
+  year    = "2026",
+  note    = paste("R package version", meta$Version),
+  url     = "https://github.com/charlescoverdale/comtrade"
+)

@@ -2,39 +2,32 @@
 % Please edit documentation in R/reference.R
 \name{ct_commodities}
 \alias{ct_commodities}
-\title{Search Commodity Codes}
+\title{Search product codes}
 \usage{
-ct_commodities(query = NULL, level = NULL)
+ct_commodities(query = NULL, level = NULL, classification = "HS")
 }
 \arguments{
-\item{query}{Character. Search term (matched against commodity
-descriptions) or a partial HS code (e.g., \code{"27"} for mineral fuels).
-Default \code{NULL} (return all).}
+\item{query}{A word or phrase to find in the descriptions, or the first digits
+of a code. \code{NULL} (the default) returns the whole list.}
 
-\item{level}{Integer. HS digit level to return. Currently only level 2
-is available from the built-in table. Default \code{NULL} (all levels).}
+\item{level}{Digits of the code: \code{2}, \code{4} or \code{6} for the Harmonised System.
+\code{NULL} (the default) returns all levels.}
+
+\item{classification}{\code{"HS"} (Harmonised System) or \code{"SITC"}, each with all
+its editions together, \code{"BEC"} (Revision 4) or \code{"EBOPS"} (services).}
 }
 \value{
-A data.frame with columns:
-\describe{
-\item{code}{HS 2-digit chapter code}
-\item{description}{Chapter description}
-\item{level}{Digit level (always 2 for built-in table)}
-\item{parent}{Parent code (NA for 2-digit chapters)}
-}
+A data frame with columns \code{code}, \code{description}, \code{level} (number of
+characters in the code) and \code{parent}.
 }
 \description{
-Search the HS (Harmonized System) commodity classification for codes
-matching a keyword or code pattern. Uses a built-in table of 96
-two-digit HS chapters with descriptions.
+Look for products in the UN's lists, which come with the package.
 }
 \examples{
-# Search for petroleum-related codes
-ct_commodities("petroleum")
+ct_commodities("petroleum", level = 4)
 
-# List all 2-digit HS chapters
-ct_commodities()
+# Everything under chapter 26, ores
+ct_commodities("26", level = 4)
 
-# Find codes starting with "27" (mineral fuels)
-ct_commodities("27")
+ct_commodities("transport", classification = "EBOPS")
 }

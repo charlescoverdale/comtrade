@@ -2,34 +2,31 @@
 % Please edit documentation in R/reference.R
 \name{ct_reporters}
 \alias{ct_reporters}
-\title{List Reporter Countries}
+\title{Countries and areas}
 \usage{
 ct_reporters(cache = TRUE)
 }
 \arguments{
-\item{cache}{Logical. Cache the reference table locally. Default \code{TRUE}.}
+\item{cache}{No longer used. The list comes with the package.}
 }
 \value{
-A data.frame with columns:
-\describe{
-\item{code}{M49 numeric country code (used in API queries)}
-\item{iso3}{ISO 3166-1 alpha-3 code (e.g., GBR, USA, AUS)}
-\item{name}{Country name}
-\item{is_group}{Logical. TRUE for country groups (e.g., EU, OECD)}
-}
+A data frame with columns \code{code} (UN number), \code{iso3}, \code{name},
+\code{is_group}, and \code{from} and \code{to}, the first and last years of a code that is
+limited to a period.
 }
 \description{
-Get the list of countries that report trade data to UN Comtrade,
-with their ISO3 codes and M49 numeric codes.
+The UN's codes for the countries and areas that report trade.
+}
+\details{
+The UN uses its own number for some countries: 842 for the United States, 251
+for France, 699 for India, 757 for Switzerland and 579 for Norway. The
+functions in this package take ISO 3-letter codes and look up the number.
+Countries that have split or merged have a code for each period, and the one
+for the year asked for is used.
 }
 \examples{
-\donttest{
-op <- options(comtrade.cache_dir = tempdir())
-# The Comtrade API is rate-limited and can return a non-JSON response
-# under load. tryCatch so the example degrades gracefully if that
-# happens during the CRAN check.
-reporters <- tryCatch(ct_reporters(), error = function(e) NULL)
-if (!is.null(reporters)) head(reporters)
-options(op)
-}
+head(ct_reporters())
+
+# Germany before and after 1990
+subset(ct_reporters(), iso3 == "DEU")
 }

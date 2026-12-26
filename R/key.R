@@ -1,39 +1,34 @@
-#' Set the Comtrade API Key
+#' Set your UN Comtrade key
 #'
-#' Store your UN Comtrade API key for the current session. The key is saved
-#' as an R option and optionally as an environment variable for persistence.
+#' A key is optional. Without one the UN sends at most 500 rows for one year at a
+#' time, and the package splits larger requests. With a free key from
+#' \url{https://comtradedeveloper.un.org/} the limits are 100,000 rows and 12
+#' years.
 #'
-#' Get a free API key at \url{https://comtradedeveloper.un.org/}. The free
-#' tier allows 500 calls per day and up to 100,000 records per call.
+#' The key lasts for the session. To keep it, add the line
+#' `COMTRADE_API_KEY=your-key` to your `.Renviron` file (`file.edit("~/.Renviron")`
+#' opens it) and restart R.
 #'
-#' @param key Character. Your Comtrade API subscription key.
-#' @param install Logical. If `TRUE`, also sets the `COMTRADE_API_KEY`
-#'   environment variable via [Sys.setenv()], which persists for the
-#'   current R session. For permanent storage, add
-#'   `COMTRADE_API_KEY=your-key` to your `.Renviron` file. Default `FALSE`.
-#'
-#' @return Invisibly returns the key.
-#'
+#' @param key Your key, as text.
+#' @param install If `TRUE`, also set the environment variable `COMTRADE_API_KEY`,
+#'   for programs that you start from this session. It is not saved.
+#' @return The key, invisibly.
 #' @export
-#'
 #' @examples
-#' \donttest{
-#' ct_set_key("your-subscription-key-here")
-#' }
+#' op <- options(comtrade.key = NULL)
+#' ct_set_key("your-key")
+#' options(op)
 ct_set_key <- function(key, install = FALSE) {
-  if (!is.character(key) || nchar(key) == 0L) {
+  if (!is.character(key) || length(key) != 1L || is.na(key) || !nzchar(trimws(key))) {
     cli::cli_abort("{.arg key} must be a non-empty string.")
   }
+  key <- trimws(key)
   options(comtrade.key = key)
-  if (install) {
-    Sys.setenv(COMTRADE_API_KEY = key)
-    cli::cli_inform(c(
-      "Comtrade API key set for this session.",
-      "i" = "To make permanent, add {.code COMTRADE_API_KEY={key}} to {.file ~/.Renviron}."
-    ))
-  } else {
-    cli::cli_inform("Comtrade API key set for this session.")
-  }
+  if (isTRUE(install)) Sys.setenv(COMTRADE_API_KEY = key)
+  cli::cli_inform(c(
+    "Comtrade key set for this session.",
+    i = "To keep it, add the line {.code COMTRADE_API_KEY=your-key} to {.file ~/.Renviron}."
+  ))
   invisible(key)
 }
 
@@ -47,7 +42,7 @@ ct_set_key <- function(key, install = FALSE) {
   if (normalizePath(dir, mustWork = FALSE) == normalizePath(own, mustWork = FALSE)) {
     return(files)
   }
-  pattern <- "^endpoint=.+\\.rds$"
+  pattern <- "^(endpoint=.+|comtrade-(data|available)-[0-9a-f]{32})\\.rds$"  # the first is from versions to 0.1.2
   files[grepl(pattern, basename(files)) & !dir.exists(files)]
 }
 

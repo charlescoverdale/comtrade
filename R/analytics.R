@@ -1,547 +1,448 @@
-#' Trade Balance by Partner
+# Trade indicators. World totals are the sum over the countries that have
+# reported, which the UN adds up (aggregateBy in ct_fetch). "World" is only ever
+# a partner in Comtrade, never a reporter.
+
+ct_world <- function(commodity, flow, period, cache, what) {
+  ct_fetch("C", "A", "HS", NULL, 0L, commodity, flow, period, add_reporters = TRUE, cache = cache, what = what)
+}
+
+ct_level <- function(level) {
+  if (!length(level) == 1L || !level %in% c(2, 4, 6)) {
+    cli::cli_abort("{.arg level} must be 2, 4 or 6.", call = NULL)
+  }
+  paste0("AG", level)
+}
+
+ct_top_n <- function(n) {
+  if (!is.numeric(n) || length(n) != 1L || is.na(n) || n < 1) {
+    cli::cli_abort("{.arg n} must be a number above zero.", call = NULL)
+  }
+  n
+}
+
+# One year, defaulting to the last one reported.
+ct_one_year <- function(year, reporter, cache) {
+  if (is.null(year)) year <- ct_latest_year(reporter, "C", cache)
+  if (length(year) != 1L) cli::cli_abort("{.arg year} must be one year here.", call = NULL)
+  ct_period(year)
+}
+
+ct_blank <- function(x) {
+  x <- x[0, , drop = FALSE]
+  rownames(x) <- NULL
+  x
+}
+
+#' Trade balance
 #'
-#' Compute the trade balance (exports minus imports) for a reporter country
-#' against each trading partner.
+#' Exports less imports of goods, by partner and year.
 #'
-#' @param reporter Character. Reporter country ISO3 code.
-#' @param partner Character. Partner country code, or `"0"` for World.
-#'   Default `"0"`.
-#' @param year Integer. Year(s) to query.
-#' @param commodity Character. Commodity code. Default `"TOTAL"`.
-#' @param cache Logical. Default `TRUE`.
+#' Exports are valued free on board and imports with insurance and freight, as
+#' countries report them, so a balance is a little lower than one on a common
+#' basis.
 #'
-#' @return A data.frame with columns: partner, partner_desc, year, exports,
-#'   imports, balance.
+#' For total trade, `exports` or `imports` is missing if the country did not
+#' report it. For a product or a single partner it is zero, since the UN keeps no
+#' row where there was no trade.
 #'
+#' @param reporter ISO 3-letter code of the reporting country, such as `"GBR"`.
+#' @param partner The country traded with, or several. `"0"` (the default) is the
+#'   world, and `"all"` every partner.
+#' @param year One year or more. `NULL` (the default) is the last year reported.
+#' @param commodity One product code. `"TOTAL"` (the default) is all goods.
+#' @param cache If `TRUE` (the default), keep the reply for 24 hours.
+#' @return A data frame with columns `partner`, `partner_desc`, `year`, `exports`,
+#'   `imports` and `balance`, in US dollars.
 #' @export
-#'
 #' @examples
 #' \donttest{
 #' op <- options(comtrade.cache_dir = tempdir())
-#'
-#' # The Comtrade API is rate-limited and can return a non-JSON response
-#' # under load. tryCatch so the example degrades gracefully if that
-#' # happens during the CRAN check.
-#' bal <- tryCatch(ct_balance("GBR", year = 2023), error = function(e) NULL)
-#' if (!is.null(bal)) head(bal)
-#'
+#' try({
+#'   # US goods balance with China
+#'   ct_balance("USA", partner = "CHN", year = 2023)
+#' })
 #' options(op)
 #' }
 ct_balance <- function(reporter, partner = "0", year = NULL, commodity = "TOTAL",
                        cache = TRUE) {
-  df <- ct_trade(reporter, partner, commodity,
-                 flow = c("X", "M"), year = year, cache = cache)
-  if (nrow(df) == 0L) return(ct_empty_balance())
-
-  exports <- df[df$flow == "X", ]
-  imports <- df[df$flow == "M", ]
-
-  exp_agg <- stats::aggregate(
-    trade_value_usd ~ partner + partner_desc + year,
-    data = exports, FUN = sum, na.rm = TRUE
-  )
-  names(exp_agg)[4] <- "exports"
-
-  imp_agg <- stats::aggregate(
-    trade_value_usd ~ partner + partner_desc + year,
-    data = imports, FUN = sum, na.rm = TRUE
-  )
-  names(imp_agg)[4] <- "imports"
-
-  out <- merge(exp_agg, imp_agg,
-               by = c("partner", "partner_desc", "year"),
-               all = TRUE)
-  out$exports[is.na(out$exports)] <- 0
-  out$imports[is.na(out$imports)] <- 0
+  ct_country(reporter, "reporter", many = FALSE)
+  if (length(commodity) != 1L || grepl("^AG|^ALL", toupper(commodity))) {
+    cli::cli_abort("{.arg commodity} must be one product code here.")
+  }
+  x <- ct_trade(reporter, partner, commodity, c("X", "M"), year, cache = cache)
+  out <- unique(x[c("partner", "partner_desc", "year")])
+  value <- function(flow) {
+    f <- x[x$flow == flow, ]
+    f$trade_value_usd[match(paste(out$partner, out$year), paste(f$partner, f$year))]
+  }
+  out$exports <- value("X")
+  out$imports <- value("M")
+  known <- !(out$partner == 0L & toupper(commodity) == "TOTAL")
+  out$exports[known & is.na(out$exports)] <- 0
+  out$imports[known & is.na(out$imports)] <- 0
   out$balance <- out$exports - out$imports
-
   out <- out[order(out$year, -abs(out$balance)), ]
   rownames(out) <- NULL
   out
 }
 
-
-#' Top Export or Import Products
+#' Largest traded products
 #'
-#' Rank a country's traded products by value, showing the top N with
-#' percentage shares.
+#' A country's exports or imports by product, largest first, with the share of
+#' its total trade.
 #'
-#' @param reporter Character. Reporter country ISO3 code.
-#' @param flow Character. `"X"` for exports, `"M"` for imports.
-#' @param year Integer. Year to query.
-#' @param n Integer. Number of top products to return. Default 20.
-#' @param level Integer. HS digit level: 2, 4, or 6. Default 2.
-#' @param cache Logical. Default `TRUE`.
-#'
-#' @return A data.frame with columns: commodity_code, commodity_desc, value,
-#'   share_pct, rank.
-#'
+#' @inheritParams ct_balance
+#' @param flow `"X"` (exports, the default) or `"M"` (imports).
+#' @param year One year. `NULL` (the default) is the last year reported.
+#' @param n Number of products to return.
+#' @param level Digits of the Harmonised System: `2` (the default, 97 chapters),
+#'   `4` or `6`. Without a key, level 6 takes about 15 requests.
+#' @return A data frame with columns `commodity_code`, `commodity_desc`, `value`
+#'   (US dollars), `share_pct` (percent of all the country's exports or imports)
+#'   and `rank`. Chapter 99 is trade the country did not assign to a product.
 #' @export
-#'
 #' @examples
 #' \donttest{
 #' op <- options(comtrade.cache_dir = tempdir())
-#'
-#' top <- tryCatch(ct_top_products("AUS", flow = "X", year = 2023),
-#'                 error = function(e) NULL)
-#' if (!is.null(top)) head(top)
-#'
+#' try({
+#'   # Australia's five largest exports
+#'   ct_top_products("AUS", year = 2023, n = 5)
+#' })
 #' options(op)
 #' }
 ct_top_products <- function(reporter, flow = "X", year = NULL, n = 20L,
                             level = 2L, cache = TRUE) {
-  flow <- ct_validate_flow(flow)[1]
-  if (is.null(year)) year <- as.integer(format(Sys.Date(), "%Y")) - 1L
-  year <- ct_validate_year(year)[1]
-
-  commodity <- switch(as.character(level),
-    "2" = "AG2",
-    "4" = "AG4",
-    "6" = "AG6",
-    cli::cli_abort("{.arg level} must be 2, 4, or 6.")
-  )
-
-  df <- ct_trade(reporter, partner = "0", commodity = commodity,
-                 flow = flow, year = year, cache = cache)
-
-  if (nrow(df) == 0L) {
-    return(data.frame(
-      commodity_code = character(0), commodity_desc = character(0),
-      value = numeric(0), share_pct = numeric(0), rank = integer(0),
-      stringsAsFactors = FALSE
-    ))
-  }
-
-  agg <- stats::aggregate(trade_value_usd ~ commodity_code + commodity_desc,
-                          data = df, FUN = sum, na.rm = TRUE)
-  names(agg)[3] <- "value"
-  agg <- agg[order(-agg$value), ]
-  total <- sum(agg$value, na.rm = TRUE)
-  agg$share_pct <- round(agg$value / total * 100, 2)
-  agg$rank <- seq_len(nrow(agg))
-
-  out <- utils::head(agg, n)
-  rownames(out) <- NULL
-  out
+  n <- ct_top_n(n)
+  x <- ct_products(reporter, flow, year, level, cache)
+  out <- data.frame(commodity_code = x$code, commodity_desc = x$desc, value = x$value,
+                    share_pct = round(100 * x$share, 2), rank = seq_len(nrow(x)))
+  utils::head(out, n)
 }
 
+ct_products <- function(reporter, flow, year, level, cache) {
+  code <- ct_country(reporter, "reporter", many = FALSE)
+  flow <- ct_flow(flow, one = TRUE)
+  level <- ct_level(level)
+  period <- ct_one_year(year, code, cache)
+  code <- ct_country(reporter, "reporter", ct_years(period))
+  x <- ct_fetch("C", "A", "HS", code, 0L, c(level, "TOTAL"), flow, period, cache = cache,
+                what = paste("products traded by", ct_list(code)))
+  if (is.null(x)) x <- ct_no_rows()
+  ct_warn_missing(code, x$reporter, period)
+  ct_shares(x[x$code != "TOTAL", ], sum(x$value[x$code == "TOTAL"]))
+}
 
-#' Top Trading Partners
+ct_shares <- function(x, total) {
+  if (total <= 0) total <- sum(x$value)
+  x$share <- x$value / total
+  x <- x[order(-x$value, x$code), ]
+  rownames(x) <- NULL
+  x
+}
+
+#' Largest trading partners
 #'
-#' Rank a country's trading partners by total trade value.
+#' A country's exports or imports by partner, largest first, with the share of
+#' its total trade.
 #'
-#' @param reporter Character. Reporter country ISO3 code.
-#' @param flow Character. `"X"` for exports, `"M"` for imports. Default `"X"`.
-#' @param year Integer. Year to query.
-#' @param n Integer. Number of top partners to return. Default 20.
-#' @param cache Logical. Default `TRUE`.
+#' Some trade has no partner named: `Areas, nes` ("not elsewhere specified"),
+#' `Bunkers`, `Free Zones` and `Special Categories`. It can be large. It was 17%
+#' of Australia's exports in 2023, when Australia did not say where some of its
+#' gas went.
 #'
-#' @return A data.frame with columns: partner, partner_desc, value,
-#'   share_pct, rank.
-#'
+#' @inheritParams ct_top_products
+#' @param n Number of partners to return.
+#' @return A data frame with columns `partner` (UN code), `partner_desc`, `value`
+#'   (US dollars), `share_pct` and `rank`.
 #' @export
-#'
 #' @examples
 #' \donttest{
 #' op <- options(comtrade.cache_dir = tempdir())
-#'
-#' top <- tryCatch(ct_top_partners("GBR", flow = "X", year = 2023),
-#'                 error = function(e) NULL)
-#' if (!is.null(top)) head(top)
-#'
+#' try({
+#'   # Where the UK's exports go
+#'   ct_top_partners("GBR", year = 2023, n = 10)
+#' })
 #' options(op)
 #' }
 ct_top_partners <- function(reporter, flow = "X", year = NULL, n = 20L,
                             cache = TRUE) {
-  flow <- ct_validate_flow(flow)[1]
-  if (is.null(year)) year <- as.integer(format(Sys.Date(), "%Y")) - 1L
-  year <- ct_validate_year(year)[1]
-
-  # Need partner-level data: query all partners
-  df <- ct_trade(reporter, partner = "all", commodity = "TOTAL",
-                 flow = flow, year = year, cache = cache)
-
-  if (nrow(df) == 0L) {
-    return(data.frame(
-      partner = character(0), partner_desc = character(0),
-      value = numeric(0), share_pct = numeric(0), rank = integer(0),
-      stringsAsFactors = FALSE
-    ))
-  }
-
-  # Remove "World" aggregate
-  df <- df[df$partner != 0 & df$partner_desc != "World", ]
-
-  agg <- stats::aggregate(trade_value_usd ~ partner + partner_desc,
-                          data = df, FUN = sum, na.rm = TRUE)
-  names(agg)[3] <- "value"
-  agg <- agg[order(-agg$value), ]
-  total <- sum(agg$value, na.rm = TRUE)
-  agg$share_pct <- round(agg$value / total * 100, 2)
-  agg$rank <- seq_len(nrow(agg))
-
-  out <- utils::head(agg, n)
-  rownames(out) <- NULL
-  out
+  n <- ct_top_n(n)
+  x <- ct_partners(reporter, flow, year, cache)
+  out <- data.frame(partner = x$partner, partner_desc = x$partner_desc, value = x$value,
+                    share_pct = round(100 * x$share, 2), rank = seq_len(nrow(x)))
+  utils::head(out, n)
 }
 
+ct_partners <- function(reporter, flow, year, cache) {
+  code <- ct_country(reporter, "reporter", many = FALSE)
+  flow <- ct_flow(flow, one = TRUE)
+  period <- ct_one_year(year, code, cache)
+  code <- ct_country(reporter, "reporter", ct_years(period))
+  x <- ct_fetch("C", "A", "HS", code, NULL, "TOTAL", flow, period, cache = cache,
+                what = paste("partners of", ct_list(code)))
+  if (is.null(x)) x <- ct_no_rows()
+  ct_warn_missing(code, x$reporter, period)
+  ct_shares(x[x$partner != 0L, ], sum(x$value[x$partner == 0L]))
+}
 
-#' Revealed Comparative Advantage (Balassa Index)
+#' Revealed comparative advantage
 #'
-#' Compute the Revealed Comparative Advantage for a country's exports.
-#' RCA > 1 indicates the country has a comparative advantage in that product.
+#' The Balassa index: a product's share of a country's exports, divided by its
+#' share of world exports. Above 1, the country exports relatively more of the
+#' product than the world does.
 #'
-#' The Balassa index is defined as:
-#' RCA = (country exports of product i / country total exports) /
-#'       (world exports of product i / world total exports)
+#' World exports are the sum over the countries that have reported for the year,
+#' so figures for a recent year change as more report. The UN takes about half a
+#' minute to add them up.
 #'
-#' @param reporter Character. Reporter country ISO3 code.
-#' @param year Integer. Year to query.
-#' @param level Integer. HS digit level: 2, 4, or 6. Default 2.
-#' @param cache Logical. Default `TRUE`.
-#'
-#' @return A data.frame with columns: commodity_code, commodity_desc,
-#'   reporter_value, world_value, reporter_share, world_share, rca,
-#'   has_advantage.
-#'
+#' @inheritParams ct_top_products
+#' @return A data frame with a row for each product and columns
+#'   `commodity_code`, `commodity_desc`, `reporter_value` and `world_value` (US
+#'   dollars), `reporter_share` and `world_share` (from 0 to 1), `rca` and
+#'   `has_advantage`, highest index first.
+#' @references Balassa, B. (1965). Trade liberalisation and "revealed"
+#'   comparative advantage. *The Manchester School*, 33(2), 99-123.
+#'   \doi{10.1111/j.1467-9957.1965.tb00050.x}
 #' @export
-#'
 #' @examples
 #' \donttest{
 #' op <- options(comtrade.cache_dir = tempdir())
-#'
-#' rca <- tryCatch(ct_rca("AUS", year = 2023), error = function(e) NULL)
-#' # Products where Australia has comparative advantage
-#' if (!is.null(rca)) rca[rca$has_advantage, ]
-#'
+#' try({
+#'   rca <- ct_rca("AUS", year = 2023)
+#'   head(rca[rca$has_advantage, ])
+#' })
 #' options(op)
 #' }
 ct_rca <- function(reporter, year = NULL, level = 2L, cache = TRUE) {
-  if (is.null(year)) year <- as.integer(format(Sys.Date(), "%Y")) - 1L
-  year <- ct_validate_year(year)[1]
+  code <- ct_country(reporter, "reporter", many = FALSE)
+  commodity <- c(ct_level(level), "TOTAL")
+  period <- ct_one_year(year, code, cache)
+  own <- ct_products(reporter, "X", as.integer(period), level, cache)
+  world <- if (nrow(own)) ct_world(commodity, "X", period, cache, "world exports")
+  if (is.null(world)) world <- ct_no_rows()
+  total <- sum(world$value[world$code == "TOTAL"])
+  world <- world[world$code != "TOTAL", ]
 
-  commodity <- switch(as.character(level),
-    "2" = "AG2", "4" = "AG4", "6" = "AG6",
-    cli::cli_abort("{.arg level} must be 2, 4, or 6.")
-  )
-
-  # Country exports by product
-  country <- ct_trade(reporter, partner = "0", commodity = commodity,
-                      flow = "X", year = year, cache = cache)
-  # World exports by product
-  world <- ct_trade("0", partner = "0", commodity = commodity,
-                    flow = "X", year = year, cache = cache)
-
-  if (nrow(country) == 0L || nrow(world) == 0L) {
-    return(data.frame(
-      commodity_code = character(0), commodity_desc = character(0),
-      reporter_value = numeric(0), world_value = numeric(0),
-      reporter_share = numeric(0), world_share = numeric(0),
-      rca = numeric(0), has_advantage = logical(0),
-      stringsAsFactors = FALSE
-    ))
-  }
-
-  country_total <- sum(country$trade_value_usd, na.rm = TRUE)
-  world_total <- sum(world$trade_value_usd, na.rm = TRUE)
-
-  out <- merge(
-    country[, c("commodity_code", "commodity_desc", "trade_value_usd")],
-    world[, c("commodity_code", "trade_value_usd")],
-    by = "commodity_code", suffixes = c("_reporter", "_world"),
-    all = TRUE
-  )
-
-  names(out) <- c("commodity_code", "commodity_desc", "reporter_value", "world_value")
-  out$reporter_value[is.na(out$reporter_value)] <- 0
-  out$world_value[is.na(out$world_value)] <- 0
-
-  out$reporter_share <- out$reporter_value / country_total
-  out$world_share <- out$world_value / world_total
-
-  out$rca <- ifelse(
-    out$world_share > 0,
-    round(out$reporter_share / out$world_share, 4),
-    0
+  i <- match(world$code, own$code)
+  value <- ifelse(is.na(i), 0, own$value[i])
+  share <- ifelse(is.na(i), 0, own$share[i])
+  world_share <- world$value / total
+  out <- data.frame(
+    commodity_code = world$code, commodity_desc = world$desc, reporter_value = value,
+    world_value = world$value, reporter_share = share, world_share = world_share,
+    rca = round(ifelse(world_share > 0, share / world_share, NA_real_), 4)
   )
   out$has_advantage <- out$rca > 1
-
-  out <- out[order(-out$rca), ]
+  out <- out[order(-out$rca, out$commodity_code), ]
   rownames(out) <- NULL
   out
 }
 
-
-#' Trade Concentration Index (HHI)
+#' Trade concentration
 #'
-#' Compute the Herfindahl-Hirschman Index measuring the concentration of
-#' a country's trade across partners or products.
+#' The Herfindahl-Hirschman index of a country's exports or imports, by partner
+#' or by product: the sum of the squared percentage shares. It runs from near 0
+#' (spread evenly over many) to 10,000 (all with one).
 #'
-#' HHI ranges from 0 (perfectly diversified) to 10,000 (single
-#' partner/product). Interpretation: < 1,500 = low concentration,
-#' 1,500-2,500 = moderate, > 2,500 = high.
+#' `concentration` uses the cut-offs of 1,500 and 2,500 from the 2010 US merger
+#' guidelines. They were made for markets, so take them as a rough guide.
 #'
-#' @param reporter Character. Reporter country ISO3 code.
-#' @param flow Character. `"X"` or `"M"`. Default `"X"`.
-#' @param year Integer. Year to query.
-#' @param by Character. Concentrate by `"partner"` or `"product"`.
-#'   Default `"partner"`.
-#' @param level Integer. HS digit level (only used when `by = "product"`).
-#'   Default 2.
-#' @param cache Logical. Default `TRUE`.
+#' Trade with no partner or product named counts as if it were one more partner
+#' or product, which can raise the index. `unspecified_pct` says how much there
+#' is.
 #'
-#' @return A data.frame with columns: year, hhi, concentration, n_items,
-#'   top_item, top_share_pct.
-#'
+#' @inheritParams ct_top_products
+#' @param year One year or more. `NULL` (the default) is the last year reported.
+#' @param by `"partner"` (the default) or `"product"`.
+#' @param level Digits of the Harmonised System for `by = "product"`: `2`, `4` or
+#'   `6`. An index is higher with fewer digits, so compare like with like.
+#' @return A data frame with a row for each year and columns `year`, `hhi`,
+#'   `concentration` (`"low"`, `"moderate"` or `"high"`), `n_items`, `top_item`,
+#'   `top_share_pct` and `unspecified_pct`.
 #' @export
-#'
 #' @examples
 #' \donttest{
 #' op <- options(comtrade.cache_dir = tempdir())
-#'
-#' # Export partner concentration
-#' tryCatch(ct_hhi("AUS", flow = "X", year = 2023, by = "partner"),
-#'          error = function(e) NULL)
-#'
-#' # Export product concentration
-#' tryCatch(ct_hhi("AUS", flow = "X", year = 2023, by = "product"),
-#'          error = function(e) NULL)
-#'
+#' try({
+#'   ct_hhi("AUS", year = 2023)
+#' })
 #' options(op)
 #' }
-ct_hhi <- function(reporter, flow = "X", year = NULL, by = "partner",
+ct_hhi <- function(reporter, flow = "X", year = NULL, by = c("partner", "product"),
                    level = 2L, cache = TRUE) {
-  flow <- ct_validate_flow(flow)[1]
-  if (is.null(year)) year <- as.integer(format(Sys.Date(), "%Y")) - 1L
-  by <- match.arg(by, c("partner", "product"))
-
-  results <- lapply(year, function(y) {
-    y <- ct_validate_year(y)
-
-    if (by == "partner") {
-      df <- ct_top_partners(reporter, flow, y, n = 500L, cache = cache)
-      if (nrow(df) == 0L) return(NULL)
-      shares <- df$share_pct / 100
-      top_item <- df$partner_desc[1]
+  by <- match.arg(by)
+  code <- ct_country(reporter, "reporter", many = FALSE)
+  if (is.null(year)) year <- ct_latest_year(code, "C", cache)
+  out <- lapply(as.integer(ct_period(year)), function(y) {
+    x <- if (by == "partner") ct_partners(reporter, flow, y, cache) else ct_products(reporter, flow, y, level, cache)
+    if (nrow(x) == 0L) return(NULL)
+    share <- x$value / sum(x$value)
+    hhi <- round(1e4 * sum(share^2))
+    unnamed <- if (by == "partner") {
+      x$partner %in% c(899L, 837L, 838L, 839L) | (grepl(", nes$", x$partner_desc) & x$partner != 490L)
     } else {
-      df <- ct_top_products(reporter, flow, y, n = 500L, level = level,
-                            cache = cache)
-      if (nrow(df) == 0L) return(NULL)
-      shares <- df$share_pct / 100
-      top_item <- df$commodity_desc[1]
+      grepl("^99(99)*$", x$code)
     }
-
-    hhi <- round(sum(shares^2) * 10000, 0)
-    concentration <- if (hhi < 1500) "low" else if (hhi < 2500) "moderate" else "high"
-
     data.frame(
-      year = y,
-      hhi = hhi,
-      concentration = concentration,
-      n_items = nrow(df),
-      top_item = top_item %||% NA_character_,
-      top_share_pct = round(shares[1] * 100, 2),
-      stringsAsFactors = FALSE
+      year = y, hhi = hhi,
+      concentration = if (hhi < 1500) "low" else if (hhi < 2500) "moderate" else "high",
+      n_items = nrow(x), top_item = if (by == "partner") x$partner_desc[1L] else x$desc[1L],
+      top_share_pct = round(100 * share[1L], 2), unspecified_pct = round(100 * sum(share[unnamed]), 2)
     )
   })
-
-  out <- do.call(rbind, results[!vapply(results, is.null, logical(1))])
+  out <- do.call(rbind, out)
   if (is.null(out)) {
-    return(data.frame(
-      year = integer(0), hhi = numeric(0), concentration = character(0),
-      n_items = integer(0), top_item = character(0), top_share_pct = numeric(0),
-      stringsAsFactors = FALSE
-    ))
+    out <- data.frame(year = integer(), hhi = numeric(), concentration = character(), n_items = integer(),
+                      top_item = character(), top_share_pct = numeric(), unspecified_pct = numeric())
   }
-  rownames(out) <- NULL
   out
 }
 
-
-#' Trade Growth Over Time
+#' Growth in trade
 #'
-#' Compute year-on-year and cumulative trade growth for a bilateral flow.
+#' The value of a country's trade by year, with growth. Values are in current US
+#' dollars, so growth includes changes in prices and exchange rates.
 #'
-#' @param reporter Character. Reporter country ISO3 code.
-#' @param partner Character. Partner country code. Default `"0"` (World).
-#' @param commodity Character. Commodity code. Default `"TOTAL"`.
-#' @param flow Character. `"X"` or `"M"`. Default `"X"`.
-#' @param years Integer vector. Years to query (at least 2).
-#' @param cache Logical. Default `TRUE`.
-#'
-#' @return A data.frame with columns: year, value, growth_yoy,
-#'   growth_cumulative, index_100.
-#'
+#' @inheritParams ct_balance
+#' @param partner The country traded with. `"0"` (the default) is the world.
+#' @param flow `"X"` (exports, the default) or `"M"` (imports).
+#' @param years Two years or more. `NULL` (the default) is the last five years
+#'   reported.
+#' @return A data frame with a row for each year reported and columns `year`,
+#'   `value` (US dollars), `growth_yoy` (percent change on the year before,
+#'   missing if that year is), `growth_cumulative` (percent change since the first
+#'   year) and `index_100` (first year = 100).
 #' @export
-#'
 #' @examples
 #' \donttest{
 #' op <- options(comtrade.cache_dir = tempdir())
-#'
-#' g <- tryCatch(ct_growth("GBR", flow = "X", years = 2018:2023),
-#'               error = function(e) NULL)
-#' if (!is.null(g)) head(g)
-#'
+#' try({
+#'   ct_growth("GBR", years = 2019:2023)
+#' })
 #' options(op)
 #' }
 ct_growth <- function(reporter, partner = "0", commodity = "TOTAL",
                       flow = "X", years = NULL, cache = TRUE) {
-  flow <- ct_validate_flow(flow)[1]
-  if (is.null(years)) {
-    current <- as.integer(format(Sys.Date(), "%Y")) - 1L
-    years <- (current - 4L):current
+  code <- ct_country(reporter, "reporter", many = FALSE)
+  to <- ct_country(partner, "partner", many = FALSE)
+  flow <- ct_flow(flow, one = TRUE)
+  if (length(commodity) != 1L || grepl("^AG|^ALL", toupper(commodity))) {
+    cli::cli_abort("{.arg commodity} must be one product code here.")
   }
-  years <- ct_validate_year(years)
-  if (length(years) < 2L) {
-    cli::cli_abort("{.arg years} must contain at least 2 years.")
-  }
+  if (is.null(years)) years <- ct_latest_year(code, "C", cache) - 4:0
+  years <- as.integer(ct_period(years, arg = "years"))
+  if (length(years) < 2L) cli::cli_abort("{.arg years} must have at least two years.")
 
-  df <- ct_trade(reporter, partner, commodity, flow, year = years, cache = cache)
-  if (nrow(df) == 0L) {
-    return(data.frame(
-      year = integer(0), value = numeric(0), growth_yoy = numeric(0),
-      growth_cumulative = numeric(0), index_100 = numeric(0),
-      stringsAsFactors = FALSE
-    ))
-  }
-
-  agg <- stats::aggregate(trade_value_usd ~ year, data = df, FUN = sum, na.rm = TRUE)
-  names(agg)[2] <- "value"
-  agg <- agg[order(agg$year), ]
-
-  base <- agg$value[1]
-  agg$growth_yoy <- c(NA_real_, diff(agg$value) / utils::head(agg$value, -1) * 100)
-  agg$growth_yoy <- round(agg$growth_yoy, 2)
-  agg$growth_cumulative <- round((agg$value / base - 1) * 100, 2)
-  agg$index_100 <- round(agg$value / base * 100, 2)
-
-  rownames(agg) <- NULL
-  agg
+  x <- ct_trade(reporter, partner, commodity, flow, year = years, cache = cache)
+  value <- as.vector(tapply(x$trade_value_usd, factor(x$year, years), sum))
+  gone <- years[is.na(value)]
+  if (length(gone) && nrow(x)) cli::cli_warn("No trade was reported for {gone}.")
+  ok <- !is.na(value)
+  out <- data.frame(year = years[ok], value = value[ok])
+  before <- value[match(out$year - 1L, years)]
+  out$growth_yoy <- round(100 * (out$value / before - 1), 2)
+  out$growth_cumulative <- round(100 * (out$value / out$value[1L] - 1), 2)
+  out$index_100 <- round(100 * out$value / out$value[1L], 2)
+  if (nrow(out)) out else ct_blank(out)
 }
 
-
-#' World Trade Share
+#' Share of world trade
 #'
-#' Compute a country's share of world trade in a given commodity.
+#' A country's share of world exports or imports of a product.
 #'
-#' @param reporter Character. Reporter country ISO3 code.
-#' @param commodity Character. Commodity code. Default `"TOTAL"`.
-#' @param flow Character. `"X"` or `"M"`. Default `"X"`.
-#' @param year Integer. Year to query.
-#' @param cache Logical. Default `TRUE`.
+#' The world is the sum over the countries that have reported for the year, so
+#' shares for a recent year fall as more report.
 #'
-#' @return A data.frame with columns: commodity_code, reporter_value,
-#'   world_value, share_pct.
-#'
+#' @inheritParams ct_top_products
+#' @param commodity Product codes, one or more. `"TOTAL"` (the default) is all
+#'   goods.
+#' @return A data frame with columns `commodity_code`, `reporter_value` and
+#'   `world_value` (US dollars), `share_pct` and `commodity_desc`, highest share
+#'   first.
 #' @export
-#'
 #' @examples
 #' \donttest{
 #' op <- options(comtrade.cache_dir = tempdir())
-#'
-#' sh <- tryCatch(ct_share("AUS", commodity = "2601", flow = "X", year = 2023),
-#'                error = function(e) NULL)
-#' if (!is.null(sh)) head(sh)
-#'
+#' try({
+#'   # Australia's share of world iron ore exports
+#'   ct_share("AUS", commodity = "2601", year = 2023)
+#' })
 #' options(op)
 #' }
 ct_share <- function(reporter, commodity = "TOTAL", flow = "X",
                      year = NULL, cache = TRUE) {
-  flow <- ct_validate_flow(flow)[1]
-  if (is.null(year)) year <- as.integer(format(Sys.Date(), "%Y")) - 1L
-  year <- ct_validate_year(year)[1]
-
-  country <- ct_trade(reporter, "0", commodity, flow, year, cache = cache)
-  world <- ct_trade("0", "0", commodity, flow, year, cache = cache)
-
-  if (nrow(country) == 0L || nrow(world) == 0L) {
-    return(data.frame(
-      commodity_code = character(0), reporter_value = numeric(0),
-      world_value = numeric(0), share_pct = numeric(0),
-      stringsAsFactors = FALSE
-    ))
-  }
-
-  out <- merge(
-    stats::aggregate(trade_value_usd ~ commodity_code, data = country, FUN = sum),
-    stats::aggregate(trade_value_usd ~ commodity_code, data = world, FUN = sum),
-    by = "commodity_code", suffixes = c("_reporter", "_world")
-  )
-  names(out) <- c("commodity_code", "reporter_value", "world_value")
-  out$share_pct <- round(out$reporter_value / out$world_value * 100, 4)
+  code <- ct_country(reporter, "reporter", many = FALSE)
+  commodity <- ct_commodity(commodity)
+  flow <- ct_flow(flow, one = TRUE)
+  period <- ct_one_year(year, code, cache)
+  own <- ct_trade(reporter, "0", commodity, flow, as.integer(period), cache = cache)
+  world <- if (nrow(own)) ct_world(commodity, flow, period, cache, "world trade")
+  if (is.null(world)) world <- ct_no_rows()
+  i <- match(own$commodity_code, world$code)
+  out <- data.frame(commodity_code = own$commodity_code, reporter_value = own$trade_value_usd,
+                    world_value = world$value[i],
+                    share_pct = round(100 * own$trade_value_usd / world$value[i], 4),
+                    commodity_desc = own$commodity_desc)
   out <- out[order(-out$share_pct), ]
   rownames(out) <- NULL
   out
 }
 
-
-#' Compare Countries
+#' Compare countries' trade
 #'
-#' Compare multiple countries' trade in a given commodity, showing exports,
-#' imports, balance, and revealed comparative advantage.
+#' Exports, imports and the balance of several countries, and for a product their
+#' revealed comparative advantage (see [ct_rca()]).
 #'
-#' @param reporters Character vector. ISO3 codes for countries to compare.
-#' @param commodity Character. Commodity code. Default `"TOTAL"`.
-#' @param year Integer. Year to query.
-#' @param cache Logical. Default `TRUE`.
-#'
-#' @return A data.frame with columns: reporter, reporter_desc, exports,
-#'   imports, balance, rca.
-#'
+#' @inheritParams ct_balance
+#' @param reporters Two countries or more, as ISO 3-letter codes.
+#' @param year One year. `NULL` (the default) is the last year they have all
+#'   reported.
+#' @return A data frame with a row for each country and columns `reporter` (as you
+#'   gave it), `reporter_desc`, `exports`, `imports` and `balance` (US dollars),
+#'   and `rca`, which is 1 for total trade. Figures a country did not report are
+#'   missing.
 #' @export
-#'
 #' @examples
 #' \donttest{
 #' op <- options(comtrade.cache_dir = tempdir())
-#'
-#' cmp <- tryCatch(ct_compare(c("GBR", "DEU", "FRA"), commodity = "87",
-#'                            year = 2023),
-#'                 error = function(e) NULL)
-#' if (!is.null(cmp)) head(cmp)
-#'
+#' try({
+#'   # Trade in vehicles
+#'   ct_compare(c("GBR", "DEU", "FRA"), commodity = "87", year = 2023)
+#' })
 #' options(op)
 #' }
 ct_compare <- function(reporters, commodity = "TOTAL", year = NULL,
                        cache = TRUE) {
   if (length(reporters) < 2L) {
-    cli::cli_abort("{.arg reporters} must contain at least 2 countries.")
+    cli::cli_abort("{.arg reporters} must have at least two countries.")
   }
-  if (is.null(year)) year <- as.integer(format(Sys.Date(), "%Y")) - 1L
-  year <- ct_validate_year(year)[1]
+  codes <- ct_country(reporters, "reporters")
+  if (is.null(codes)) cli::cli_abort("Name the countries in {.arg reporters}.")
+  commodity <- ct_commodity(commodity)
+  if (length(commodity) != 1L || grepl("^AG|^ALL", commodity)) {
+    cli::cli_abort("{.arg commodity} must be one product code here.")
+  }
+  period <- ct_one_year(year, codes, cache)
+  year <- ct_years(period)
+  x <- ct_trade(reporters, "0", unique(c(commodity, "TOTAL")), c("X", "M"), year, cache = cache)
+  world <- if (commodity != "TOTAL") ct_world(c(commodity, "TOTAL"), "X", period, cache, "world exports")
+  world_share <- if (!is.null(world)) world$value[world$code == commodity] / world$value[world$code == "TOTAL"]
 
-  results <- lapply(reporters, function(r) {
-    bal <- ct_balance(r, "0", year, commodity, cache)
-    if (nrow(bal) == 0L) {
-      return(data.frame(
-        reporter = r, reporter_desc = NA_character_,
-        exports = 0, imports = 0, balance = 0, rca = NA_real_,
-        stringsAsFactors = FALSE
-      ))
+  out <- lapply(reporters, function(r) {
+    mine <- x[x$reporter %in% ct_country(r, "reporters", year), ]
+    pick <- function(flow, what) {
+      v <- mine$trade_value_usd[mine$flow == flow & mine$commodity_code == what]
+      # No row for a product means no trade, if the country reported at all
+      if (length(v)) sum(v) else if (what != "TOTAL" && !is.na(pick(flow, "TOTAL"))) 0 else NA_real_
     }
-    data.frame(
-      reporter = r,
-      reporter_desc = bal$partner_desc[1],
-      exports = sum(bal$exports, na.rm = TRUE),
-      imports = sum(bal$imports, na.rm = TRUE),
-      balance = sum(bal$balance, na.rm = TRUE),
-      rca = NA_real_,
-      stringsAsFactors = FALSE
-    )
+    exports <- pick("X", commodity)
+    imports <- pick("M", commodity)
+    rca <- if (commodity == "TOTAL") 1 else exports / pick("X", "TOTAL") / world_share
+    data.frame(reporter = r, reporter_desc = ct_name(ct_country(r, "reporters", year))[1L],
+               exports = exports, imports = imports, balance = exports - imports,
+               rca = if (length(rca) && !is.na(exports)) round(rca, 4) else NA_real_)
   })
-
-  out <- do.call(rbind, results)
+  out <- do.call(rbind, out)
   rownames(out) <- NULL
   out
-}
-
-
-#' Empty balance data.frame
-#' @noRd
-ct_empty_balance <- function() {
-  data.frame(
-    partner = character(0), partner_desc = character(0),
-    year = integer(0), exports = numeric(0),
-    imports = numeric(0), balance = numeric(0),
-    stringsAsFactors = FALSE
-  )
 }

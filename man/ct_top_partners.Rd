@@ -2,36 +2,42 @@
 % Please edit documentation in R/analytics.R
 \name{ct_top_partners}
 \alias{ct_top_partners}
-\title{Top Trading Partners}
+\title{Largest trading partners}
 \usage{
 ct_top_partners(reporter, flow = "X", year = NULL, n = 20L, cache = TRUE)
 }
 \arguments{
-\item{reporter}{Character. Reporter country ISO3 code.}
+\item{reporter}{ISO 3-letter code of the reporting country, such as \code{"GBR"}.}
 
-\item{flow}{Character. \code{"X"} for exports, \code{"M"} for imports. Default \code{"X"}.}
+\item{flow}{\code{"X"} (exports, the default) or \code{"M"} (imports).}
 
-\item{year}{Integer. Year to query.}
+\item{year}{One year. \code{NULL} (the default) is the last year reported.}
 
-\item{n}{Integer. Number of top partners to return. Default 20.}
+\item{n}{Number of partners to return.}
 
-\item{cache}{Logical. Default \code{TRUE}.}
+\item{cache}{If \code{TRUE} (the default), keep the reply for 24 hours.}
 }
 \value{
-A data.frame with columns: partner, partner_desc, value,
-share_pct, rank.
+A data frame with columns \code{partner} (UN code), \code{partner_desc}, \code{value}
+(US dollars), \code{share_pct} and \code{rank}.
 }
 \description{
-Rank a country's trading partners by total trade value.
+A country's exports or imports by partner, largest first, with the share of
+its total trade.
+}
+\details{
+Some trade has no partner named: \verb{Areas, nes} ("not elsewhere specified"),
+\code{Bunkers}, \verb{Free Zones} and \verb{Special Categories}. It can be large. It was 17\%
+of Australia's exports in 2023, when Australia did not say where some of its
+gas went.
 }
 \examples{
 \donttest{
 op <- options(comtrade.cache_dir = tempdir())
-
-top <- tryCatch(ct_top_partners("GBR", flow = "X", year = 2023),
-                error = function(e) NULL)
-if (!is.null(top)) head(top)
-
+try({
+  # Where the UK's exports go
+  ct_top_partners("GBR", year = 2023, n = 10)
+})
 options(op)
 }
 }

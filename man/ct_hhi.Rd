@@ -2,57 +2,55 @@
 % Please edit documentation in R/analytics.R
 \name{ct_hhi}
 \alias{ct_hhi}
-\title{Trade Concentration Index (HHI)}
+\title{Trade concentration}
 \usage{
 ct_hhi(
   reporter,
   flow = "X",
   year = NULL,
-  by = "partner",
+  by = c("partner", "product"),
   level = 2L,
   cache = TRUE
 )
 }
 \arguments{
-\item{reporter}{Character. Reporter country ISO3 code.}
+\item{reporter}{ISO 3-letter code of the reporting country, such as \code{"GBR"}.}
 
-\item{flow}{Character. \code{"X"} or \code{"M"}. Default \code{"X"}.}
+\item{flow}{\code{"X"} (exports, the default) or \code{"M"} (imports).}
 
-\item{year}{Integer. Year to query.}
+\item{year}{One year or more. \code{NULL} (the default) is the last year reported.}
 
-\item{by}{Character. Concentrate by \code{"partner"} or \code{"product"}.
-Default \code{"partner"}.}
+\item{by}{\code{"partner"} (the default) or \code{"product"}.}
 
-\item{level}{Integer. HS digit level (only used when \code{by = "product"}).
-Default 2.}
+\item{level}{Digits of the Harmonised System for \code{by = "product"}: \code{2}, \code{4} or
+\code{6}. An index is higher with fewer digits, so compare like with like.}
 
-\item{cache}{Logical. Default \code{TRUE}.}
+\item{cache}{If \code{TRUE} (the default), keep the reply for 24 hours.}
 }
 \value{
-A data.frame with columns: year, hhi, concentration, n_items,
-top_item, top_share_pct.
+A data frame with a row for each year and columns \code{year}, \code{hhi},
+\code{concentration} (\code{"low"}, \code{"moderate"} or \code{"high"}), \code{n_items}, \code{top_item},
+\code{top_share_pct} and \code{unspecified_pct}.
 }
 \description{
-Compute the Herfindahl-Hirschman Index measuring the concentration of
-a country's trade across partners or products.
+The Herfindahl-Hirschman index of a country's exports or imports, by partner
+or by product: the sum of the squared percentage shares. It runs from near 0
+(spread evenly over many) to 10,000 (all with one).
 }
 \details{
-HHI ranges from 0 (perfectly diversified) to 10,000 (single
-partner/product). Interpretation: < 1,500 = low concentration,
-1,500-2,500 = moderate, > 2,500 = high.
+\code{concentration} uses the cut-offs of 1,500 and 2,500 from the 2010 US merger
+guidelines. They were made for markets, so take them as a rough guide.
+
+Trade with no partner or product named counts as if it were one more partner
+or product, which can raise the index. \code{unspecified_pct} says how much there
+is.
 }
 \examples{
 \donttest{
 op <- options(comtrade.cache_dir = tempdir())
-
-# Export partner concentration
-tryCatch(ct_hhi("AUS", flow = "X", year = 2023, by = "partner"),
-         error = function(e) NULL)
-
-# Export product concentration
-tryCatch(ct_hhi("AUS", flow = "X", year = 2023, by = "product"),
-         error = function(e) NULL)
-
+try({
+  ct_hhi("AUS", year = 2023)
+})
 options(op)
 }
 }

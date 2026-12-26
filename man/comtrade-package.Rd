@@ -6,7 +6,7 @@
 \alias{comtrade-package}
 \title{comtrade: Access and Analyse UN Comtrade International Trade Data}
 \description{
-Download and analyse international merchandise and services trade data from the United Nations Comtrade database \url{https://comtrade.un.org/}. Retrieve bilateral trade flows, compute trade analytics (revealed comparative advantage, trade concentration, trade balance), and convert between commodity classifications (Harmonised System 'HS', Standard International Trade Classification 'SITC', Broad Economic Categories 'BEC'). Covers 200+ reporter countries, 60+ years of goods trade data (1962-present), and services trade via Extended Balance of Payments Services ('EBOPS'). Works without registration for basic queries. A free Application Programming Interface ('API') key from \url{https://comtradedeveloper.un.org/} unlocks full access.
+Download and analyse international trade data from the United Nations Comtrade database \url{https://comtrade.un.org/}. Retrieves trade in goods and services by country, partner and product, by year or month, and works out trade balances, revealed comparative advantage, concentration, growth and world shares. Converts between the Harmonised System ('HS'), the Standard International Trade Classification ('SITC') and Broad Economic Categories ('BEC') with the United Nations' own table. Works without registration, within the limits of the public service. A free Application Programming Interface ('API') key from \url{https://comtradedeveloper.un.org/} raises them.
 }
 \seealso{
 Useful links:
@@ -18,11 +18,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Charles Coverdale \email{charlesfcoverdale@gmail.com}
+\strong{Maintainer}: Charles Coverdale \email{charlesfcoverdale@gmail.com} (\href{https://orcid.org/0009-0005-0405-6153}{ORCID})
 
 Authors:
 \itemize{
-  \item Charles Coverdale \email{charlesfcoverdale@gmail.com}
+  \item Charles Coverdale \email{charlesfcoverdale@gmail.com} (\href{https://orcid.org/0009-0005-0405-6153}{ORCID})
 }
 
 }

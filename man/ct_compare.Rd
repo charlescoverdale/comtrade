@@ -2,36 +2,37 @@
 % Please edit documentation in R/analytics.R
 \name{ct_compare}
 \alias{ct_compare}
-\title{Compare Countries}
+\title{Compare countries' trade}
 \usage{
 ct_compare(reporters, commodity = "TOTAL", year = NULL, cache = TRUE)
 }
 \arguments{
-\item{reporters}{Character vector. ISO3 codes for countries to compare.}
+\item{reporters}{Two countries or more, as ISO 3-letter codes.}
 
-\item{commodity}{Character. Commodity code. Default \code{"TOTAL"}.}
+\item{commodity}{One product code. \code{"TOTAL"} (the default) is all goods.}
 
-\item{year}{Integer. Year to query.}
+\item{year}{One year. \code{NULL} (the default) is the last year they have all
+reported.}
 
-\item{cache}{Logical. Default \code{TRUE}.}
+\item{cache}{If \code{TRUE} (the default), keep the reply for 24 hours.}
 }
 \value{
-A data.frame with columns: reporter, reporter_desc, exports,
-imports, balance, rca.
+A data frame with a row for each country and columns \code{reporter} (as you
+gave it), \code{reporter_desc}, \code{exports}, \code{imports} and \code{balance} (US dollars),
+and \code{rca}, which is 1 for total trade. Figures a country did not report are
+missing.
 }
 \description{
-Compare multiple countries' trade in a given commodity, showing exports,
-imports, balance, and revealed comparative advantage.
+Exports, imports and the balance of several countries, and for a product their
+revealed comparative advantage (see \code{\link[=ct_rca]{ct_rca()}}).
 }
 \examples{
 \donttest{
 op <- options(comtrade.cache_dir = tempdir())
-
-cmp <- tryCatch(ct_compare(c("GBR", "DEU", "FRA"), commodity = "87",
-                           year = 2023),
-                error = function(e) NULL)
-if (!is.null(cmp)) head(cmp)
-
+try({
+  # Trade in vehicles
+  ct_compare(c("GBR", "DEU", "FRA"), commodity = "87", year = 2023)
+})
 options(op)
 }
 }

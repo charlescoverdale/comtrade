@@ -2,41 +2,48 @@
 % Please edit documentation in R/analytics.R
 \name{ct_rca}
 \alias{ct_rca}
-\title{Revealed Comparative Advantage (Balassa Index)}
+\title{Revealed comparative advantage}
 \usage{
 ct_rca(reporter, year = NULL, level = 2L, cache = TRUE)
 }
 \arguments{
-\item{reporter}{Character. Reporter country ISO3 code.}
+\item{reporter}{ISO 3-letter code of the reporting country, such as \code{"GBR"}.}
 
-\item{year}{Integer. Year to query.}
+\item{year}{One year. \code{NULL} (the default) is the last year reported.}
 
-\item{level}{Integer. HS digit level: 2, 4, or 6. Default 2.}
+\item{level}{Digits of the Harmonised System: \code{2} (the default, 97 chapters),
+\code{4} or \code{6}. Without a key, level 6 takes about 15 requests.}
 
-\item{cache}{Logical. Default \code{TRUE}.}
+\item{cache}{If \code{TRUE} (the default), keep the reply for 24 hours.}
 }
 \value{
-A data.frame with columns: commodity_code, commodity_desc,
-reporter_value, world_value, reporter_share, world_share, rca,
-has_advantage.
+A data frame with a row for each product and columns
+\code{commodity_code}, \code{commodity_desc}, \code{reporter_value} and \code{world_value} (US
+dollars), \code{reporter_share} and \code{world_share} (from 0 to 1), \code{rca} and
+\code{has_advantage}, highest index first.
 }
 \description{
-Compute the Revealed Comparative Advantage for a country's exports.
-RCA > 1 indicates the country has a comparative advantage in that product.
+The Balassa index: a product's share of a country's exports, divided by its
+share of world exports. Above 1, the country exports relatively more of the
+product than the world does.
 }
 \details{
-The Balassa index is defined as:
-RCA = (country exports of product i / country total exports) /
-(world exports of product i / world total exports)
+World exports are the sum over the countries that have reported for the year,
+so figures for a recent year change as more report. The UN takes about half a
+minute to add them up.
 }
 \examples{
 \donttest{
 op <- options(comtrade.cache_dir = tempdir())
-
-rca <- tryCatch(ct_rca("AUS", year = 2023), error = function(e) NULL)
-# Products where Australia has comparative advantage
-if (!is.null(rca)) rca[rca$has_advantage, ]
-
+try({
+  rca <- ct_rca("AUS", year = 2023)
+  head(rca[rca$has_advantage, ])
+})
 options(op)
 }
+}
+\references{
+Balassa, B. (1965). Trade liberalisation and "revealed"
+comparative advantage. \emph{The Manchester School}, 33(2), 99-123.
+\doi{10.1111/j.1467-9957.1965.tb00050.x}
 }

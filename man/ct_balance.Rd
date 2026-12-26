@@ -2,7 +2,7 @@
 % Please edit documentation in R/analytics.R
 \name{ct_balance}
 \alias{ct_balance}
-\title{Trade Balance by Partner}
+\title{Trade balance}
 \usage{
 ct_balance(
   reporter,
@@ -13,35 +13,40 @@ ct_balance(
 )
 }
 \arguments{
-\item{reporter}{Character. Reporter country ISO3 code.}
+\item{reporter}{ISO 3-letter code of the reporting country, such as \code{"GBR"}.}
 
-\item{partner}{Character. Partner country code, or \code{"0"} for World.
-Default \code{"0"}.}
+\item{partner}{The country traded with, or several. \code{"0"} (the default) is the
+world, and \code{"all"} every partner.}
 
-\item{year}{Integer. Year(s) to query.}
+\item{year}{One year or more. \code{NULL} (the default) is the last year reported.}
 
-\item{commodity}{Character. Commodity code. Default \code{"TOTAL"}.}
+\item{commodity}{One product code. \code{"TOTAL"} (the default) is all goods.}
 
-\item{cache}{Logical. Default \code{TRUE}.}
+\item{cache}{If \code{TRUE} (the default), keep the reply for 24 hours.}
 }
 \value{
-A data.frame with columns: partner, partner_desc, year, exports,
-imports, balance.
+A data frame with columns \code{partner}, \code{partner_desc}, \code{year}, \code{exports},
+\code{imports} and \code{balance}, in US dollars.
 }
 \description{
-Compute the trade balance (exports minus imports) for a reporter country
-against each trading partner.
+Exports less imports of goods, by partner and year.
+}
+\details{
+Exports are valued free on board and imports with insurance and freight, as
+countries report them, so a balance is a little lower than one on a common
+basis.
+
+For total trade, \code{exports} or \code{imports} is missing if the country did not
+report it. For a product or a single partner it is zero, since the UN keeps no
+row where there was no trade.
 }
 \examples{
 \donttest{
 op <- options(comtrade.cache_dir = tempdir())
-
-# The Comtrade API is rate-limited and can return a non-JSON response
-# under load. tryCatch so the example degrades gracefully if that
-# happens during the CRAN check.
-bal <- tryCatch(ct_balance("GBR", year = 2023), error = function(e) NULL)
-if (!is.null(bal)) head(bal)
-
+try({
+  # US goods balance with China
+  ct_balance("USA", partner = "CHN", year = 2023)
+})
 options(op)
 }
 }

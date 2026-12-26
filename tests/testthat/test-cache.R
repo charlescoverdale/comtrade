@@ -8,7 +8,8 @@ test_that("clearing the cache leaves the user's own files alone", {
     options(op)
     unlink(dir, recursive = TRUE)
   }, add = TRUE)
-  cached <- c("endpoint=trade_reporter=826_partner=0.rds")
+  cached <- c("endpoint=trade_reporter=826_partner=0.rds",
+              ct_cache_name("data", list("a")), ct_cache_name("available", list("a")))
   own <- c(
     "thesis.docx",
     "my_data.rds",

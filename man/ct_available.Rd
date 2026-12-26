@@ -2,28 +2,33 @@
 % Please edit documentation in R/reference.R
 \name{ct_available}
 \alias{ct_available}
-\title{Check Data Availability}
+\title{What a country has reported}
 \usage{
-ct_available(reporter, cache = TRUE)
+ct_available(reporter, cache = TRUE, type = "C", frequency = "A")
 }
 \arguments{
-\item{reporter}{Character. Reporter country ISO3 code.}
+\item{reporter}{ISO 3-letter code of the country, such as \code{"GBR"}.}
 
-\item{cache}{Logical. Cache results. Default \code{TRUE}.}
+\item{cache}{If \code{TRUE} (the default), keep the reply for a day.}
+
+\item{type}{\code{"C"} (goods, the default) or \code{"S"} (services).}
+
+\item{frequency}{\code{"A"} (annual, the default) or \code{"M"} (monthly, goods only).}
 }
 \value{
-A data.frame with columns: year, classification, type (C/S),
-frequency (A/M).
+A data frame with columns \code{year}, \code{period} (year or month, as text),
+\code{classification} (the edition the country used), \code{type} and \code{frequency},
+latest first.
 }
 \description{
-Check which years and classifications have data available for a given
-reporter country.
+The years or months for which a country has data in UN Comtrade.
 }
 \examples{
 \donttest{
 op <- options(comtrade.cache_dir = tempdir())
-avail <- tryCatch(ct_available("GBR"), error = function(e) NULL)
-if (!is.null(avail)) head(avail)
+try({
+  head(ct_available("GBR"))
+})
 options(op)
 }
 }

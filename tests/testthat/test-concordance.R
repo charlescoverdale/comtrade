@@ -1,62 +1,44 @@
-test_that("ct_concordance converts HS to SITC", {
-  out <- ct_concordance("27", from = "HS", to = "SITC")
-  expect_s3_class(out, "data.frame")
-  expect_named(out, c("from_code", "from_desc", "to_code", "to_desc"))
-  expect_equal(nrow(out), 1L)
-  expect_equal(out$from_code, "27")
-  expect_equal(out$to_code, "3")
+# Expected values are from the UN's file, "HS-SITC-BEC Correlations_2022".
+
+best <- function(...) {
+  x <- suppressWarnings(ct_concordance(...))
+  x$to_code[!duplicated(x$from_code)]
+}
+
+test_that("chapters go to the UN's SITC section and BEC category", {
+  # All eight were wrong until 0.1.2.
+  expect_equal(best(c("05", "37", "40", "41", "46", "67", "93", "97"), "HS", "SITC"), c("2", "8", "6", "6", "8", "8", "8", "8"))
+  # In BEC, 5 is transport equipment and 6 consumption goods. The old table used 5 for consumer goods.
+  expect_equal(best(c("61", "64", "87", "88"), "HS", "BEC"), c("6", "6", "5", "5"))
+  x <- ct_concordance("40", "HS", "SITC")
+  expect_equal(x$products[x$to_code == "6"], 56L)
 })
 
-test_that("ct_concordance converts HS to BEC", {
-  out <- ct_concordance("27", from = "HS", to = "BEC")
-  expect_s3_class(out, "data.frame")
-  expect_equal(out$to_code, "3")
+test_that("every level works in every direction", {
+  expect_equal(best("270900", "HS", "SITC", digits = 4), "3330")
+  expect_equal(best("270900", "HS", "BEC", digits = 2), "31")
+  expect_true("27" %in% ct_concordance("3", "SITC", "HS")$to_code)
+  expect_true("270900" %in% ct_concordance("333", "SITC", "HS", digits = 6)$to_code)
+  expect_true(all(substr(ct_concordance("5", "BEC", "HS", digits = 4)$to_code, 1, 2) != "01"))
+  x <- ct_concordance(c("87", "01"), "HS", "SITC")
+  expect_equal(unique(x$from_code), c("87", "01"))
+  expect_false(anyNA(x$from_desc) || anyNA(x$to_desc))
 })
 
-test_that("ct_concordance converts SITC to HS", {
-  out <- ct_concordance("3", from = "SITC", to = "HS")
-  expect_s3_class(out, "data.frame")
-  expect_true(nrow(out) >= 1L)
-  expect_true("27" %in% out$to_code)
+test_that("a six-digit code from an older edition is found", {
+  old <- links$hs[links$edition == "92"][1L]
+  expect_false(old %in% links$hs[links$edition == "22"])
+  expect_gt(nrow(ct_concordance(old, "HS", "SITC")), 0L)
 })
 
-test_that("ct_concordance handles multiple codes", {
-  out <- ct_concordance(c("27", "84"), from = "HS", to = "SITC")
-  expect_true(nrow(out) == 2L)
-  expect_true("3" %in% out$to_code)
-  expect_true("7" %in% out$to_code)
-})
-
-test_that("ct_concordance rejects same from and to", {
-  expect_error(ct_concordance("27", from = "HS", to = "HS"), "different")
-})
-
-test_that("ct_concordance rejects invalid classification", {
-  expect_error(ct_concordance("27", from = "XX", to = "HS"), "must be one of")
-})
-
-test_that("ct_concordance warns on no match", {
-  expect_warning(
-    out <- ct_concordance("99", from = "SITC", to = "HS"),
-    "No concordance"
-  )
-  expect_equal(nrow(out), 0L)
-})
-
-test_that("concordance table has consistent lengths", {
-  tbl <- comtrade:::ct_concordance_table()
-  expect_equal(nrow(tbl), 96L)
-  expect_equal(length(unique(nchar(tbl$hs_code))), 1L)
-  expect_true(all(nchar(tbl$hs_code) == 2L))
-})
-
-test_that("ct_concordance covers major HS chapters", {
-  # Crude oil (HS 27) -> Mineral fuels (SITC 3)
-  expect_equal(ct_concordance("27", "HS", "SITC")$to_code, "3")
-  # Machinery (HS 84) -> Machinery and transport (SITC 7)
-  expect_equal(ct_concordance("84", "HS", "SITC")$to_code, "7")
-  # Vehicles (HS 87) -> Machinery and transport (SITC 7)
-  expect_equal(ct_concordance("87", "HS", "SITC")$to_code, "7")
-  # Pharmaceuticals (HS 30) -> Chemicals (SITC 5)
-  expect_equal(ct_concordance("30", "HS", "SITC")$to_code, "5")
+test_that("codes with no match are named", {
+  expect_warning(x <- ct_concordance(c("27", "77"), "HS", "SITC"), "\"77\"")
+  expect_equal(unique(x$from_code), "27")
+  expect_warning(x <- ct_concordance("77", "HS", "SITC"))
+  expect_named(x, c("from_code", "from_desc", "to_code", "to_desc", "products"))
+  expect_equal(nrow(x), 0L)
+  expect_error(ct_concordance(1), "must be text")
+  expect_error(ct_concordance("01", "HS", "HS"), "different")
+  expect_error(ct_concordance("01", "HS", "NACE"), "must be")
+  expect_error(ct_concordance("01", "HS", "SITC", digits = 6), "digits")
 })

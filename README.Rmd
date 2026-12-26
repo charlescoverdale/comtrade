@@ -1,0 +1,146 @@
+<!-- README.md is made from README.Rmd by data-raw/readme.R. Edit README.Rmd. -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE, warning = FALSE, error = FALSE)
+options(width = 95, cli.num_colors = 1L, cli.width = 90)
+library(comtrade)
+# Long product names are cut to fit the page
+short <- function(x) {
+  for (k in grep("desc|top_item", names(x))) x[[k]] <- strtrim(x[[k]], 40)
+  x
+}
+knit_print.data.frame <- function(x, ...) print(short(x), row.names = FALSE)
+```
+
+# comtrade
+[![CRAN status](https://www.r-pkg.org/badges/version/comtrade)](https://CRAN.R-project.org/package=comtrade) [![CRAN downloads](https://cranlogs.r-pkg.org/badges/comtrade)](https://CRAN.R-project.org/package=comtrade) [![Total Downloads](https://cranlogs.r-pkg.org/badges/grand-total/comtrade)](https://CRAN.R-project.org/package=comtrade) [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+
+**comtrade** downloads international trade data from the [United Nations Comtrade](https://comtrade.un.org/) database and works out the usual indicators: trade balances, revealed comparative advantage, concentration, growth and world shares.
+
+Around 200 countries and areas report their trade to the UN by partner and product. The database covers goods from 1962, by year and for many countries by month, down to six-digit Harmonised System (HS) products. It has services for some countries from 2000.
+
+```r
+install.packages("comtrade")
+```
+
+You don't need an account or a key. A free key makes large requests faster: see [below](#a-free-key).
+
+## Trade between countries
+
+```{r}
+library(comtrade)
+
+# US trade in goods with Mexico
+us <- ct_trade("USA", partner = "MEX", year = 2023)
+us[c("reporter_desc", "partner_desc", "flow_desc", "commodity_desc", "year", "trade_value_usd")]
+```
+
+Countries are ISO 3-letter codes. The UN has its own numbers for some of them (842 for the United States, 251 for France) and a different one before and after a country split or merged. The package looks up the right one for the year.
+
+`partner = "all"` gives every partner, `reporter = "all"` every reporting country, and `commodity = "AG4"` every four-digit product. Without a key the UN sends at most 500 rows at a time and does not say when it has left some out. The package splits large requests and checks the result against the UN's own count of rows.
+
+```{r}
+# US goods balance with China
+ct_balance("USA", partner = "CHN", year = 2020:2023)
+```
+
+## Products and partners
+
+```{r}
+# Australia's largest exports
+ct_top_products("AUS", year = 2023, n = 5)
+
+# And where they go
+ct_top_partners("AUS", year = 2023, n = 5)
+```
+
+"Areas, nes" is trade with no partner named. Australia does not say where some of its gas goes.
+
+`ct_commodities()` searches the UN's product codes:
+
+```{r}
+ct_commodities("lithium", level = 6)
+```
+
+## Indicators
+
+```{r}
+# What does Australia export relatively more of than the world does?
+rca <- ct_rca("AUS", year = 2023)
+head(rca[c("commodity_code", "commodity_desc", "reporter_value", "world_value", "rca")], 5)
+
+# How concentrated are its export markets?
+ct_hhi("AUS", year = 2023)
+
+# UK export growth
+ct_growth("GBR", years = 2018:2023)
+```
+
+World totals add up the countries that have reported so far, so figures for a recent year change as more do. Values are in current US dollars.
+
+## Converting between classifications
+
+`ct_concordance()` uses the UN's own table linking HS, SITC (Revision 4) and Broad Economic Categories (BEC, Revision 4). A chapter often spans several groups, so you get each one, with the number of six-digit products in it.
+
+```{r}
+# Rubber, HS chapter 40
+ct_concordance("40", from = "HS", to = "SITC")
+```
+
+## Things to know
+
+- Exports are valued free on board and imports with insurance and freight, so one country's exports to another rarely equal the other's reported imports.
+- Re-exports are counted in exports. `flow = "RX"` gives them alone, where a country reports them.
+- A product that a country exports to nobody has no row, so an empty result can mean no trade. If a country has not reported at all, a warning says so.
+- Taiwan's trade is under "Other Asia, nes" (code 490) in the UN's data. `"TWN"` gives you that.
+- The Harmonised System starts in 1988. For earlier years use `classification = "SS"`.
+- Many countries take a year or more to report. `ct_available("GBR")` lists what there is, and by default you get the last year reported.
+
+## Functions
+
+| Function | What it gives |
+|---|---|
+| `ct_trade()` | Goods trade by country, partner and product |
+| `ct_services()` | Services trade |
+| `ct_balance()` | Exports less imports |
+| `ct_top_products()`, `ct_top_partners()` | Largest products or partners, with shares |
+| `ct_rca()` | Revealed comparative advantage (Balassa index) |
+| `ct_hhi()` | Concentration (Herfindahl-Hirschman index) |
+| `ct_growth()` | Growth by year |
+| `ct_share()` | Share of world trade |
+| `ct_compare()` | Several countries side by side |
+| `ct_concordance()` | HS, SITC and BEC codes matched |
+| `ct_commodities()`, `ct_reporters()` | Search products, list countries |
+| `ct_available()` | Years or months a country has reported |
+| `ct_set_key()`, `ct_cache_clear()` | Set a key, clear saved replies |
+
+## A free key
+
+Without a key each request is limited to 500 rows and one year, with a few seconds between requests. A free key from the [UN's developer site](https://comtradedeveloper.un.org/) raises that to 100,000 rows and 12 years.
+
+```r
+ct_set_key("your-key")
+```
+
+To keep it, run `file.edit("~/.Renviron")`, add the line `COMTRADE_API_KEY=your-key` and restart R.
+
+Replies are kept for 24 hours in `tools::R_user_dir("comtrade", "cache")`. Use `cache = FALSE` for a fresh copy.
+
+## comtrade or comtradr?
+
+[comtradr](https://docs.ropensci.org/comtradr/) is the established package for the same service, reviewed by rOpenSci. It needs a key and gives you the UN's data with more of its options, such as mode of transport and customs procedure. comtrade works without a key, and adds the indicators and the classification table.
+
+## Related packages
+
+| Package | Data |
+|---|---|
+| [`ons`](https://github.com/charlescoverdale/ons) | UK trade from the Office for National Statistics |
+| [`hmrc`](https://github.com/charlescoverdale/hmrc) | UK customs duties and tax receipts |
+| [`readimf`](https://github.com/charlescoverdale/readimf) | IMF data, including trade between countries |
+| [`readoecd`](https://github.com/charlescoverdale/readoecd) | OECD data, including current accounts |
+
+## Source and licence
+
+Data are from [UN Comtrade](https://comtrade.un.org/), under the UN's [terms](https://uncomtrade.org/docs/policy-on-use-and-re-dissemination/). This package is not affiliated with or endorsed by the United Nations. The code is under the MIT licence.
+
+Found a problem? Please [open an issue](https://github.com/charlescoverdale/comtrade/issues).
