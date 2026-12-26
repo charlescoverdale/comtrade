@@ -5,40 +5,40 @@
 Fetch trade flows from the UN Comtrade API
 
 - [`ct_trade()`](https://charlescoverdale.github.io/comtrade/reference/ct_trade.md)
-  : Get Bilateral Trade Data
+  : Goods trade between countries
 - [`ct_services()`](https://charlescoverdale.github.io/comtrade/reference/ct_services.md)
-  : Get Services Trade Data
+  : Services trade
 - [`ct_reporters()`](https://charlescoverdale.github.io/comtrade/reference/ct_reporters.md)
-  : List Reporter Countries
+  : Countries and areas
 - [`ct_commodities()`](https://charlescoverdale.github.io/comtrade/reference/ct_commodities.md)
-  : Search Commodity Codes
+  : Search product codes
 - [`ct_set_key()`](https://charlescoverdale.github.io/comtrade/reference/ct_set_key.md)
-  : Set the Comtrade API Key
+  : Set your UN Comtrade key
 - [`ct_available()`](https://charlescoverdale.github.io/comtrade/reference/ct_available.md)
-  : Check Data Availability
+  : What a country has reported
 
 ## Analysis
 
 Trade indicators and market structure
 
 - [`ct_rca()`](https://charlescoverdale.github.io/comtrade/reference/ct_rca.md)
-  : Revealed Comparative Advantage (Balassa Index)
+  : Revealed comparative advantage
 - [`ct_hhi()`](https://charlescoverdale.github.io/comtrade/reference/ct_hhi.md)
-  : Trade Concentration Index (HHI)
+  : Trade concentration
 - [`ct_balance()`](https://charlescoverdale.github.io/comtrade/reference/ct_balance.md)
-  : Trade Balance by Partner
+  : Trade balance
 - [`ct_growth()`](https://charlescoverdale.github.io/comtrade/reference/ct_growth.md)
-  : Trade Growth Over Time
+  : Growth in trade
 - [`ct_share()`](https://charlescoverdale.github.io/comtrade/reference/ct_share.md)
-  : World Trade Share
+  : Share of world trade
 - [`ct_top_partners()`](https://charlescoverdale.github.io/comtrade/reference/ct_top_partners.md)
-  : Top Trading Partners
+  : Largest trading partners
 - [`ct_top_products()`](https://charlescoverdale.github.io/comtrade/reference/ct_top_products.md)
-  : Top Export or Import Products
+  : Largest traded products
 - [`ct_compare()`](https://charlescoverdale.github.io/comtrade/reference/ct_compare.md)
-  : Compare Countries
+  : Compare countries' trade
 - [`ct_concordance()`](https://charlescoverdale.github.io/comtrade/reference/ct_concordance.md)
-  : Convert Between Trade Classifications
+  : Convert between product classifications
 
 ## Utilities
 

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">comtrade</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,6 +32,46 @@
       <small>Source: <a href="https://github.com/charlescoverdale/comtrade/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="comtrade-development-version">comtrade (development version)<a class="anchor" aria-label="anchor" href="#comtrade-development-version"></a></h2>
+<p>Most of the package has been rewritten. Every function was checked against the UN’s own figures, and many gave no data or wrong data before. Results change.</p>
+<div class="section level3">
+<h3 id="countries-that-returned-nothing-development-version">Countries that returned nothing<a class="anchor" aria-label="anchor" href="#countries-that-returned-nothing-development-version"></a></h3>
+<ul><li><p>The United States, France, India, Switzerland and Norway have data. The UN has its own numbers for them, and the package used the ISO ones.</p></li>
+<li><p>A country that split or merged gets the UN’s number for the year asked for, such as West Germany’s before 1991.</p></li>
+<li><p>Any country the UN lists can be asked for, by ISO code or UN number. A code that does not exist is an error, with a suggestion.</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="functions-that-never-worked-development-version">Functions that never worked<a class="anchor" aria-label="anchor" href="#functions-that-never-worked-development-version"></a></h3>
+<ul><li><p><code><a href="../reference/ct_rca.html">ct_rca()</a></code>, <code><a href="../reference/ct_share.html">ct_share()</a></code> and the <code>rca</code> column of <code><a href="../reference/ct_compare.html">ct_compare()</a></code> asked for the world as a reporting country, which the UN does not have. World totals are now the sum of all the countries that reported.</p></li>
+<li><p><code><a href="../reference/ct_top_partners.html">ct_top_partners()</a></code> and <code><a href="../reference/ct_hhi.html">ct_hhi()</a></code> return partners, not the world alone or an error.</p></li>
+<li><p><code><a href="../reference/ct_services.html">ct_services()</a></code> finds a country’s figures in whichever edition of the services classification it uses.</p></li>
+<li><p>Several years at once, and monthly data for a year, work without a key.</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="wrong-or-missing-figures-development-version">Wrong or missing figures<a class="anchor" aria-label="anchor" href="#wrong-or-missing-figures-development-version"></a></h3>
+<ul><li><p>The UN sends at most 500 rows without a key and does not say when it has left some out. Large requests are now split, and the result is checked against the UN’s own count of rows.</p></li>
+<li><p><code><a href="../reference/ct_concordance.html">ct_concordance()</a></code> uses the UN’s table. The old one had been written by hand and put whole chapters in the wrong group: rubber, for one, was under crude materials. A chapter that spans several groups has a row for each, and codes of any length work. The new column <code>products</code> counts the six-digit products in each match.</p></li>
+<li><p>Shares in <code><a href="../reference/ct_top_products.html">ct_top_products()</a></code> and <code><a href="../reference/ct_top_partners.html">ct_top_partners()</a></code> are of the country’s reported total, and <code><a href="../reference/ct_hhi.html">ct_hhi()</a></code> uses exact shares, not rounded ones. Its new column <code>unspecified_pct</code> says how much trade had no partner or product named.</p></li>
+<li><p><code><a href="../reference/ct_balance.html">ct_balance()</a></code> gives a missing value when a country has not reported its exports or imports, and no longer fails when only one of them exists.</p></li>
+<li><p><code><a href="../reference/ct_growth.html">ct_growth()</a></code> leaves growth missing after a gap in the years, and says which are missing.</p></li>
+<li><p>Weights and quantities that were not reported are missing, not 0.</p></li>
+<li><p><code><a href="../reference/ct_commodities.html">ct_commodities()</a></code> and <code><a href="../reference/ct_reporters.html">ct_reporters()</a></code> use the UN’s lists, which now come with the package. Searches work at every level, for HS, SITC, BEC and services.</p></li>
+<li><p>The default year is the last one the country has reported. It was always last year, for which many countries have no data yet.</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="other-changes-development-version">Other changes<a class="anchor" aria-label="anchor" href="#other-changes-development-version"></a></h3>
+<ul><li>
+<p><code><a href="../reference/ct_trade.html">ct_trade()</a></code> and <code><a href="../reference/ct_services.html">ct_services()</a></code> have new columns <code>reporter_iso</code> and <code>partner_iso</code>. <code><a href="../reference/ct_available.html">ct_available()</a></code> covers services, monthly data and years before</p>
+<ol start="1988" style="list-style-type: decimal"><li></li>
+</ol></li>
+<li><p>When the UN refuses a request, its own explanation is shown. Before, a used-up allowance was reported as a bad key.</p></li>
+<li><p>The key goes in a header, not the web address, and <code><a href="../reference/ct_set_key.html">ct_set_key()</a></code> no longer prints it.</p></li>
+<li><p>An empty reply is not saved, so new data are found the same day.</p></li>
+<li><p><code><a href="../reference/ct_cache_clear.html">ct_cache_clear()</a></code> deletes only files that comtrade downloaded. If you had pointed <code>options(comtrade.cache_dir = )</code> at a folder that held your own work, it deleted every <code>.rds</code> file in it. The default cache folder was never affected.</p></li>
+<li><p>The package needs httr2 1.2.2 and jsonlite.</p></li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.2" id="comtrade-012">comtrade 0.1.2<a class="anchor" aria-label="anchor" href="#comtrade-012"></a></h2><p class="text-muted">CRAN release: 2026-12-02</p>
 <ul><li>Requests to the Comtrade API now time out instead of hanging. httr2 sets no transfer timeout, so a server that accepted the connection and then stopped sending stalled the session indefinitely. Every request now aborts if the connection takes over 20 seconds to open or the transfer moves under 1 byte per second for 60 seconds, and surfaces as the usual “Failed to connect to the Comtrade API” error. Set <code>options(comtrade.timeout = &lt;seconds&gt;)</code> for a hard cap on the whole request.</li>

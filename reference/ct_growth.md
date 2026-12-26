@@ -1,6 +1,8 @@
-# Trade Growth Over Time
+# Growth in trade
 
-Compute year-on-year and cumulative trade growth for a bilateral flow.
+The value of a country's trade by year, with growth. Values are in
+current US dollars, so growth includes changes in prices and exchange
+rates.
 
 ## Usage
 
@@ -19,50 +21,59 @@ ct_growth(
 
 - reporter:
 
-  Character. Reporter country ISO3 code.
+  ISO 3-letter code of the reporting country, such as `"GBR"`.
 
 - partner:
 
-  Character. Partner country code. Default `"0"` (World).
+  The country traded with. `"0"` (the default) is the world.
 
 - commodity:
 
-  Character. Commodity code. Default `"TOTAL"`.
+  One product code. `"TOTAL"` (the default) is all goods.
 
 - flow:
 
-  Character. `"X"` or `"M"`. Default `"X"`.
+  `"X"` (exports, the default) or `"M"` (imports).
 
 - years:
 
-  Integer vector. Years to query (at least 2).
+  Two years or more. `NULL` (the default) is the last five years
+  reported.
 
 - cache:
 
-  Logical. Default `TRUE`.
+  If `TRUE` (the default), keep the reply for 24 hours.
 
 ## Value
 
-A data.frame with columns: year, value, growth_yoy, growth_cumulative,
-index_100.
+A data frame with a row for each year reported and columns `year`,
+`value` (US dollars), `growth_yoy` (percent change on the year before,
+missing if that year is), `growth_cumulative` (percent change since the
+first year) and `index_100` (first year = 100).
 
 ## Examples
 
 ``` r
 # \donttest{
 op <- options(comtrade.cache_dir = tempdir())
-
-g <- tryCatch(ct_growth("GBR", flow = "X", years = 2018:2023),
-              error = function(e) NULL)
-#> ℹ No API key set. Using preview endpoint (500 records max, no descriptions).
-#> ℹ For full access (100k records, descriptions), get a free key at
-#>   <https://comtradedeveloper.un.org/>
-#> ℹ Then run: `ct_set_key("your-key")`
+try({
+  ct_growth("GBR", years = 2019:2023)
+})
 #> Waiting 3s for retry backoff ■■■■■■■■■■                      
-#> Waiting 3s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■    
+#> Waiting 3s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■     
 #> Waiting 3s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
-if (!is.null(g)) head(g)
-
+#> Waiting 3s for retry backoff ■■■■■■■■■■■■■■■■■■■■■           
+#> Waiting 3s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
+#> Waiting 3s for retry backoff ■■■■■■■■■■                      
+#> Waiting 3s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
+#> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■                 
+#> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
+#>   year        value growth_yoy growth_cumulative index_100
+#> 1 2019 468322416148         NA              0.00    100.00
+#> 2 2020 395692086586     -15.51            -15.51     84.49
+#> 3 2021 470547786029      18.92              0.48    100.48
+#> 4 2022 543186045501      15.44             15.99    115.99
+#> 5 2023 521207222955      -4.05             11.29    111.29
 options(op)
 # }
 ```

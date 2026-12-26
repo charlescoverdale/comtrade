@@ -13,13 +13,18 @@ ct_cache_clear()
 Invisibly returns `TRUE` if the cache was cleared, `FALSE` if no cache
 directory existed.
 
+## Details
+
+In a folder set with `options(comtrade.cache_dir = )`, only files that
+comtrade downloaded are deleted. Anything else there is left alone.
+
 ## Examples
 
 ``` r
 # \donttest{
-op <- options(comtrade.cache_dir = tempdir())
+op <- options(comtrade.cache_dir = file.path(tempdir(), "comtrade"))
 ct_cache_clear()
-#> Cleared 2 cached files.
+#> No cache directory found.
 options(op)
 # }
 ```

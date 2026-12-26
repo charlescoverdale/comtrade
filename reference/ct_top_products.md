@@ -1,7 +1,7 @@
-# Top Export or Import Products
+# Largest traded products
 
-Rank a country's traded products by value, showing the top N with
-percentage shares.
+A country's exports or imports by product, largest first, with the share
+of its total trade.
 
 ## Usage
 
@@ -20,64 +20,63 @@ ct_top_products(
 
 - reporter:
 
-  Character. Reporter country ISO3 code.
+  ISO 3-letter code of the reporting country, such as `"GBR"`.
 
 - flow:
 
-  Character. `"X"` for exports, `"M"` for imports.
+  `"X"` (exports, the default) or `"M"` (imports).
 
 - year:
 
-  Integer. Year to query.
+  One year. `NULL` (the default) is the last year reported.
 
 - n:
 
-  Integer. Number of top products to return. Default 20.
+  Number of products to return.
 
 - level:
 
-  Integer. HS digit level: 2, 4, or 6. Default 2.
+  Digits of the Harmonised System: `2` (the default, 97 chapters), `4`
+  or `6`. Without a key, level 6 takes about 15 requests.
 
 - cache:
 
-  Logical. Default `TRUE`.
+  If `TRUE` (the default), keep the reply for 24 hours.
 
 ## Value
 
-A data.frame with columns: commodity_code, commodity_desc, value,
-share_pct, rank.
+A data frame with columns `commodity_code`, `commodity_desc`, `value`
+(US dollars), `share_pct` (percent of all the country's exports or
+imports) and `rank`. Chapter 99 is trade the country did not assign to a
+product.
 
 ## Examples
 
 ``` r
 # \donttest{
 op <- options(comtrade.cache_dir = tempdir())
-
-top <- tryCatch(ct_top_products("AUS", flow = "X", year = 2023),
-                error = function(e) NULL)
-if (!is.null(top)) head(top)
+try({
+  # Australia's five largest exports
+  ct_top_products("AUS", year = 2023, n = 5)
+})
 #>   commodity_code
 #> 1             27
 #> 2             26
 #> 3             71
 #> 4             10
 #> 5             25
-#> 6             02
 #>                                                                                                                                                commodity_desc
 #> 1                                                        Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes
 #> 2                                                                                                                                          Ores, slag and ash
 #> 3 Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin
 #> 4                                                                                                                                                     Cereals
 #> 5                                                                                         Salt; sulphur; earths, stone; plastering materials, lime and cement
-#> 6                                                                                                                                  Meat and edible meat offal
 #>          value share_pct rank
 #> 1 129171296046     34.98    1
 #> 2 103636755026     28.07    2
 #> 3  20060925273      5.43    3
 #> 4  12863411422      3.48    4
 #> 5  12815697510      3.47    5
-#> 6  11791322047      3.19    6
-
 options(op)
 # }
 ```

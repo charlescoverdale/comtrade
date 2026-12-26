@@ -1,64 +1,111 @@
-# Convert Between Trade Classifications
+# Convert between product classifications
 
-Convert commodity codes between HS (Harmonized System), SITC, and BEC
-classifications. Uses a built-in concordance table covering the most
-common 2-digit HS chapters mapped to SITC sections and BEC categories.
+Finds the codes in one classification that match those in another: the
+Harmonised System (HS), the Standard International Trade Classification
+(SITC, Revision 4) and Broad Economic Categories (BEC, Revision 4).
 
 ## Usage
 
 ``` r
-ct_concordance(code, from = "HS", to = "SITC")
+ct_concordance(code, from = "HS", to = "SITC", digits = NULL)
 ```
+
+## Source
+
+United Nations Statistics Division, HS-SITC-BEC correlation table 2022,
+<https://unstats.un.org/unsd/classifications/Econ>
 
 ## Arguments
 
 - code:
 
-  Character. The commodity code(s) to convert.
+  Codes to convert, as text, at any level: `"27"`, `"2709"` or
+  `"270900"`.
 
-- from:
+- from, to:
 
-  Character. Source classification: `"HS"`, `"SITC"`, or `"BEC"`.
+  `"HS"`, `"SITC"` or `"BEC"`.
 
-- to:
+- digits:
 
-  Character. Target classification: `"HS"`, `"SITC"`, or `"BEC"`.
+  Digits of the codes to return. By default 2 for HS, and 1 for SITC and
+  BEC.
 
 ## Value
 
-A data.frame with columns: from_code, from_desc, to_code, to_desc.
+A data frame with columns `from_code`, `from_desc`, `to_code`, `to_desc`
+and `products`, the closest match first for each code.
 
 ## Details
 
-For detailed 4/6-digit concordances, see the `concordance` R package on
-CRAN.
+The links are the UN's own, between six-digit HS products, SITC and BEC.
+A chapter often spans several groups, so there is a row for each, with
+the number of six-digit products in it. That is a count of products and
+not of trade, so use it to see how clean a match is and not to share out
+values.
+
+HS codes are from the 2022 edition. A six-digit code that only an
+earlier edition had is found there.
 
 ## Examples
 
 ``` r
-# Convert HS chapter 27 (mineral fuels) to SITC
+# Most of chapter 27, mineral fuels, is SITC section 3
 ct_concordance("27", from = "HS", to = "SITC")
-#>   from_code           from_desc to_code       to_desc
-#> 1        27 Mineral fuels, oils       3 Mineral fuels
+#>   from_code
+#> 1        27
+#> 2        27
+#>                                                                                              from_desc
+#> 1 Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes
+#> 2 Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes
+#>   to_code                                         to_desc products
+#> 1       3 Mineral fuels, lubricants and related materials       41
+#> 2       2         Crude materials, inedible, except fuels        2
 
-# Convert SITC section 0 (food) to HS
-ct_concordance("0", from = "SITC", to = "HS")
-#>    from_code             from_desc to_code                 to_desc
-#> 1          0 Food and live animals      01            Live animals
-#> 2          0 Food and live animals      02                    Meat
-#> 3          0 Food and live animals      03                    Fish
-#> 4          0 Food and live animals      04      Dairy, eggs, honey
-#> 5          0 Food and live animals      05   Other animal products
-#> 6          0 Food and live animals      07              Vegetables
-#> 7          0 Food and live animals      08             Fruit, nuts
-#> 8          0 Food and live animals      09     Coffee, tea, spices
-#> 9          0 Food and live animals      10                 Cereals
-#> 10         0 Food and live animals      11        Milling products
-#> 11         0 Food and live animals      16       Meat preparations
-#> 12         0 Food and live animals      17                  Sugars
-#> 13         0 Food and live animals      18                   Cocoa
-#> 14         0 Food and live animals      19     Cereal preparations
-#> 15         0 Food and live animals      20  Vegetable preparations
-#> 16         0 Food and live animals      21 Misc. food preparations
-#> 17         0 Food and live animals      23   Residues, animal feed
+# Crude oil, in full
+ct_concordance("270900", from = "HS", to = "SITC", digits = 4)
+#>   from_code
+#> 1    270900
+#>                                                                from_desc
+#> 1 Oils; petroleum oils and oils obtained from bituminous minerals, crude
+#>   to_code                                                          to_desc
+#> 1    3330 Petroleum oils and oils obtained from bituminous minerals, crude
+#>   products
+#> 1        1
+
+# The chapters in SITC section 7, machinery and transport
+ct_concordance("7", from = "SITC", to = "HS")
+#>    from_code                         from_desc to_code
+#> 1          7 Machinery and transport equipment      84
+#> 2          7 Machinery and transport equipment      85
+#> 3          7 Machinery and transport equipment      87
+#> 4          7 Machinery and transport equipment      88
+#> 5          7 Machinery and transport equipment      89
+#> 6          7 Machinery and transport equipment      86
+#> 7          7 Machinery and transport equipment      90
+#> 8          7 Machinery and transport equipment      73
+#> 9          7 Machinery and transport equipment      63
+#> 10         7 Machinery and transport equipment      96
+#>                                                                                                                                                                                                                 to_desc
+#> 1                                                                                                                                         Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof
+#> 2                                   Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles
+#> 3                                                                                                                              Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof
+#> 4                                                                                                                                                                               Aircraft, spacecraft, and parts thereof
+#> 5                                                                                                                                                                                  Ships, boats and floating structures
+#> 6  Railway, tramway locomotives, rolling-stock and parts thereof; railway or tramway track fixtures and fittings and parts thereof; mechanical (including electro-mechanical) traffic signalling equipment of all kinds
+#> 7                                                                                     Optical, photographic, cinematographic, measuring, checking, medical or surgical instruments and apparatus; parts and accessories
+#> 8                                                                                                                                                                                                Iron or steel articles
+#> 9                                                                                                                                       Textiles, made up articles; sets; worn clothing and worn textile articles; rags
+#> 10                                                                                                                                                                                  Miscellaneous manufactured articles
+#>    products
+#> 1       536
+#> 2       286
+#> 3        96
+#> 4        25
+#> 5        25
+#> 6        23
+#> 7        14
+#> 8         3
+#> 9         1
+#> 10        1
 ```

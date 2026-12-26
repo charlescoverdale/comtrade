@@ -1,7 +1,6 @@
-# Trade Balance by Partner
+# Trade balance
 
-Compute the trade balance (exports minus imports) for a reporter country
-against each trading partner.
+Exports less imports of goods, by partner and year.
 
 ## Usage
 
@@ -19,47 +18,57 @@ ct_balance(
 
 - reporter:
 
-  Character. Reporter country ISO3 code.
+  ISO 3-letter code of the reporting country, such as `"GBR"`.
 
 - partner:
 
-  Character. Partner country code, or `"0"` for World. Default `"0"`.
+  The country traded with, or several. `"0"` (the default) is the world,
+  and `"all"` every partner.
 
 - year:
 
-  Integer. Year(s) to query.
+  One year or more. `NULL` (the default) is the last year reported.
 
 - commodity:
 
-  Character. Commodity code. Default `"TOTAL"`.
+  One product code. `"TOTAL"` (the default) is all goods.
 
 - cache:
 
-  Logical. Default `TRUE`.
+  If `TRUE` (the default), keep the reply for 24 hours.
 
 ## Value
 
-A data.frame with columns: partner, partner_desc, year, exports,
-imports, balance.
+A data frame with columns `partner`, `partner_desc`, `year`, `exports`,
+`imports` and `balance`, in US dollars.
+
+## Details
+
+Exports are valued free on board and imports with insurance and freight,
+as countries report them, so a balance is a little lower than one on a
+common basis.
+
+For total trade, `exports` or `imports` is missing if the country did
+not report it. For a product or a single partner it is zero, since the
+UN keeps no row where there was no trade.
 
 ## Examples
 
 ``` r
 # \donttest{
 op <- options(comtrade.cache_dir = tempdir())
-
-# The Comtrade API is rate-limited and can return a non-JSON response
-# under load. tryCatch so the example degrades gracefully if that
-# happens during the CRAN check.
-bal <- tryCatch(ct_balance("GBR", year = 2023), error = function(e) NULL)
-#> ℹ No API key set. Using preview endpoint (500 records max, no descriptions).
-#> ℹ For full access (100k records, descriptions), get a free key at
-#>   <https://comtradedeveloper.un.org/>
-#> ℹ Then run: `ct_set_key("your-key")`
-if (!is.null(bal)) head(bal)
-#>   partner partner_desc year      exports      imports     balance
-#> 1       0        World 2023 521207222955 791657207072 -2.7045e+11
-
+try({
+  # US goods balance with China
+  ct_balance("USA", partner = "CHN", year = 2023)
+})
+#> ℹ Using UN Comtrade without a key. Each request is limited to 500 rows, so
+#>   large ones are split and slower.
+#> ℹ Get a free key at <https://comtradedeveloper.un.org/> and pass it to
+#>   `ct_set_key()`.
+#> This message is displayed once per session.
+#> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
+#>   partner partner_desc year      exports      imports       balance
+#> 1     156        China 2023 147805519996 448017376384 -300211856388
 options(op)
 # }
 ```

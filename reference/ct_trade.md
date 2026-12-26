@@ -1,8 +1,7 @@
-# Get Bilateral Trade Data
+# Goods trade between countries
 
-Download merchandise trade data from the UN Comtrade database. Returns
-bilateral trade flows between reporter and partner countries, optionally
-filtered by commodity code and trade flow direction.
+Imports and exports of goods from the UN Comtrade database, by reporting
+country, partner and product.
 
 ## Usage
 
@@ -23,134 +22,129 @@ ct_trade(
 
 - reporter:
 
-  Character. Reporter country ISO3 code (e.g., `"GBR"`, `"USA"`,
-  `"AUS"`) or numeric M49 code. Use `"all"` for all reporters (limited
-  to 1 per query on the free tier).
+  The country reporting the trade, or several: ISO 3-letter codes such
+  as `"GBR"`, or the UN's numbers. `"all"` for every country.
 
 - partner:
 
-  Character. Partner country ISO3 code, or `"0"` / `"W00"` for World
-  (all partners aggregated). Default `"0"` (World).
+  The country traded with, or several. `"0"` (the default) or `"world"`
+  is the total over all partners. `"all"` gives every partner, along
+  with a row for the world, so do not add them up.
 
 - commodity:
 
-  Character. HS commodity code(s). `"TOTAL"` for aggregate trade,
-  `"AG2"` for all 2-digit chapters, or specific codes like `"2709"`
-  (crude petroleum). Default `"TOTAL"`.
+  Product codes as text: `"TOTAL"` (the default), a Harmonised System
+  code of 2, 4 or 6 digits such as `"2709"` for crude oil, or `"AG2"`,
+  `"AG4"` or `"AG6"` for every code with so many digits.
+  [`ct_commodities()`](https://charlescoverdale.github.io/comtrade/reference/ct_commodities.md)
+  searches the codes. SITC also has `"AG1"`, `"AG3"` and `"AG5"`, but
+  many products stop short of five digits, so those rows do not add up
+  to the total.
 
 - flow:
 
-  Character. Trade flow: `"X"` (exports), `"M"` (imports), `"RX"`
-  (re-exports), `"RM"` (re-imports). Can be a vector for multiple flows.
-  Default `c("X", "M")`.
+  `"X"` (exports), `"M"` (imports), `"RX"` (re-exports) or `"RM"`
+  (re-imports). Re-exports are part of exports and re-imports part of
+  imports.
 
 - year:
 
-  Integer. Year(s) to query (1962-present). Can be a vector. Maximum
-  12-year span per query on the free tier. Default: most recent
-  available year.
+  Years from 1962. With monthly data also months, such as `202301`.
+  `NULL` (the default) is the last year the country has reported.
 
 - frequency:
 
-  Character. `"A"` for annual (default), `"M"` for monthly.
+  `"A"` (annual) or `"M"` (monthly). A year of monthly data is twelve
+  requests without a key.
 
 - classification:
 
-  Character. Commodity classification system. Default `"HS"` (latest
-  Harmonized System revision). See
-  [`ct_commodities()`](https://charlescoverdale.github.io/comtrade/reference/ct_commodities.md)
-  for available classifications.
+  `"HS"` (Harmonised System, from 1988) or `"SS"` (SITC, from 1962),
+  each in the edition the country used. A single edition is `"H0"` to
+  `"H6"` or `"S1"` to `"S4"`, and `"B4"` or `"B5"` is Broad Economic
+  Categories.
 
 - cache:
 
-  Logical. Cache results locally for 24 hours. Default `TRUE`.
+  If `TRUE` (the default), keep the reply for 24 hours.
 
 ## Value
 
-A data.frame with columns:
+A data frame with a row for each reporter, partner, flow, product and
+period:
 
-- reporter:
+- reporter, reporter_desc:
 
-  Reporter country code
+  UN code and name of the reporting country
 
-- reporter_desc:
+- partner, partner_desc:
 
-  Reporter country name
+  UN code and name of the partner
 
-- partner:
+- flow, flow_desc:
 
-  Partner country code
+  Trade flow
 
-- partner_desc:
+- commodity_code, commodity_desc:
 
-  Partner country name
+  Product
 
-- flow:
+- year, period:
 
-  Trade flow code (X, M, RX, RM)
-
-- flow_desc:
-
-  Trade flow description
-
-- commodity_code:
-
-  Commodity code
-
-- commodity_desc:
-
-  Commodity description
-
-- year:
-
-  Reference year
-
-- period:
-
-  Reference period (year or year-month)
+  Year, and the year or month (`"202301"`) as text
 
 - trade_value_usd:
 
-  Trade value in US dollars
+  Value in US dollars
 
 - net_weight_kg:
 
-  Net weight in kilograms
+  Net weight in kilograms, missing if not reported
 
-- quantity:
+- quantity, quantity_unit:
 
-  Quantity in supplementary units
+  Quantity in the unit for the product, missing if not reported
 
-- quantity_unit:
+- reporter_iso, partner_iso:
 
-  Supplementary quantity unit
+  ISO 3-letter codes
+
+No rows means that no trade was reported. A warning names any reporter
+with none at all.
+
+## Details
+
+Exports are valued free on board and imports with insurance and freight,
+so one country's exports to another rarely equal the other's reported
+imports.
+
+Without a key the UN sends at most 500 rows for one year at a time.
+Larger requests are split and joined, which is slower. A free key raises
+the limit: see
+[`ct_set_key()`](https://charlescoverdale.github.io/comtrade/reference/ct_set_key.md).
 
 ## Examples
 
 ``` r
 # \donttest{
 op <- options(comtrade.cache_dir = tempdir())
+try({
+  # UK exports and imports of goods
+  ct_trade("GBR", year = 2023)
 
-# The Comtrade API is rate-limited and can return a non-JSON response
-# under load. tryCatch so the examples degrade gracefully if that
-# happens during the CRAN check.
-
-# UK total exports to the world, 2023
-uk <- tryCatch(ct_trade("GBR", year = 2023, flow = "X"),
-               error = function(e) NULL)
-if (!is.null(uk)) head(uk)
-
-# US imports of crude petroleum from Saudi Arabia
-tryCatch(ct_trade("USA", partner = "SAU", commodity = "2709", flow = "M",
-                  year = 2020:2023),
-         error = function(e) NULL)
-#> NULL
-
-# Australia's top-level trade with China
-tryCatch(ct_trade("AUS", partner = "CHN", year = 2023),
-         error = function(e) NULL)
-#> NULL
-
+  # US imports of crude oil from Saudi Arabia
+  ct_trade("USA", partner = "SAU", commodity = "2709", flow = "M", year = 2023)
+})
+#> Waiting 3s for throttling delay ■■■■■■■■■■                      
+#> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
+#>   reporter reporter_desc partner partner_desc flow flow_desc commodity_code
+#> 1      842           USA     682 Saudi Arabia    M    Import           2709
+#>                                                     commodity_desc year period
+#> 1 Petroleum oils and oils obtained from bituminous minerals; crude 2023   2023
+#>   trade_value_usd net_weight_kg    quantity quantity_unit reporter_iso
+#> 1     10815650999   19984335714 19984335714            kg          USA
+#>   partner_iso
+#> 1         SAU
 options(op)
 # }
 ```

@@ -10,8 +10,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Access and Analyse UN Comtrade International Trade Data">
-<meta name="description" content="Download and analyse international merchandise and services trade data from the United Nations Comtrade database &lt;https://comtrade.un.org/&gt;. Retrieve bilateral trade flows, compute trade analytics (revealed comparative advantage, trade concentration, trade balance), and convert between commodity classifications (Harmonised System HS, Standard International Trade Classification SITC, Broad Economic Categories BEC). Covers 200+ reporter countries, 60+ years of goods trade data (1962-present), and services trade via Extended Balance of Payments Services (EBOPS). Works without registration for basic queries. A free Application Programming Interface (API) key from &lt;https://comtradedeveloper.un.org/&gt; unlocks full access.">
-<meta property="og:description" content="Download and analyse international merchandise and services trade data from the United Nations Comtrade database &lt;https://comtrade.un.org/&gt;. Retrieve bilateral trade flows, compute trade analytics (revealed comparative advantage, trade concentration, trade balance), and convert between commodity classifications (Harmonised System HS, Standard International Trade Classification SITC, Broad Economic Categories BEC). Covers 200+ reporter countries, 60+ years of goods trade data (1962-present), and services trade via Extended Balance of Payments Services (EBOPS). Works without registration for basic queries. A free Application Programming Interface (API) key from &lt;https://comtradedeveloper.un.org/&gt; unlocks full access.">
+<meta name="description" content="Download and analyse international trade data from the United Nations Comtrade database &lt;https://comtrade.un.org/&gt;. Retrieves trade in goods and services by country, partner and product, by year or month, and works out trade balances, revealed comparative advantage, concentration, growth and world shares. Converts between the Harmonised System (HS), the Standard International Trade Classification (SITC) and Broad Economic Categories (BEC) with the United Nations own table. Works without registration, within the limits of the public service. A free Application Programming Interface (API') key from &lt;https://comtradedeveloper.un.org/&gt; raises them.">
+<meta property="og:description" content="Download and analyse international trade data from the United Nations Comtrade database &lt;https://comtrade.un.org/&gt;. Retrieves trade in goods and services by country, partner and product, by year or month, and works out trade balances, revealed comparative advantage, concentration, growth and world shares. Converts between the Harmonised System (HS), the Standard International Trade Classification (SITC) and Broad Economic Categories (BEC) with the United Nations own table. Works without registration, within the limits of the public service. A free Application Programming Interface (API') key from &lt;https://comtradedeveloper.un.org/&gt; raises them.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">comtrade</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,150 +49,169 @@
 <div class="page-header"><h1 id="comtrade">comtrade<a class="anchor" aria-label="anchor" href="#comtrade"></a>
 </h1></div>
 <p><a href="https://CRAN.R-project.org/package=comtrade" class="external-link"><img src="https://www.r-pkg.org/badges/version/comtrade" alt="CRAN status"></a> <a href="https://CRAN.R-project.org/package=comtrade" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/comtrade" alt="CRAN downloads"></a> <a href="https://CRAN.R-project.org/package=comtrade" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/comtrade" alt="Total Downloads"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#stable" class="external-link"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="Lifecycle: stable"></a> <a href="https://opensource.org/licenses/MIT" class="external-link"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a></p>
-<p><strong>comtrade</strong> provides clean, tidy access to international trade data from the <a href="https://comtrade.un.org/" class="external-link">United Nations Comtrade</a> database directly from R, plus built-in trade analytics (RCA, HHI, trade balance, growth rates, concordance).</p>
-<div class="section level2">
-<h2 id="what-is-un-comtrade">What is UN Comtrade?<a class="anchor" aria-label="anchor" href="#what-is-un-comtrade"></a>
-</h2>
-<p>The <a href="https://comtrade.un.org/" class="external-link">United Nations Comtrade</a> database is the largest repository of international merchandise trade statistics in the world. Over 200 countries and territories report their annual and monthly trade data to the UN Statistics Division, which standardises, validates, and publishes it in a consistent format. The database covers goods trade from 1962 to the present and services trade from 2000, with commodity detail down to the 6-digit Harmonized System (HS) level.</p>
-<p>Comtrade is the standard data source for bilateral trade flow analysis, gravity models, revealed comparative advantage, trade policy evaluation, and supply chain research. It underpins publications from the World Bank, WTO, UNCTAD, and most academic trade economics research.</p>
-</div>
-<div class="section level2">
-<h2 id="how-is-this-different-from-comtradr">How is this different from comtradr?<a class="anchor" aria-label="anchor" href="#how-is-this-different-from-comtradr"></a>
-</h2>
-<p>There is an existing R package called <a href="https://cran.r-project.org/package=comtradr" class="external-link">comtradr</a>, maintained by Paul Bochtler through rOpenSci. It wraps the same Comtrade Plus API.</p>
-<p><strong>What comtrade adds:</strong></p>
-<ul>
-<li>
-<strong>Built-in trade analytics</strong>: comtradr is a data pipe only. To compute RCA, HHI, trade balance, or growth rates, you need additional packages (economiccomplexity, concordance) or manual code. comtrade includes <code><a href="reference/ct_rca.html">ct_rca()</a></code>, <code><a href="reference/ct_hhi.html">ct_hhi()</a></code>, <code><a href="reference/ct_balance.html">ct_balance()</a></code>, <code><a href="reference/ct_growth.html">ct_growth()</a></code>, <code><a href="reference/ct_share.html">ct_share()</a></code>, and <code><a href="reference/ct_compare.html">ct_compare()</a></code> out of the box.</li>
-<li>
-<strong>Classification concordance</strong>: <code><a href="reference/ct_concordance.html">ct_concordance()</a></code> converts between HS, SITC, and BEC classifications with a built-in lookup table. No separate package needed.</li>
-<li>
-<strong>Works without an API key</strong>: basic queries use the Comtrade preview endpoint automatically. No registration required for simple trade lookups.</li>
-<li>
-<strong>Fewer dependencies</strong>: comtrade depends on 3 packages (cli, httr2, tools). comtradr depends on 14 (including lubridate, purrr, poorman, stringr, readr, fs, rappdirs, memoise, cachem, lifecycle, askpass).</li>
-<li>
-<strong>CRAN-safe caching</strong>: uses <code><a href="https://rdrr.io/r/tools/userdir.html" class="external-link">tools::R_user_dir()</a></code> instead of <code>rappdirs</code>.</li>
-<li>
-<strong>Returns data.frames</strong>: not tibbles. Consistent with base R workflows.</li>
-</ul>
-</div>
-<div class="section level2">
-<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
-</h2>
+<p><strong>comtrade</strong> downloads international trade data from the <a href="https://comtrade.un.org/" class="external-link">United Nations Comtrade</a> database and works out the usual indicators: trade balances, revealed comparative advantage, concentration, growth and world shares.</p>
+<p>Around 200 countries and areas report their trade to the UN by partner and product. The database covers goods from 1962, by year and for many countries by month, down to six-digit Harmonised System (HS) products. It has services for some countries from 2000.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># From CRAN</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"comtrade"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Development version from GitHub</span></span>
-<span><span class="co"># install.packages("devtools")</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"charlescoverdale/comtrade"</span><span class="op">)</span></span></code></pre></div>
-</div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"comtrade"</span><span class="op">)</span></span></code></pre></div>
+<p>You don’t need an account or a key. A free key makes large requests faster: see <a href="#a-free-key">below</a>.</p>
 <div class="section level2">
-<h2 id="api-key-optional-but-recommended">API key (optional but recommended)<a class="anchor" aria-label="anchor" href="#api-key-optional-but-recommended"></a>
+<h2 id="trade-between-countries">Trade between countries<a class="anchor" aria-label="anchor" href="#trade-between-countries"></a>
 </h2>
-<p><strong>Basic queries work without a key.</strong> The package automatically falls back to the Comtrade preview endpoint, which returns up to 500 records per call without registration.</p>
-<p>For full access (100,000 records per call, commodity descriptions, detailed partner breakdowns), register for a free key at <a href="https://comtradedeveloper.un.org/" class="external-link">comtradedeveloper.un.org</a> (500 calls/day, no cost):</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://charlescoverdale.github.io/comtrade/">comtrade</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/ct_set_key.html">ct_set_key</a></span><span class="op">(</span><span class="st">"your-subscription-key"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Comtrade API key set for this session.</span></span></code></pre></div>
-<p>To make it permanent so you don’t have to set it every session, add it to your <code>.Renviron</code> file. Run <code>file.edit("~/.Renviron")</code> in R, add the line <code>COMTRADE_API_KEY=your-key</code>, save, and restart R. The package will pick it up automatically from then on.</p>
+<span></span>
+<span><span class="co"># US trade in goods with Mexico</span></span>
+<span><span class="va">us</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ct_trade.html">ct_trade</a></span><span class="op">(</span><span class="st">"USA"</span>, partner <span class="op">=</span> <span class="st">"MEX"</span>, year <span class="op">=</span> <span class="fl">2023</span><span class="op">)</span></span>
+<span><span class="va">us</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"reporter_desc"</span>, <span class="st">"partner_desc"</span>, <span class="st">"flow_desc"</span>, <span class="st">"commodity_desc"</span>, <span class="st">"year"</span>, <span class="st">"trade_value_usd"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;   reporter_desc partner_desc flow_desc  commodity_desc year trade_value_usd</span></span>
+<span><span class="co">#&gt; 1           USA       Mexico    Export All Commodities 2023    323227903905</span></span>
+<span><span class="co">#&gt; 2           USA       Mexico    Import All Commodities 2023    480050580531</span></span></code></pre></div>
+<p>Countries are ISO 3-letter codes. The UN has its own numbers for some of them (842 for the United States, 251 for France) and a different one before and after a country split or merged. The package looks up the right one for the year.</p>
+<p><code>partner = "all"</code> gives every partner, <code>reporter = "all"</code> every reporting country, and <code>commodity = "AG4"</code> every four-digit product. Without a key the UN sends at most 500 rows at a time and does not say when it has left some out. The package splits large requests and checks the result against the UN’s own count of rows.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># US goods balance with China</span></span>
+<span><span class="fu"><a href="reference/ct_balance.html">ct_balance</a></span><span class="op">(</span><span class="st">"USA"</span>, partner <span class="op">=</span> <span class="st">"CHN"</span>, year <span class="op">=</span> <span class="fl">2020</span><span class="op">:</span><span class="fl">2023</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   partner partner_desc year      exports      imports       balance</span></span>
+<span><span class="co">#&gt; 1     156        China 2020 124648507633 457164215509 -332515707876</span></span>
+<span><span class="co">#&gt; 2     156        China 2021 151065177394 541531352242 -390466174848</span></span>
+<span><span class="co">#&gt; 3     156        China 2022 153837022415 575688091172 -421851068757</span></span>
+<span><span class="co">#&gt; 4     156        China 2023 147805519996 448017376384 -300211856388</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="examples">Examples<a class="anchor" aria-label="anchor" href="#examples"></a>
+<h2 id="products-and-partners">Products and partners<a class="anchor" aria-label="anchor" href="#products-and-partners"></a>
 </h2>
-<div class="section level3">
-<h3 id="bilateral-trade-flows">Bilateral trade flows<a class="anchor" aria-label="anchor" href="#bilateral-trade-flows"></a>
-</h3>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://charlescoverdale.github.io/comtrade/">comtrade</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># UK total exports to the world, 2023</span></span>
-<span><span class="va">uk</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ct_trade.html">ct_trade</a></span><span class="op">(</span><span class="st">"GBR"</span>, flow <span class="op">=</span> <span class="st">"X"</span>, year <span class="op">=</span> <span class="fl">2023</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">uk</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   reporter reporter_desc partner partner_desc flow flow_desc commodity_code</span></span>
-<span><span class="co">#&gt;        826           GBR       0        World    X   Export          TOTAL</span></span>
-<span><span class="co">#&gt;   commodity_desc year period trade_value_usd net_weight_kg quantity quantity_unit</span></span>
-<span><span class="co">#&gt;            Total 2023   2023   4.685e+11             0        0          &lt;NA&gt;</span></span></code></pre></div>
-</div>
-<div class="section level3">
-<h3 id="top-export-products">Top export products<a class="anchor" aria-label="anchor" href="#top-export-products"></a>
-</h3>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Australia's top 5 exports by HS chapter</span></span>
-<span><span class="fu"><a href="reference/ct_top_products.html">ct_top_products</a></span><span class="op">(</span><span class="st">"AUS"</span>, flow <span class="op">=</span> <span class="st">"X"</span>, year <span class="op">=</span> <span class="fl">2023</span>, n <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   commodity_code      commodity_desc        value share_pct rank</span></span>
-<span><span class="co">#&gt;               26  Ores, slag, ash    1.256e+11     33.21    1</span></span>
-<span><span class="co">#&gt;               27  Mineral fuels      1.081e+11     28.60    2</span></span>
-<span><span class="co">#&gt;               71  Precious stones     2.014e+10      5.33    3</span></span>
-<span><span class="co">#&gt;               02  Meat             1.043e+10      2.76    4</span></span>
-<span><span class="co">#&gt;               10  Cereals          5.874e+09      1.55    5</span></span></code></pre></div>
-</div>
-<div class="section level3">
-<h3 id="trade-balance">Trade balance<a class="anchor" aria-label="anchor" href="#trade-balance"></a>
-</h3>
+<code class="sourceCode R"><span><span class="co"># Australia's largest exports</span></span>
+<span><span class="fu"><a href="reference/ct_top_products.html">ct_top_products</a></span><span class="op">(</span><span class="st">"AUS"</span>, year <span class="op">=</span> <span class="fl">2023</span>, n <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   commodity_code</span></span>
+<span><span class="co">#&gt; 1             27</span></span>
+<span><span class="co">#&gt; 2             26</span></span>
+<span><span class="co">#&gt; 3             71</span></span>
+<span><span class="co">#&gt; 4             10</span></span>
+<span><span class="co">#&gt; 5             25</span></span>
+<span><span class="co">#&gt;                                                                                                                                                commodity_desc</span></span>
+<span><span class="co">#&gt; 1                                                        Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes</span></span>
+<span><span class="co">#&gt; 2                                                                                                                                          Ores, slag and ash</span></span>
+<span><span class="co">#&gt; 3 Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin</span></span>
+<span><span class="co">#&gt; 4                                                                                                                                                     Cereals</span></span>
+<span><span class="co">#&gt; 5                                                                                         Salt; sulphur; earths, stone; plastering materials, lime and cement</span></span>
+<span><span class="co">#&gt;          value share_pct rank</span></span>
+<span><span class="co">#&gt; 1 129171296046     34.98    1</span></span>
+<span><span class="co">#&gt; 2 103636755026     28.07    2</span></span>
+<span><span class="co">#&gt; 3  20060925273      5.43    3</span></span>
+<span><span class="co">#&gt; 4  12863411422      3.48    4</span></span>
+<span><span class="co">#&gt; 5  12815697510      3.47    5</span></span>
+<span></span>
+<span><span class="co"># And where they go</span></span>
+<span><span class="fu"><a href="reference/ct_top_partners.html">ct_top_partners</a></span><span class="op">(</span><span class="st">"AUS"</span>, year <span class="op">=</span> <span class="fl">2023</span>, n <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   partner  partner_desc        value share_pct rank</span></span>
+<span><span class="co">#&gt; 1     156         China 120219456120     32.56    1</span></span>
+<span><span class="co">#&gt; 2     899    Areas, nes  63868434018     17.30    2</span></span>
+<span><span class="co">#&gt; 3     392         Japan  36190353028      9.80    3</span></span>
+<span><span class="co">#&gt; 4     410 Rep. of Korea  20904849458      5.66    4</span></span>
+<span><span class="co">#&gt; 5     699         India  16177355222      4.38    5</span></span></code></pre></div>
+<p>“Areas, nes” is trade with no partner named. Australia does not say where some of its gas goes.</p>
+<p><code><a href="reference/ct_commodities.html">ct_commodities()</a></code> searches the UN’s product codes:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># US trade balance with China, 2020-2023</span></span>
-<span><span class="fu"><a href="reference/ct_balance.html">ct_balance</a></span><span class="op">(</span><span class="st">"USA"</span>, partner <span class="op">=</span> <span class="st">"CHN"</span>, year <span class="op">=</span> <span class="fl">2020</span><span class="op">:</span><span class="fl">2023</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   partner partner_desc year      exports      imports      balance</span></span>
-<span><span class="co">#&gt;       156        China 2020  1.246e+11   4.352e+11  -3.106e+11</span></span>
-<span><span class="co">#&gt;       156        China 2021  1.511e+11   5.063e+11  -3.552e+11</span></span>
-<span><span class="co">#&gt;       156        China 2022  1.538e+11   5.368e+11  -3.830e+11</span></span>
-<span><span class="co">#&gt;       156        China 2023  1.478e+11   4.272e+11  -2.794e+11</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="reference/ct_commodities.html">ct_commodities</a></span><span class="op">(</span><span class="st">"lithium"</span>, level <span class="op">=</span> <span class="fl">6</span><span class="op">)</span></span>
+<span><span class="co">#&gt;     code</span></span>
+<span><span class="co">#&gt; 1 282520</span></span>
+<span><span class="co">#&gt; 2 283691</span></span>
+<span><span class="co">#&gt; 3 283699</span></span>
+<span><span class="co">#&gt; 4 284530</span></span>
+<span><span class="co">#&gt; 5 290433</span></span>
+<span><span class="co">#&gt; 6 850650</span></span>
+<span><span class="co">#&gt; 7 850680</span></span>
+<span><span class="co">#&gt; 8 850760</span></span>
+<span><span class="co">#&gt; 9 850780</span></span>
+<span><span class="co">#&gt;                                                                                                                                                              description</span></span>
+<span><span class="co">#&gt; 1                                                                                                                                            Lithium oxide and hydroxide</span></span>
+<span><span class="co">#&gt; 2                                                                                                                                          Carbonates; lithium carbonate</span></span>
+<span><span class="co">#&gt; 3                                                                                             Carbonates; n.e.c. in heading no. 2836 and other than lithium or strontium</span></span>
+<span><span class="co">#&gt; 4                                                                                                                        Lithium enriched in lithium-6 and its compounds</span></span>
+<span><span class="co">#&gt; 5                                                                            Derivatives of hydrocarbons; lithium perfluorooctane sulphonate, whether or not halogenated</span></span>
+<span><span class="co">#&gt; 6                                                                                                                                  Cells and batteries; primary, lithium</span></span>
+<span><span class="co">#&gt; 7                                                        Cells and batteries; primary, (other than manganese dioxide, mercuric oxide, silver oxide, lithium or air-zinc)</span></span>
+<span><span class="co">#&gt; 8                                                                Electric accumulators; lithium-ion, including separators, whether or not rectangular (including square)</span></span>
+<span><span class="co">#&gt; 9 Electric accumulators; other than lead-acid, nickel-cadmium, nickel-metal hydride and lithium-ion, including separators, whether or not rectangular (including square)</span></span>
+<span><span class="co">#&gt;   level parent</span></span>
+<span><span class="co">#&gt; 1     6   2825</span></span>
+<span><span class="co">#&gt; 2     6   2836</span></span>
+<span><span class="co">#&gt; 3     6   2836</span></span>
+<span><span class="co">#&gt; 4     6   2845</span></span>
+<span><span class="co">#&gt; 5     6   2904</span></span>
+<span><span class="co">#&gt; 6     6   8506</span></span>
+<span><span class="co">#&gt; 7     6   8506</span></span>
+<span><span class="co">#&gt; 8     6   8507</span></span>
+<span><span class="co">#&gt; 9     6   8507</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="revealed-comparative-advantage">Revealed comparative advantage<a class="anchor" aria-label="anchor" href="#revealed-comparative-advantage"></a>
-</h3>
+<div class="section level2">
+<h2 id="indicators">Indicators<a class="anchor" aria-label="anchor" href="#indicators"></a>
+</h2>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Which products does Australia have a comparative advantage in?</span></span>
-<span><span class="va">rca</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ct_rca.html">ct_rca</a></span><span class="op">(</span><span class="st">"AUS"</span>, year <span class="op">=</span> <span class="fl">2023</span>, level <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">rca</span><span class="op">[</span><span class="va">rca</span><span class="op">$</span><span class="va">has_advantage</span>, <span class="op">]</span>, <span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   commodity_code commodity_desc  reporter_value  world_value  rca has_advantage</span></span>
-<span><span class="co">#&gt;               26 Ores, slag      1.256e+11     3.95e+11   18.42          TRUE</span></span>
-<span><span class="co">#&gt;               02 Meat            1.043e+10     1.29e+11    4.69          TRUE</span></span>
-<span><span class="co">#&gt;               10 Cereals         5.874e+09     8.05e+10    4.23          TRUE</span></span>
-<span><span class="co">#&gt;               51 Wool            2.817e+09     1.18e+10   13.84          TRUE</span></span>
-<span><span class="co">#&gt;               04 Dairy, eggs     3.122e+09     4.67e+10    3.88          TRUE</span></span></code></pre></div>
-</div>
-<div class="section level3">
-<h3 id="trade-concentration-hhi">Trade concentration (HHI)<a class="anchor" aria-label="anchor" href="#trade-concentration-hhi"></a>
-</h3>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># How concentrated are Australia's export destinations?</span></span>
-<span><span class="fu"><a href="reference/ct_hhi.html">ct_hhi</a></span><span class="op">(</span><span class="st">"AUS"</span>, flow <span class="op">=</span> <span class="st">"X"</span>, year <span class="op">=</span> <span class="fl">2023</span>, by <span class="op">=</span> <span class="st">"partner"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   year  hhi concentration n_items     top_item top_share_pct</span></span>
-<span><span class="co">#&gt;   2023 1847      moderate     196        China         32.71</span></span></code></pre></div>
-</div>
-<div class="section level3">
-<h3 id="trade-growth">Trade growth<a class="anchor" aria-label="anchor" href="#trade-growth"></a>
-</h3>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># UK export growth, 2018-2023</span></span>
-<span><span class="fu"><a href="reference/ct_growth.html">ct_growth</a></span><span class="op">(</span><span class="st">"GBR"</span>, flow <span class="op">=</span> <span class="st">"X"</span>, years <span class="op">=</span> <span class="fl">2018</span><span class="op">:</span><span class="fl">2023</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="co"># What does Australia export relatively more of than the world does?</span></span>
+<span><span class="va">rca</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ct_rca.html">ct_rca</a></span><span class="op">(</span><span class="st">"AUS"</span>, year <span class="op">=</span> <span class="fl">2023</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">rca</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"commodity_code"</span>, <span class="st">"commodity_desc"</span>, <span class="st">"reporter_value"</span>, <span class="st">"world_value"</span>, <span class="st">"rca"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   commodity_code                                                      commodity_desc</span></span>
+<span><span class="co">#&gt; 1             26                                                  Ores, slag and ash</span></span>
+<span><span class="co">#&gt; 2             25 Salt; sulphur; earths, stone; plastering materials, lime and cement</span></span>
+<span><span class="co">#&gt; 3             51   Wool, fine or coarse animal hair; horsehair yarn and woven fabric</span></span>
+<span><span class="co">#&gt; 4             10                                                             Cereals</span></span>
+<span><span class="co">#&gt; 5             78                                           Lead and articles thereof</span></span>
+<span><span class="co">#&gt;   reporter_value  world_value     rca</span></span>
+<span><span class="co">#&gt; 1   103636755026 320097974539 19.9851</span></span>
+<span><span class="co">#&gt; 2    12815697510  64334997435 12.2962</span></span>
+<span><span class="co">#&gt; 3     2000619020  11244091655 10.9828</span></span>
+<span><span class="co">#&gt; 4    12863411422 152319370459  5.2129</span></span>
+<span><span class="co">#&gt; 5      757601409   8972215425  5.2121</span></span>
+<span></span>
+<span><span class="co"># How concentrated are its export markets?</span></span>
+<span><span class="fu"><a href="reference/ct_hhi.html">ct_hhi</a></span><span class="op">(</span><span class="st">"AUS"</span>, year <span class="op">=</span> <span class="fl">2023</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   year  hhi concentration n_items top_item top_share_pct unspecified_pct</span></span>
+<span><span class="co">#&gt; 1 2023 1554      moderate     211    China         32.56           17.86</span></span>
+<span></span>
+<span><span class="co"># UK export growth</span></span>
+<span><span class="fu"><a href="reference/ct_growth.html">ct_growth</a></span><span class="op">(</span><span class="st">"GBR"</span>, years <span class="op">=</span> <span class="fl">2018</span><span class="op">:</span><span class="fl">2023</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   year        value growth_yoy growth_cumulative index_100</span></span>
-<span><span class="co">#&gt;   2018  4.871e+11         NA              0.00    100.00</span></span>
-<span><span class="co">#&gt;   2019  4.693e+11      -3.65             -3.65     96.35</span></span>
-<span><span class="co">#&gt;   2020  3.705e+11     -21.04            -23.93     76.07</span></span>
-<span><span class="co">#&gt;   2021  4.037e+11       8.96            -17.12     82.88</span></span>
-<span><span class="co">#&gt;   2022  5.058e+11      25.29              3.84    103.84</span></span>
-<span><span class="co">#&gt;   2023  4.685e+11      -7.37             -3.82     96.18</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 2018 490840363554         NA              0.00    100.00</span></span>
+<span><span class="co">#&gt; 2 2019 468322416148      -4.59             -4.59     95.41</span></span>
+<span><span class="co">#&gt; 3 2020 395692086586     -15.51            -19.38     80.62</span></span>
+<span><span class="co">#&gt; 4 2021 470547786029      18.92             -4.13     95.87</span></span>
+<span><span class="co">#&gt; 5 2022 543186045501      15.44             10.66    110.66</span></span>
+<span><span class="co">#&gt; 6 2023 521207222955      -4.05              6.19    106.19</span></span></code></pre></div>
+<p>World totals add up the countries that have reported so far, so figures for a recent year change as more do. Values are in current US dollars.</p>
 </div>
-<div class="section level3">
-<h3 id="classification-concordance">Classification concordance<a class="anchor" aria-label="anchor" href="#classification-concordance"></a>
-</h3>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># What SITC section does HS chapter 27 (mineral fuels) map to?</span></span>
-<span><span class="fu"><a href="reference/ct_concordance.html">ct_concordance</a></span><span class="op">(</span><span class="st">"27"</span>, from <span class="op">=</span> <span class="st">"HS"</span>, to <span class="op">=</span> <span class="st">"SITC"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  from_code           from_desc to_code       to_desc</span></span>
-<span><span class="co">#&gt;         27 Mineral fuels, oils       3 Mineral fuels</span></span></code></pre></div>
+<div class="section level2">
+<h2 id="converting-between-classifications">Converting between classifications<a class="anchor" aria-label="anchor" href="#converting-between-classifications"></a>
+</h2>
+<p><code><a href="reference/ct_concordance.html">ct_concordance()</a></code> uses the UN’s own table linking HS, SITC (Revision 4) and Broad Economic Categories (BEC, Revision 4). A chapter often spans several groups, so you get each one, with the number of six-digit products in it.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Rubber, HS chapter 40</span></span>
+<span><span class="fu"><a href="reference/ct_concordance.html">ct_concordance</a></span><span class="op">(</span><span class="st">"40"</span>, from <span class="op">=</span> <span class="st">"HS"</span>, to <span class="op">=</span> <span class="st">"SITC"</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   from_code                   from_desc to_code</span></span>
+<span><span class="co">#&gt; 1        40 Rubber and articles thereof       6</span></span>
+<span><span class="co">#&gt; 2        40 Rubber and articles thereof       2</span></span>
+<span><span class="co">#&gt; 3        40 Rubber and articles thereof       8</span></span>
+<span><span class="co">#&gt;                                             to_desc products</span></span>
+<span><span class="co">#&gt; 1 Manufactured goods classified chiefly by material       56</span></span>
+<span><span class="co">#&gt; 2           Crude materials, inedible, except fuels       21</span></span>
+<span><span class="co">#&gt; 3               Miscellaneous manufactured articles        3</span></span></code></pre></div>
 </div>
+<div class="section level2">
+<h2 id="things-to-know">Things to know<a class="anchor" aria-label="anchor" href="#things-to-know"></a>
+</h2>
+<ul>
+<li>Exports are valued free on board and imports with insurance and freight, so one country’s exports to another rarely equal the other’s reported imports.</li>
+<li>Re-exports are counted in exports. <code>flow = "RX"</code> gives them alone, where a country reports them.</li>
+<li>A product that a country exports to nobody has no row, so an empty result can mean no trade. If a country has not reported at all, a warning says so.</li>
+<li>Taiwan’s trade is under “Other Asia, nes” (code 490) in the UN’s data. <code>"TWN"</code> gives you that.</li>
+<li>The Harmonised System starts in 1988. For earlier years use <code>classification = "SS"</code>.</li>
+<li>Many countries take a year or more to report. <code>ct_available("GBR")</code> lists what there is, and by default you get the last year reported.</li>
+</ul>
 </div>
 <div class="section level2">
 <h2 id="functions">Functions<a class="anchor" aria-label="anchor" href="#functions"></a>
 </h2>
-<div class="section level3">
-<h3 id="data-retrieval">Data retrieval<a class="anchor" aria-label="anchor" href="#data-retrieval"></a>
-</h3>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -200,109 +219,83 @@
 </colgroup>
 <thead><tr>
 <th>Function</th>
-<th>Purpose</th>
+<th>What it gives</th>
 </tr></thead>
 <tbody>
 <tr>
 <td><code><a href="reference/ct_trade.html">ct_trade()</a></code></td>
-<td>Bilateral goods trade flows (200+ countries, 1962-present)</td>
+<td>Goods trade by country, partner and product</td>
 </tr>
 <tr>
 <td><code><a href="reference/ct_services.html">ct_services()</a></code></td>
-<td>Services trade via EBOPS classification (2000-present)</td>
+<td>Services trade</td>
 </tr>
-<tr>
-<td><code><a href="reference/ct_reporters.html">ct_reporters()</a></code></td>
-<td>List available reporter countries</td>
-</tr>
-<tr>
-<td><code><a href="reference/ct_commodities.html">ct_commodities()</a></code></td>
-<td>Search HS commodity codes</td>
-</tr>
-<tr>
-<td><code><a href="reference/ct_available.html">ct_available()</a></code></td>
-<td>Check data availability for a country</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="section level3">
-<h3 id="trade-analytics">Trade analytics<a class="anchor" aria-label="anchor" href="#trade-analytics"></a>
-</h3>
-<table class="table">
-<thead><tr>
-<th>Function</th>
-<th>Purpose</th>
-</tr></thead>
-<tbody>
 <tr>
 <td><code><a href="reference/ct_balance.html">ct_balance()</a></code></td>
-<td>Trade balance (exports minus imports) by partner</td>
+<td>Exports less imports</td>
 </tr>
 <tr>
-<td><code><a href="reference/ct_top_products.html">ct_top_products()</a></code></td>
-<td>Top N products by trade value with shares</td>
-</tr>
-<tr>
-<td><code><a href="reference/ct_top_partners.html">ct_top_partners()</a></code></td>
-<td>Top N trading partners by value with shares</td>
+<td>
+<code><a href="reference/ct_top_products.html">ct_top_products()</a></code>, <code><a href="reference/ct_top_partners.html">ct_top_partners()</a></code>
+</td>
+<td>Largest products or partners, with shares</td>
 </tr>
 <tr>
 <td><code><a href="reference/ct_rca.html">ct_rca()</a></code></td>
-<td>Revealed Comparative Advantage (Balassa index)</td>
+<td>Revealed comparative advantage (Balassa index)</td>
 </tr>
 <tr>
 <td><code><a href="reference/ct_hhi.html">ct_hhi()</a></code></td>
-<td>Herfindahl-Hirschman concentration index</td>
+<td>Concentration (Herfindahl-Hirschman index)</td>
 </tr>
 <tr>
 <td><code><a href="reference/ct_growth.html">ct_growth()</a></code></td>
-<td>Year-on-year and cumulative trade growth</td>
+<td>Growth by year</td>
 </tr>
 <tr>
 <td><code><a href="reference/ct_share.html">ct_share()</a></code></td>
-<td>Country’s share of world trade</td>
+<td>Share of world trade</td>
 </tr>
 <tr>
 <td><code><a href="reference/ct_compare.html">ct_compare()</a></code></td>
-<td>Compare multiple countries’ trade</td>
+<td>Several countries side by side</td>
 </tr>
-</tbody>
-</table>
-</div>
-<div class="section level3">
-<h3 id="utilities">Utilities<a class="anchor" aria-label="anchor" href="#utilities"></a>
-</h3>
-<table class="table">
-<colgroup>
-<col width="50%">
-<col width="50%">
-</colgroup>
-<thead><tr>
-<th>Function</th>
-<th>Purpose</th>
-</tr></thead>
-<tbody>
 <tr>
 <td><code><a href="reference/ct_concordance.html">ct_concordance()</a></code></td>
-<td>Convert between HS, SITC, and BEC classifications</td>
+<td>HS, SITC and BEC codes matched</td>
 </tr>
 <tr>
-<td><code><a href="reference/ct_set_key.html">ct_set_key()</a></code></td>
-<td>Store API key</td>
+<td>
+<code><a href="reference/ct_commodities.html">ct_commodities()</a></code>, <code><a href="reference/ct_reporters.html">ct_reporters()</a></code>
+</td>
+<td>Search products, list countries</td>
 </tr>
 <tr>
-<td><code><a href="reference/ct_cache_clear.html">ct_cache_clear()</a></code></td>
-<td>Clear cached responses</td>
+<td><code><a href="reference/ct_available.html">ct_available()</a></code></td>
+<td>Years or months a country has reported</td>
+</tr>
+<tr>
+<td>
+<code><a href="reference/ct_set_key.html">ct_set_key()</a></code>, <code><a href="reference/ct_cache_clear.html">ct_cache_clear()</a></code>
+</td>
+<td>Set a key, clear saved replies</td>
 </tr>
 </tbody>
 </table>
 </div>
+<div class="section level2">
+<h2 id="a-free-key">A free key<a class="anchor" aria-label="anchor" href="#a-free-key"></a>
+</h2>
+<p>Without a key each request is limited to 500 rows and one year, with a few seconds between requests. A free key from the <a href="https://comtradedeveloper.un.org/" class="external-link">UN’s developer site</a> raises that to 100,000 rows and 12 years.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/ct_set_key.html">ct_set_key</a></span><span class="op">(</span><span class="st">"your-key"</span><span class="op">)</span></span></code></pre></div>
+<p>To keep it, run <code>file.edit("~/.Renviron")</code>, add the line <code>COMTRADE_API_KEY=your-key</code> and restart R.</p>
+<p>Replies are kept for 24 hours in <code>tools::R_user_dir("comtrade", "cache")</code>. Use <code>cache = FALSE</code> for a fresh copy.</p>
 </div>
 <div class="section level2">
-<h2 id="caching">Caching<a class="anchor" aria-label="anchor" href="#caching"></a>
+<h2 id="comtrade-or-comtradr">comtrade or comtradr?<a class="anchor" aria-label="anchor" href="#comtrade-or-comtradr"></a>
 </h2>
-<p>Results are cached locally after the first download so repeated calls are instant and don’t touch the API. The cache directory defaults to <code>tools::R_user_dir("comtrade", "cache")</code> and can be overridden with <code>options(comtrade.cache_dir = "/your/path")</code>. Cache entries expire after 24 hours for trade data and 7 days for reference tables.</p>
+<p><a href="https://docs.ropensci.org/comtradr/" class="external-link">comtradr</a> is the established package for the same service, reviewed by rOpenSci. It needs a key and gives you the UN’s data with more of its options, such as mode of transport and customs procedure. comtrade works without a key, and adds the indicators and the classification table.</p>
 </div>
 <div class="section level2">
 <h2 id="related-packages">Related packages<a class="anchor" aria-label="anchor" href="#related-packages"></a>
@@ -314,51 +307,33 @@
 </colgroup>
 <thead><tr>
 <th>Package</th>
-<th>Description</th>
+<th>Data</th>
 </tr></thead>
 <tbody>
 <tr>
 <td><a href="https://github.com/charlescoverdale/ons" class="external-link"><code>ons</code></a></td>
-<td>UK trade flows (goods exports and imports, current account)</td>
-</tr>
-<tr>
-<td><a href="https://github.com/charlescoverdale/readoecd" class="external-link"><code>readoecd</code></a></td>
-<td>OECD international data (current account, GDP)</td>
+<td>UK trade from the Office for National Statistics</td>
 </tr>
 <tr>
 <td><a href="https://github.com/charlescoverdale/hmrc" class="external-link"><code>hmrc</code></a></td>
-<td>UK customs duties and trade tax data</td>
-</tr>
-<tr>
-<td><a href="https://github.com/charlescoverdale/ato" class="external-link"><code>ato</code></a></td>
-<td>Australian Taxation Office data (excise clearances, international related-party dealings)</td>
+<td>UK customs duties and tax receipts</td>
 </tr>
 <tr>
 <td><a href="https://github.com/charlescoverdale/readimf" class="external-link"><code>readimf</code></a></td>
-<td>IMF Direction of Trade Statistics (bilateral goods trade)</td>
+<td>IMF data, including trade between countries</td>
+</tr>
+<tr>
+<td><a href="https://github.com/charlescoverdale/readoecd" class="external-link"><code>readoecd</code></a></td>
+<td>OECD data, including current accounts</td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="section level2">
-<h2 id="data-source">Data source<a class="anchor" aria-label="anchor" href="#data-source"></a>
+<h2 id="source-and-licence">Source and licence<a class="anchor" aria-label="anchor" href="#source-and-licence"></a>
 </h2>
-<p>All data comes from the <a href="https://comtrade.un.org/" class="external-link">United Nations Comtrade</a> database via the Comtrade Plus API. API keys are issued through the <a href="https://comtradedeveloper.un.org/" class="external-link">UN Comtrade developer portal</a>. This package is not affiliated with or endorsed by the United Nations.</p>
-</div>
-<div class="section level2">
-<h2 id="issues">Issues<a class="anchor" aria-label="anchor" href="#issues"></a>
-</h2>
-<p>Found a bug or have a feature request? Open an issue at <a href="https://github.com/charlescoverdale/comtrade/issues" class="external-link">github.com/charlescoverdale/comtrade/issues</a>.</p>
-</div>
-<div class="section level2">
-<h2 id="keywords">Keywords<a class="anchor" aria-label="anchor" href="#keywords"></a>
-</h2>
-<p>trade, international trade, comtrade, UN, bilateral, exports, imports, HS, SITC, BEC, RCA, HHI, trade balance, gravity model, comparative advantage</p>
-</div>
-<div class="section level2">
-<h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
-</h2>
-<p>MIT</p>
+<p>Data are from <a href="https://comtrade.un.org/" class="external-link">UN Comtrade</a>, under the UN’s <a href="https://uncomtrade.org/docs/policy-on-use-and-re-dissemination/" class="external-link">terms</a>. This package is not affiliated with or endorsed by the United Nations. The code is under the MIT licence.</p>
+<p>Found a problem? Please <a href="https://github.com/charlescoverdale/comtrade/issues" class="external-link">open an issue</a>.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">

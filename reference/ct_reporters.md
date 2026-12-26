@@ -1,7 +1,6 @@
-# List Reporter Countries
+# Countries and areas
 
-Get the list of countries that report trade data to UN Comtrade, with
-their ISO3 codes and M49 numeric codes.
+The UN's codes for the countries and areas that report trade.
 
 ## Usage
 
@@ -13,45 +12,37 @@ ct_reporters(cache = TRUE)
 
 - cache:
 
-  Logical. Cache the reference table locally. Default `TRUE`.
+  No longer used. The list comes with the package.
 
 ## Value
 
-A data.frame with columns:
+A data frame with columns `code` (UN number), `iso3`, `name`,
+`is_group`, and `from` and `to`, the first and last years of a code that
+is limited to a period.
 
-- code:
+## Details
 
-  M49 numeric country code (used in API queries)
-
-- iso3:
-
-  ISO 3166-1 alpha-3 code (e.g., GBR, USA, AUS)
-
-- name:
-
-  Country name
-
-- is_group:
-
-  Logical. TRUE for country groups (e.g., EU, OECD)
+The UN uses its own number for some countries: 842 for the United
+States, 251 for France, 699 for India, 757 for Switzerland and 579 for
+Norway. The functions in this package take ISO 3-letter codes and look
+up the number. Countries that have split or merged have a code for each
+period, and the one for the year asked for is used.
 
 ## Examples
 
 ``` r
-# \donttest{
-op <- options(comtrade.cache_dir = tempdir())
-# The Comtrade API is rate-limited and can return a non-JSON response
-# under load. tryCatch so the example degrades gracefully if that
-# happens during the CRAN check.
-reporters <- tryCatch(ct_reporters(), error = function(e) NULL)
-if (!is.null(reporters)) head(reporters)
-#>   code iso3      name is_group
-#> 1   36  AUS Australia    FALSE
-#> 2   40  AUT   Austria    FALSE
-#> 3   56  BEL   Belgium    FALSE
-#> 4   76  BRA    Brazil    FALSE
-#> 5  124  CAN    Canada    FALSE
-#> 6  156  CHN     China    FALSE
-options(op)
-# }
+head(ct_reporters())
+#>   code iso3        name is_group from to
+#> 1    4  AFG Afghanistan    FALSE   NA NA
+#> 2    8  ALB     Albania    FALSE   NA NA
+#> 3   12  DZA     Algeria    FALSE   NA NA
+#> 4   20  AND     Andorra    FALSE   NA NA
+#> 5   24  AGO      Angola    FALSE   NA NA
+#> 6  660  AIA    Anguilla    FALSE 1981 NA
+
+# Germany before and after 1990
+subset(ct_reporters(), iso3 == "DEU")
+#>    code iso3                           name is_group from   to
+#> 82  280  DEU Fed. Rep. of Germany (...1990)    FALSE   NA 1990
+#> 92  276  DEU                        Germany    FALSE 1991   NA
 ```

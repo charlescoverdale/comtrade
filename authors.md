@@ -8,16 +8,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/charlescoverdale/comtrade/blob/main/DESCRIPTION)
+[`inst/CITATION`](https://github.com/charlescoverdale/comtrade/blob/main/inst/CITATION)
 
 Coverdale C (2026). *comtrade: Access and Analyse UN Comtrade
-International Trade Data*. R package version 0.1.2,
-<https://charlescoverdale.github.io/comtrade/>.
+International Trade Data*. R package version 0.1.2.9000,
+<https://github.com/charlescoverdale/comtrade>.
 
     @Manual{,
-      title = {comtrade: Access and Analyse UN Comtrade International Trade Data},
+      title = {{comtrade}: Access and Analyse UN Comtrade International Trade Data},
       author = {Charles Coverdale},
       year = {2026},
-      note = {R package version 0.1.2},
-      url = {https://charlescoverdale.github.io/comtrade/},
+      note = {R package version 0.1.2.9000},
+      url = {https://github.com/charlescoverdale/comtrade},
     }

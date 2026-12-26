@@ -1,7 +1,8 @@
-# Compare Countries
+# Compare countries' trade
 
-Compare multiple countries' trade in a given commodity, showing exports,
-imports, balance, and revealed comparative advantage.
+Exports, imports and the balance of several countries, and for a product
+their revealed comparative advantage (see
+[`ct_rca()`](https://charlescoverdale.github.io/comtrade/reference/ct_rca.md)).
 
 ## Usage
 
@@ -13,58 +14,43 @@ ct_compare(reporters, commodity = "TOTAL", year = NULL, cache = TRUE)
 
 - reporters:
 
-  Character vector. ISO3 codes for countries to compare.
+  Two countries or more, as ISO 3-letter codes.
 
 - commodity:
 
-  Character. Commodity code. Default `"TOTAL"`.
+  One product code. `"TOTAL"` (the default) is all goods.
 
 - year:
 
-  Integer. Year to query.
+  One year. `NULL` (the default) is the last year they have all
+  reported.
 
 - cache:
 
-  Logical. Default `TRUE`.
+  If `TRUE` (the default), keep the reply for 24 hours.
 
 ## Value
 
-A data.frame with columns: reporter, reporter_desc, exports, imports,
-balance, rca.
+A data frame with a row for each country and columns `reporter` (as you
+gave it), `reporter_desc`, `exports`, `imports` and `balance` (US
+dollars), and `rca`, which is 1 for total trade. Figures a country did
+not report are missing.
 
 ## Examples
 
 ``` r
 # \donttest{
 op <- options(comtrade.cache_dir = tempdir())
-
-cmp <- tryCatch(ct_compare(c("GBR", "DEU", "FRA"), commodity = "87",
-                           year = 2023),
-                error = function(e) NULL)
-#> ℹ No API key set. Using preview endpoint (500 records max, no descriptions).
-#> ℹ For full access (100k records, descriptions), get a free key at
-#>   <https://comtradedeveloper.un.org/>
-#> ℹ Then run: `ct_set_key("your-key")`
+try({
+  # Trade in vehicles
+  ct_compare(c("GBR", "DEU", "FRA"), commodity = "87", year = 2023)
+})
 #> Waiting 2s for retry backoff ■■■■■■■■■■■■■■■                 
 #> Waiting 2s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
-#> ℹ No API key set. Using preview endpoint (500 records max, no descriptions).
-#> ℹ For full access (100k records, descriptions), get a free key at
-#>   <https://comtradedeveloper.un.org/>
-#> ℹ Then run: `ct_set_key("your-key")`
-#> Waiting 3s for retry backoff ■■■■■■■■■■                      
-#> Waiting 3s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
-#> ℹ No API key set. Using preview endpoint (500 records max, no descriptions).
-#> ℹ For full access (100k records, descriptions), get a free key at
-#>   <https://comtradedeveloper.un.org/>
-#> ℹ Then run: `ct_set_key("your-key")`
-#> Waiting 3s for retry backoff ■■■■■■■■■■                      
-#> Waiting 3s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
-if (!is.null(cmp)) head(cmp)
-#>   reporter reporter_desc      exports      imports      balance rca
-#> 1      GBR         World  50323592758  90369060726 -40045467969  NA
-#> 2      DEU         World 297611572901 160693032316 136918540585  NA
-#> 3      FRA          <NA>            0            0            0  NA
-
+#>   reporter  reporter_desc      exports      imports      balance    rca
+#> 1      GBR United Kingdom  50323592758  90369060726 -40045467969 1.1690
+#> 2      DEU        Germany 297611572901 160693032316 136918540585 2.1055
+#> 3      FRA         France  61023089490  88339693939 -27316604449 1.1187
 options(op)
 # }
 ```

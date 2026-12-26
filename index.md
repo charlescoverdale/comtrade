@@ -11,260 +11,273 @@ stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://
 [![License:
 MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-**comtrade** provides clean, tidy access to international trade data
-from the [United Nations Comtrade](https://comtrade.un.org/) database
-directly from R, plus built-in trade analytics (RCA, HHI, trade balance,
-growth rates, concordance).
+**comtrade** downloads international trade data from the [United Nations
+Comtrade](https://comtrade.un.org/) database and works out the usual
+indicators: trade balances, revealed comparative advantage,
+concentration, growth and world shares.
 
-## What is UN Comtrade?
-
-The [United Nations Comtrade](https://comtrade.un.org/) database is the
-largest repository of international merchandise trade statistics in the
-world. Over 200 countries and territories report their annual and
-monthly trade data to the UN Statistics Division, which standardises,
-validates, and publishes it in a consistent format. The database covers
-goods trade from 1962 to the present and services trade from 2000, with
-commodity detail down to the 6-digit Harmonized System (HS) level.
-
-Comtrade is the standard data source for bilateral trade flow analysis,
-gravity models, revealed comparative advantage, trade policy evaluation,
-and supply chain research. It underpins publications from the World
-Bank, WTO, UNCTAD, and most academic trade economics research.
-
-## How is this different from comtradr?
-
-There is an existing R package called
-[comtradr](https://cran.r-project.org/package=comtradr), maintained by
-Paul Bochtler through rOpenSci. It wraps the same Comtrade Plus API.
-
-**What comtrade adds:**
-
-- **Built-in trade analytics**: comtradr is a data pipe only. To compute
-  RCA, HHI, trade balance, or growth rates, you need additional packages
-  (economiccomplexity, concordance) or manual code. comtrade includes
-  [`ct_rca()`](https://charlescoverdale.github.io/comtrade/reference/ct_rca.md),
-  [`ct_hhi()`](https://charlescoverdale.github.io/comtrade/reference/ct_hhi.md),
-  [`ct_balance()`](https://charlescoverdale.github.io/comtrade/reference/ct_balance.md),
-  [`ct_growth()`](https://charlescoverdale.github.io/comtrade/reference/ct_growth.md),
-  [`ct_share()`](https://charlescoverdale.github.io/comtrade/reference/ct_share.md),
-  and
-  [`ct_compare()`](https://charlescoverdale.github.io/comtrade/reference/ct_compare.md)
-  out of the box.
-- **Classification concordance**:
-  [`ct_concordance()`](https://charlescoverdale.github.io/comtrade/reference/ct_concordance.md)
-  converts between HS, SITC, and BEC classifications with a built-in
-  lookup table. No separate package needed.
-- **Works without an API key**: basic queries use the Comtrade preview
-  endpoint automatically. No registration required for simple trade
-  lookups.
-- **Fewer dependencies**: comtrade depends on 3 packages (cli, httr2,
-  tools). comtradr depends on 14 (including lubridate, purrr, poorman,
-  stringr, readr, fs, rappdirs, memoise, cachem, lifecycle, askpass).
-- **CRAN-safe caching**: uses
-  [`tools::R_user_dir()`](https://rdrr.io/r/tools/userdir.html) instead
-  of `rappdirs`.
-- **Returns data.frames**: not tibbles. Consistent with base R
-  workflows.
-
-## Installation
+Around 200 countries and areas report their trade to the UN by partner
+and product. The database covers goods from 1962, by year and for many
+countries by month, down to six-digit Harmonised System (HS) products.
+It has services for some countries from 2000.
 
 ``` r
 
-# From CRAN
 install.packages("comtrade")
-
-# Development version from GitHub
-# install.packages("devtools")
-devtools::install_github("charlescoverdale/comtrade")
 ```
 
-## API key (optional but recommended)
+You don’t need an account or a key. A free key makes large requests
+faster: see [below](#a-free-key).
 
-**Basic queries work without a key.** The package automatically falls
-back to the Comtrade preview endpoint, which returns up to 500 records
-per call without registration.
-
-For full access (100,000 records per call, commodity descriptions,
-detailed partner breakdowns), register for a free key at
-[comtradedeveloper.un.org](https://comtradedeveloper.un.org/) (500
-calls/day, no cost):
-
-``` r
-
-library(comtrade)
-ct_set_key("your-subscription-key")
-#> Comtrade API key set for this session.
-```
-
-To make it permanent so you don’t have to set it every session, add it
-to your `.Renviron` file. Run `file.edit("~/.Renviron")` in R, add the
-line `COMTRADE_API_KEY=your-key`, save, and restart R. The package will
-pick it up automatically from then on.
-
-## Examples
-
-### Bilateral trade flows
+## Trade between countries
 
 ``` r
 
 library(comtrade)
 
-# UK total exports to the world, 2023
-uk <- ct_trade("GBR", flow = "X", year = 2023)
-head(uk)
-#>   reporter reporter_desc partner partner_desc flow flow_desc commodity_code
-#>        826           GBR       0        World    X   Export          TOTAL
-#>   commodity_desc year period trade_value_usd net_weight_kg quantity quantity_unit
-#>            Total 2023   2023   4.685e+11             0        0          <NA>
+# US trade in goods with Mexico
+us <- ct_trade("USA", partner = "MEX", year = 2023)
+us[c("reporter_desc", "partner_desc", "flow_desc", "commodity_desc", "year", "trade_value_usd")]
+#>   reporter_desc partner_desc flow_desc  commodity_desc year trade_value_usd
+#> 1           USA       Mexico    Export All Commodities 2023    323227903905
+#> 2           USA       Mexico    Import All Commodities 2023    480050580531
 ```
 
-### Top export products
+Countries are ISO 3-letter codes. The UN has its own numbers for some of
+them (842 for the United States, 251 for France) and a different one
+before and after a country split or merged. The package looks up the
+right one for the year.
+
+`partner = "all"` gives every partner, `reporter = "all"` every
+reporting country, and `commodity = "AG4"` every four-digit product.
+Without a key the UN sends at most 500 rows at a time and does not say
+when it has left some out. The package splits large requests and checks
+the result against the UN’s own count of rows.
 
 ``` r
 
-# Australia's top 5 exports by HS chapter
-ct_top_products("AUS", flow = "X", year = 2023, n = 5)
-#>   commodity_code      commodity_desc        value share_pct rank
-#>               26  Ores, slag, ash    1.256e+11     33.21    1
-#>               27  Mineral fuels      1.081e+11     28.60    2
-#>               71  Precious stones     2.014e+10      5.33    3
-#>               02  Meat             1.043e+10      2.76    4
-#>               10  Cereals          5.874e+09      1.55    5
-```
-
-### Trade balance
-
-``` r
-
-# US trade balance with China, 2020-2023
+# US goods balance with China
 ct_balance("USA", partner = "CHN", year = 2020:2023)
-#>   partner partner_desc year      exports      imports      balance
-#>       156        China 2020  1.246e+11   4.352e+11  -3.106e+11
-#>       156        China 2021  1.511e+11   5.063e+11  -3.552e+11
-#>       156        China 2022  1.538e+11   5.368e+11  -3.830e+11
-#>       156        China 2023  1.478e+11   4.272e+11  -2.794e+11
+#>   partner partner_desc year      exports      imports       balance
+#> 1     156        China 2020 124648507633 457164215509 -332515707876
+#> 2     156        China 2021 151065177394 541531352242 -390466174848
+#> 3     156        China 2022 153837022415 575688091172 -421851068757
+#> 4     156        China 2023 147805519996 448017376384 -300211856388
 ```
 
-### Revealed comparative advantage
+## Products and partners
 
 ``` r
 
-# Which products does Australia have a comparative advantage in?
-rca <- ct_rca("AUS", year = 2023, level = 2)
-head(rca[rca$has_advantage, ], 5)
-#>   commodity_code commodity_desc  reporter_value  world_value  rca has_advantage
-#>               26 Ores, slag      1.256e+11     3.95e+11   18.42          TRUE
-#>               02 Meat            1.043e+10     1.29e+11    4.69          TRUE
-#>               10 Cereals         5.874e+09     8.05e+10    4.23          TRUE
-#>               51 Wool            2.817e+09     1.18e+10   13.84          TRUE
-#>               04 Dairy, eggs     3.122e+09     4.67e+10    3.88          TRUE
+# Australia's largest exports
+ct_top_products("AUS", year = 2023, n = 5)
+#>   commodity_code
+#> 1             27
+#> 2             26
+#> 3             71
+#> 4             10
+#> 5             25
+#>                                                                                                                                                commodity_desc
+#> 1                                                        Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes
+#> 2                                                                                                                                          Ores, slag and ash
+#> 3 Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin
+#> 4                                                                                                                                                     Cereals
+#> 5                                                                                         Salt; sulphur; earths, stone; plastering materials, lime and cement
+#>          value share_pct rank
+#> 1 129171296046     34.98    1
+#> 2 103636755026     28.07    2
+#> 3  20060925273      5.43    3
+#> 4  12863411422      3.48    4
+#> 5  12815697510      3.47    5
+
+# And where they go
+ct_top_partners("AUS", year = 2023, n = 5)
+#>   partner  partner_desc        value share_pct rank
+#> 1     156         China 120219456120     32.56    1
+#> 2     899    Areas, nes  63868434018     17.30    2
+#> 3     392         Japan  36190353028      9.80    3
+#> 4     410 Rep. of Korea  20904849458      5.66    4
+#> 5     699         India  16177355222      4.38    5
 ```
 
-### Trade concentration (HHI)
+“Areas, nes” is trade with no partner named. Australia does not say
+where some of its gas goes.
+
+[`ct_commodities()`](https://charlescoverdale.github.io/comtrade/reference/ct_commodities.md)
+searches the UN’s product codes:
 
 ``` r
 
-# How concentrated are Australia's export destinations?
-ct_hhi("AUS", flow = "X", year = 2023, by = "partner")
-#>   year  hhi concentration n_items     top_item top_share_pct
-#>   2023 1847      moderate     196        China         32.71
+ct_commodities("lithium", level = 6)
+#>     code
+#> 1 282520
+#> 2 283691
+#> 3 283699
+#> 4 284530
+#> 5 290433
+#> 6 850650
+#> 7 850680
+#> 8 850760
+#> 9 850780
+#>                                                                                                                                                              description
+#> 1                                                                                                                                            Lithium oxide and hydroxide
+#> 2                                                                                                                                          Carbonates; lithium carbonate
+#> 3                                                                                             Carbonates; n.e.c. in heading no. 2836 and other than lithium or strontium
+#> 4                                                                                                                        Lithium enriched in lithium-6 and its compounds
+#> 5                                                                            Derivatives of hydrocarbons; lithium perfluorooctane sulphonate, whether or not halogenated
+#> 6                                                                                                                                  Cells and batteries; primary, lithium
+#> 7                                                        Cells and batteries; primary, (other than manganese dioxide, mercuric oxide, silver oxide, lithium or air-zinc)
+#> 8                                                                Electric accumulators; lithium-ion, including separators, whether or not rectangular (including square)
+#> 9 Electric accumulators; other than lead-acid, nickel-cadmium, nickel-metal hydride and lithium-ion, including separators, whether or not rectangular (including square)
+#>   level parent
+#> 1     6   2825
+#> 2     6   2836
+#> 3     6   2836
+#> 4     6   2845
+#> 5     6   2904
+#> 6     6   8506
+#> 7     6   8506
+#> 8     6   8507
+#> 9     6   8507
 ```
 
-### Trade growth
+## Indicators
 
 ``` r
 
-# UK export growth, 2018-2023
-ct_growth("GBR", flow = "X", years = 2018:2023)
+# What does Australia export relatively more of than the world does?
+rca <- ct_rca("AUS", year = 2023)
+head(rca[c("commodity_code", "commodity_desc", "reporter_value", "world_value", "rca")], 5)
+#>   commodity_code                                                      commodity_desc
+#> 1             26                                                  Ores, slag and ash
+#> 2             25 Salt; sulphur; earths, stone; plastering materials, lime and cement
+#> 3             51   Wool, fine or coarse animal hair; horsehair yarn and woven fabric
+#> 4             10                                                             Cereals
+#> 5             78                                           Lead and articles thereof
+#>   reporter_value  world_value     rca
+#> 1   103636755026 320097974539 19.9851
+#> 2    12815697510  64334997435 12.2962
+#> 3     2000619020  11244091655 10.9828
+#> 4    12863411422 152319370459  5.2129
+#> 5      757601409   8972215425  5.2121
+
+# How concentrated are its export markets?
+ct_hhi("AUS", year = 2023)
+#>   year  hhi concentration n_items top_item top_share_pct unspecified_pct
+#> 1 2023 1554      moderate     211    China         32.56           17.86
+
+# UK export growth
+ct_growth("GBR", years = 2018:2023)
 #>   year        value growth_yoy growth_cumulative index_100
-#>   2018  4.871e+11         NA              0.00    100.00
-#>   2019  4.693e+11      -3.65             -3.65     96.35
-#>   2020  3.705e+11     -21.04            -23.93     76.07
-#>   2021  4.037e+11       8.96            -17.12     82.88
-#>   2022  5.058e+11      25.29              3.84    103.84
-#>   2023  4.685e+11      -7.37             -3.82     96.18
+#> 1 2018 490840363554         NA              0.00    100.00
+#> 2 2019 468322416148      -4.59             -4.59     95.41
+#> 3 2020 395692086586     -15.51            -19.38     80.62
+#> 4 2021 470547786029      18.92             -4.13     95.87
+#> 5 2022 543186045501      15.44             10.66    110.66
+#> 6 2023 521207222955      -4.05              6.19    106.19
 ```
 
-### Classification concordance
+World totals add up the countries that have reported so far, so figures
+for a recent year change as more do. Values are in current US dollars.
+
+## Converting between classifications
+
+[`ct_concordance()`](https://charlescoverdale.github.io/comtrade/reference/ct_concordance.md)
+uses the UN’s own table linking HS, SITC (Revision 4) and Broad Economic
+Categories (BEC, Revision 4). A chapter often spans several groups, so
+you get each one, with the number of six-digit products in it.
 
 ``` r
 
-# What SITC section does HS chapter 27 (mineral fuels) map to?
-ct_concordance("27", from = "HS", to = "SITC")
-#>  from_code           from_desc to_code       to_desc
-#>         27 Mineral fuels, oils       3 Mineral fuels
+# Rubber, HS chapter 40
+ct_concordance("40", from = "HS", to = "SITC")
+#>   from_code                   from_desc to_code
+#> 1        40 Rubber and articles thereof       6
+#> 2        40 Rubber and articles thereof       2
+#> 3        40 Rubber and articles thereof       8
+#>                                             to_desc products
+#> 1 Manufactured goods classified chiefly by material       56
+#> 2           Crude materials, inedible, except fuels       21
+#> 3               Miscellaneous manufactured articles        3
 ```
+
+## Things to know
+
+- Exports are valued free on board and imports with insurance and
+  freight, so one country’s exports to another rarely equal the other’s
+  reported imports.
+- Re-exports are counted in exports. `flow = "RX"` gives them alone,
+  where a country reports them.
+- A product that a country exports to nobody has no row, so an empty
+  result can mean no trade. If a country has not reported at all, a
+  warning says so.
+- Taiwan’s trade is under “Other Asia, nes” (code 490) in the UN’s data.
+  `"TWN"` gives you that.
+- The Harmonised System starts in 1988. For earlier years use
+  `classification = "SS"`.
+- Many countries take a year or more to report. `ct_available("GBR")`
+  lists what there is, and by default you get the last year reported.
 
 ## Functions
 
-### Data retrieval
-
-| Function | Purpose |
+| Function | What it gives |
 |----|----|
-| [`ct_trade()`](https://charlescoverdale.github.io/comtrade/reference/ct_trade.md) | Bilateral goods trade flows (200+ countries, 1962-present) |
-| [`ct_services()`](https://charlescoverdale.github.io/comtrade/reference/ct_services.md) | Services trade via EBOPS classification (2000-present) |
-| [`ct_reporters()`](https://charlescoverdale.github.io/comtrade/reference/ct_reporters.md) | List available reporter countries |
-| [`ct_commodities()`](https://charlescoverdale.github.io/comtrade/reference/ct_commodities.md) | Search HS commodity codes |
-| [`ct_available()`](https://charlescoverdale.github.io/comtrade/reference/ct_available.md) | Check data availability for a country |
+| [`ct_trade()`](https://charlescoverdale.github.io/comtrade/reference/ct_trade.md) | Goods trade by country, partner and product |
+| [`ct_services()`](https://charlescoverdale.github.io/comtrade/reference/ct_services.md) | Services trade |
+| [`ct_balance()`](https://charlescoverdale.github.io/comtrade/reference/ct_balance.md) | Exports less imports |
+| [`ct_top_products()`](https://charlescoverdale.github.io/comtrade/reference/ct_top_products.md), [`ct_top_partners()`](https://charlescoverdale.github.io/comtrade/reference/ct_top_partners.md) | Largest products or partners, with shares |
+| [`ct_rca()`](https://charlescoverdale.github.io/comtrade/reference/ct_rca.md) | Revealed comparative advantage (Balassa index) |
+| [`ct_hhi()`](https://charlescoverdale.github.io/comtrade/reference/ct_hhi.md) | Concentration (Herfindahl-Hirschman index) |
+| [`ct_growth()`](https://charlescoverdale.github.io/comtrade/reference/ct_growth.md) | Growth by year |
+| [`ct_share()`](https://charlescoverdale.github.io/comtrade/reference/ct_share.md) | Share of world trade |
+| [`ct_compare()`](https://charlescoverdale.github.io/comtrade/reference/ct_compare.md) | Several countries side by side |
+| [`ct_concordance()`](https://charlescoverdale.github.io/comtrade/reference/ct_concordance.md) | HS, SITC and BEC codes matched |
+| [`ct_commodities()`](https://charlescoverdale.github.io/comtrade/reference/ct_commodities.md), [`ct_reporters()`](https://charlescoverdale.github.io/comtrade/reference/ct_reporters.md) | Search products, list countries |
+| [`ct_available()`](https://charlescoverdale.github.io/comtrade/reference/ct_available.md) | Years or months a country has reported |
+| [`ct_set_key()`](https://charlescoverdale.github.io/comtrade/reference/ct_set_key.md), [`ct_cache_clear()`](https://charlescoverdale.github.io/comtrade/reference/ct_cache_clear.md) | Set a key, clear saved replies |
 
-### Trade analytics
+## A free key
 
-| Function | Purpose |
-|----|----|
-| [`ct_balance()`](https://charlescoverdale.github.io/comtrade/reference/ct_balance.md) | Trade balance (exports minus imports) by partner |
-| [`ct_top_products()`](https://charlescoverdale.github.io/comtrade/reference/ct_top_products.md) | Top N products by trade value with shares |
-| [`ct_top_partners()`](https://charlescoverdale.github.io/comtrade/reference/ct_top_partners.md) | Top N trading partners by value with shares |
-| [`ct_rca()`](https://charlescoverdale.github.io/comtrade/reference/ct_rca.md) | Revealed Comparative Advantage (Balassa index) |
-| [`ct_hhi()`](https://charlescoverdale.github.io/comtrade/reference/ct_hhi.md) | Herfindahl-Hirschman concentration index |
-| [`ct_growth()`](https://charlescoverdale.github.io/comtrade/reference/ct_growth.md) | Year-on-year and cumulative trade growth |
-| [`ct_share()`](https://charlescoverdale.github.io/comtrade/reference/ct_share.md) | Country’s share of world trade |
-| [`ct_compare()`](https://charlescoverdale.github.io/comtrade/reference/ct_compare.md) | Compare multiple countries’ trade |
+Without a key each request is limited to 500 rows and one year, with a
+few seconds between requests. A free key from the [UN’s developer
+site](https://comtradedeveloper.un.org/) raises that to 100,000 rows and
+12 years.
 
-### Utilities
+``` r
 
-| Function | Purpose |
-|----|----|
-| [`ct_concordance()`](https://charlescoverdale.github.io/comtrade/reference/ct_concordance.md) | Convert between HS, SITC, and BEC classifications |
-| [`ct_set_key()`](https://charlescoverdale.github.io/comtrade/reference/ct_set_key.md) | Store API key |
-| [`ct_cache_clear()`](https://charlescoverdale.github.io/comtrade/reference/ct_cache_clear.md) | Clear cached responses |
+ct_set_key("your-key")
+```
 
-## Caching
+To keep it, run `file.edit("~/.Renviron")`, add the line
+`COMTRADE_API_KEY=your-key` and restart R.
 
-Results are cached locally after the first download so repeated calls
-are instant and don’t touch the API. The cache directory defaults to
-`tools::R_user_dir("comtrade", "cache")` and can be overridden with
-`options(comtrade.cache_dir = "/your/path")`. Cache entries expire after
-24 hours for trade data and 7 days for reference tables.
+Replies are kept for 24 hours in
+`tools::R_user_dir("comtrade", "cache")`. Use `cache = FALSE` for a
+fresh copy.
+
+## comtrade or comtradr?
+
+[comtradr](https://docs.ropensci.org/comtradr/) is the established
+package for the same service, reviewed by rOpenSci. It needs a key and
+gives you the UN’s data with more of its options, such as mode of
+transport and customs procedure. comtrade works without a key, and adds
+the indicators and the classification table.
 
 ## Related packages
 
-| Package | Description |
+| Package | Data |
 |----|----|
-| [`ons`](https://github.com/charlescoverdale/ons) | UK trade flows (goods exports and imports, current account) |
-| [`readoecd`](https://github.com/charlescoverdale/readoecd) | OECD international data (current account, GDP) |
-| [`hmrc`](https://github.com/charlescoverdale/hmrc) | UK customs duties and trade tax data |
-| [`ato`](https://github.com/charlescoverdale/ato) | Australian Taxation Office data (excise clearances, international related-party dealings) |
-| [`readimf`](https://github.com/charlescoverdale/readimf) | IMF Direction of Trade Statistics (bilateral goods trade) |
+| [`ons`](https://github.com/charlescoverdale/ons) | UK trade from the Office for National Statistics |
+| [`hmrc`](https://github.com/charlescoverdale/hmrc) | UK customs duties and tax receipts |
+| [`readimf`](https://github.com/charlescoverdale/readimf) | IMF data, including trade between countries |
+| [`readoecd`](https://github.com/charlescoverdale/readoecd) | OECD data, including current accounts |
 
-## Data source
+## Source and licence
 
-All data comes from the [United Nations
-Comtrade](https://comtrade.un.org/) database via the Comtrade Plus API.
-API keys are issued through the [UN Comtrade developer
-portal](https://comtradedeveloper.un.org/). This package is not
-affiliated with or endorsed by the United Nations.
+Data are from [UN Comtrade](https://comtrade.un.org/), under the UN’s
+[terms](https://uncomtrade.org/docs/policy-on-use-and-re-dissemination/).
+This package is not affiliated with or endorsed by the United Nations.
+The code is under the MIT licence.
 
-## Issues
-
-Found a bug or have a feature request? Open an issue at
-[github.com/charlescoverdale/comtrade/issues](https://github.com/charlescoverdale/comtrade/issues).
-
-## Keywords
-
-trade, international trade, comtrade, UN, bilateral, exports, imports,
-HS, SITC, BEC, RCA, HHI, trade balance, gravity model, comparative
-advantage
-
-## License
-
-MIT
+Found a problem? Please [open an
+issue](https://github.com/charlescoverdale/comtrade/issues).
