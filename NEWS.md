@@ -60,6 +60,9 @@ UN's own figures, and many gave no data or wrong data before. Results change.
 
 ## Other changes
 
+* Two links follow the UN's pages to their new addresses: the terms of use and
+  the economic classifications.
+
 * `ct_trade()` and `ct_services()` have new columns `reporter_iso` and
   `partner_iso`. `ct_available()` covers services, monthly data and years before
   1988.

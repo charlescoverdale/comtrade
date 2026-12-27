@@ -141,6 +141,6 @@ Replies are kept for 24 hours in `tools::R_user_dir("comtrade", "cache")`. Use `
 
 ## Source and licence
 
-Data are from [UN Comtrade](https://comtrade.un.org/), under the UN's [terms](https://uncomtrade.org/docs/policy-on-use-and-re-dissemination/). This package is not affiliated with or endorsed by the United Nations. The code is under the MIT licence.
+Data are from [UN Comtrade](https://comtrade.un.org/), under the UN's [terms](https://uncomtrade.org/docs/policy-on-comtrade-data-use/). This package is not affiliated with or endorsed by the United Nations. The code is under the MIT licence.
 
 Found a problem? Please [open an issue](https://github.com/charlescoverdale/comtrade/issues).

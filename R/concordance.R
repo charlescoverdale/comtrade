@@ -20,7 +20,7 @@
 #' @return A data frame with columns `from_code`, `from_desc`, `to_code`,
 #'   `to_desc` and `products`, the closest match first for each code.
 #' @source United Nations Statistics Division, HS-SITC-BEC correlation table 2022,
-#'   \url{https://unstats.un.org/unsd/classifications/Econ}
+#'   \url{https://unstats.un.org/unsd/econstats/classifications/econ}
 #' @export
 #' @examples
 #' # Most of chapter 27, mineral fuels, is SITC section 3

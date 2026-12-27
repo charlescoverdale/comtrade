@@ -5,7 +5,7 @@
 \title{Convert between product classifications}
 \source{
 United Nations Statistics Division, HS-SITC-BEC correlation table 2022,
-\url{https://unstats.un.org/unsd/classifications/Econ}
+\url{https://unstats.un.org/unsd/econstats/classifications/econ}
 }
 \usage{
 ct_concordance(code, from = "HS", to = "SITC", digits = NULL)
