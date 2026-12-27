@@ -66,7 +66,6 @@ try({
 #> ℹ Get a free key at <https://comtradedeveloper.un.org/> and pass it to
 #>   `ct_set_key()`.
 #> This message is displayed once per session.
-#> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
 #>   partner partner_desc year      exports      imports       balance
 #> 1     156        China 2023 147805519996 448017376384 -300211856388
 options(op)

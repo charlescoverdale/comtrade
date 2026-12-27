@@ -45,8 +45,8 @@ try({
   # Trade in vehicles
   ct_compare(c("GBR", "DEU", "FRA"), commodity = "87", year = 2023)
 })
-#> Waiting 2s for retry backoff ■■■■■■■■■■■■■■■                 
-#> Waiting 2s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
+#> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■                 
+#> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
 #>   reporter  reporter_desc      exports      imports      balance    rca
 #> 1      GBR United Kingdom  50323592758  90369060726 -40045467969 1.1690
 #> 2      DEU        Germany 297611572901 160693032316 136918540585 2.1055

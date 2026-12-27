@@ -52,8 +52,8 @@ try({
   # Where the UK's exports go
   ct_top_partners("GBR", year = 2023, n = 10)
 })
-#> Waiting 2s for retry backoff ■■■■■■■■■■■■■■■                 
-#> Waiting 2s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
+#> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■                 
+#> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
 #>    partner         partner_desc       value share_pct rank
 #> 1      842                  USA 71907676265     13.80    1
 #> 2      276              Germany 39590607373      7.60    2

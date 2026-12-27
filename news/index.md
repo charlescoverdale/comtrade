@@ -82,6 +82,9 @@ before. Results change.
 
 ### Other changes
 
+- Two links follow the UN’s pages to their new addresses: the terms of
+  use and the economic classifications.
+
 - [`ct_trade()`](https://charlescoverdale.github.io/comtrade/reference/ct_trade.md)
   and
   [`ct_services()`](https://charlescoverdale.github.io/comtrade/reference/ct_services.md)

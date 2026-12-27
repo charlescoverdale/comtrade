@@ -275,9 +275,9 @@ the indicators and the classification table.
 ## Source and licence
 
 Data are from [UN Comtrade](https://comtrade.un.org/), under the UN’s
-[terms](https://uncomtrade.org/docs/policy-on-use-and-re-dissemination/).
-This package is not affiliated with or endorsed by the United Nations.
-The code is under the MIT licence.
+[terms](https://uncomtrade.org/docs/policy-on-comtrade-data-use/). This
+package is not affiliated with or endorsed by the United Nations. The
+code is under the MIT licence.
 
 Found a problem? Please [open an
 issue](https://github.com/charlescoverdale/comtrade/issues).

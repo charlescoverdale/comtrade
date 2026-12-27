@@ -51,6 +51,7 @@ try({
   ct_share("AUS", commodity = "2601", year = 2023)
 })
 #> Waiting 3s for throttling delay ■■■■■■■■■■                      
+#> Waiting 3s for throttling delay ■■■■■■■■■■■■■                   
 #> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
 #> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■                 
 #> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  

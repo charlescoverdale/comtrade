@@ -44,7 +44,7 @@ try({
   head(ct_available("GBR"))
 })
 #> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■                 
-#> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
+#> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #>   year period classification type frequency
 #> 1 2025   2025             B4    C         A
 #> 2 2025   2025             B5    C         A

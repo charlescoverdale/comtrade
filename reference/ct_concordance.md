@@ -13,7 +13,7 @@ ct_concordance(code, from = "HS", to = "SITC", digits = NULL)
 ## Source
 
 United Nations Statistics Division, HS-SITC-BEC correlation table 2022,
-<https://unstats.un.org/unsd/classifications/Econ>
+<https://unstats.un.org/unsd/econstats/classifications/econ>
 
 ## Arguments
 
