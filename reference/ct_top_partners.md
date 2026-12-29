@@ -1,7 +1,7 @@
 # Largest trading partners
 
 A country's exports or imports by partner, largest first, with the share
-of its total trade.
+of its total.
 
 ## Usage
 
@@ -13,7 +13,7 @@ ct_top_partners(reporter, flow = "X", year = NULL, n = 20L, cache = TRUE)
 
 - reporter:
 
-  ISO 3-letter code of the reporting country, such as `"GBR"`.
+  The country, as an ISO 3-letter code such as `"GBR"`.
 
 - flow:
 
@@ -21,27 +21,32 @@ ct_top_partners(reporter, flow = "X", year = NULL, n = 20L, cache = TRUE)
 
 - year:
 
-  One year. `NULL` (the default) is the last year reported.
+  One year from 1988. `NULL` (the default) is the last year reported.
 
 - n:
 
-  Number of partners to return.
+  Number of rows to return. `Inf` returns all of them.
 
 - cache:
 
-  If `TRUE` (the default), keep the reply for 24 hours.
+  If `TRUE` (the default), keep the reply and use it again for a day.
+  `FALSE` asks the UN again, and never uses a saved copy.
 
 ## Value
 
-A data frame with columns `partner` (UN code), `partner_desc`, `value`
-(US dollars), `share_pct` and `rank`.
+A data frame with columns `partner` (the UN's number), `partner_desc`,
+`value` (US dollars), `share_pct` (per cent of all the country's exports
+or imports) and `rank`.
 
 ## Details
 
-Some trade has no partner named: `Areas, nes` ("not elsewhere
-specified"), `Bunkers`, `Free Zones` and `Special Categories`. It can be
-large. It was 17% of Australia's exports in 2023, when Australia did not
-say where some of its gas went.
+Some trade has no country named, because it was not known or not
+disclosed. It is under `Areas, nes` ("not elsewhere specified"),
+`Bunkers`, `Free Zones` and `Special Categories`, and it can be large:
+18 per cent of Australia's exports in 2023.
+
+For imports, the partner is the country where the goods were made. A
+country can be its own partner, when goods it exported come back.
 
 ## Examples
 
@@ -52,8 +57,6 @@ try({
   # Where the UK's exports go
   ct_top_partners("GBR", year = 2023, n = 10)
 })
-#> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■                 
-#> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
 #>    partner         partner_desc       value share_pct rank
 #> 1      842                  USA 71907676265     13.80    1
 #> 2      276              Germany 39590607373      7.60    2

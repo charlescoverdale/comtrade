@@ -1,7 +1,7 @@
 # Largest traded products
 
 A country's exports or imports by product, largest first, with the share
-of its total trade.
+of its total.
 
 ## Usage
 
@@ -20,7 +20,7 @@ ct_top_products(
 
 - reporter:
 
-  ISO 3-letter code of the reporting country, such as `"GBR"`.
+  The country, as an ISO 3-letter code such as `"GBR"`.
 
 - flow:
 
@@ -28,26 +28,34 @@ ct_top_products(
 
 - year:
 
-  One year. `NULL` (the default) is the last year reported.
+  One year from 1988. `NULL` (the default) is the last year reported.
 
 - n:
 
-  Number of products to return.
+  Number of rows to return. `Inf` returns all of them.
 
 - level:
 
   Digits of the Harmonised System: `2` (the default, 97 chapters), `4`
-  or `6`. Without a key, level 6 takes about 15 requests.
+  or `6`. Without a key, level 4 takes about 5 requests and level 6
+  about 20, a few seconds each.
 
 - cache:
 
-  If `TRUE` (the default), keep the reply for 24 hours.
+  If `TRUE` (the default), keep the reply and use it again for a day.
+  `FALSE` asks the UN again, and never uses a saved copy.
 
 ## Value
 
 A data frame with columns `commodity_code`, `commodity_desc`, `value`
-(US dollars), `share_pct` (percent of all the country's exports or
-imports) and `rank`. Chapter 99 is trade the country did not assign to a
+(US dollars), `share_pct` (per cent of all the country's exports or
+imports) and `rank`.
+
+## Details
+
+At 4 and 6 digits, the products can add up to less than the total.
+Countries hold back some detail, for example where it would show what
+one company sells. Chapter 99 is trade that was not assigned to a
 product.
 
 ## Examples

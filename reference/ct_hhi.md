@@ -11,7 +11,7 @@ ct_hhi(
   reporter,
   flow = "X",
   year = NULL,
-  by = c("partner", "product"),
+  by = "partner",
   level = 2L,
   cache = TRUE
 )
@@ -21,7 +21,7 @@ ct_hhi(
 
 - reporter:
 
-  ISO 3-letter code of the reporting country, such as `"GBR"`.
+  The country, as an ISO 3-letter code such as `"GBR"`.
 
 - flow:
 
@@ -29,7 +29,7 @@ ct_hhi(
 
 - year:
 
-  One year or more. `NULL` (the default) is the last year reported.
+  Years from 1988. `NULL` (the default) is the last year reported.
 
 - by:
 
@@ -37,28 +37,41 @@ ct_hhi(
 
 - level:
 
-  Digits of the Harmonised System for `by = "product"`: `2`, `4` or `6`.
-  An index is higher with fewer digits, so compare like with like.
+  Digits of the Harmonised System for `by = "product"`: `2` (the
+  default), `4` or `6`. The index is higher with fewer digits, so
+  compare like with like.
 
 - cache:
 
-  If `TRUE` (the default), keep the reply for 24 hours.
+  If `TRUE` (the default), keep the reply and use it again for a day.
+  `FALSE` asks the UN again, and never uses a saved copy.
 
 ## Value
 
 A data frame with a row for each year and columns `year`, `hhi`,
-`concentration` (`"low"`, `"moderate"` or `"high"`), `n_items`,
-`top_item`, `top_share_pct` and `unspecified_pct`.
+`concentration` (`"low"`, `"moderate"` or `"high"`), `n_items` (number
+of partners or products), `top_item`, `top_share_pct` and
+`unspecified_pct`.
 
 ## Details
 
-`concentration` uses the cut-offs of 1,500 and 2,500 from the 2010 US
-merger guidelines. They were made for markets, so take them as a rough
-guide.
+`concentration` uses the cut-offs of the US merger guidelines of 2023:
+`"moderate"` from 1,000 to 1,800, `"low"` below that and `"high"` above.
+They were made for companies in a market, so take the label as a rough
+guide. Version 0.1.2 used the cut-offs of the 2010 guidelines, 1,500 and
+2,500. The index itself is not affected.
 
 Trade with no partner or product named counts as if it were one more
 partner or product, which can raise the index. `unspecified_pct` says
-how much there is.
+how much there is. It leaves out `Other Asia, nes`, which for most
+countries is trade with Taiwan.
+
+## References
+
+US Department of Justice and Federal Trade Commission (2023). *Merger
+Guidelines*, section 2.1. The cut-offs are on the department's page on
+the [Herfindahl-Hirschman
+index](https://www.justice.gov/atr/herfindahl-hirschman-index).
 
 ## Examples
 
@@ -68,9 +81,6 @@ op <- options(comtrade.cache_dir = tempdir())
 try({
   ct_hhi("AUS", year = 2023)
 })
-#> Waiting 3s for retry backoff ■■■■■■■■■■                      
-#> Waiting 3s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■      
-#> Waiting 3s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
 #>   year  hhi concentration n_items top_item top_share_pct unspecified_pct
 #> 1 2023 1554      moderate     211    China         32.56           17.86
 options(op)

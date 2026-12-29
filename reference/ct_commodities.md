@@ -17,18 +17,21 @@ ct_commodities(query = NULL, level = NULL, classification = "HS")
 
 - level:
 
-  Digits of the code: `2`, `4` or `6` for the Harmonised System. `NULL`
-  (the default) returns all levels.
+  Digits of the code: `2`, `4` or `6` for the Harmonised System, `1` to
+  `5` for SITC and `1` to `3` for BEC. `NULL` (the default) returns all
+  of them.
 
 - classification:
 
-  `"HS"` (Harmonised System) or `"SITC"`, each with all its editions
-  together, `"BEC"` (Revision 4) or `"EBOPS"` (services).
+  `"HS"` (Harmonised System) or `"SITC"` (Standard International Trade
+  Classification), each with all its editions together, or `"BEC"`
+  (Broad Economic Categories, Revision 4).
 
 ## Value
 
-A data frame with columns `code`, `description`, `level` (number of
-characters in the code) and `parent`.
+A data frame with columns `code`, `description`, `level` (digits in the
+code) and `parent` (the code one level up). It has no rows if nothing
+matches.
 
 ## Examples
 
@@ -148,111 +151,4 @@ ct_commodities("26", level = 4)
 #> 21     4     26
 #> 22     4     26
 #> 23     4     84
-
-ct_commodities("transport", classification = "EBOPS")
-#>    code
-#> 1   205
-#> 2   206
-#> 3   210
-#> 4   214
-#> 5   218
-#> 6   219
-#> 7   223
-#> 8   227
-#> 9   231
-#> 10  232
-#> 11  950
-#> 12    3
-#> 13  3.1
-#> 14 3.11
-#> 15  3.2
-#> 16  3.3
-#> 17  3.5
-#> 18  3.6
-#> 19  3.7
-#> 20  3.8
-#> 21  3.9
-#> 22  4.0
-#> 23 4a.2
-#> 24   SC
-#> 25  SC1
-#> 26  SC2
-#> 27  SC3
-#> 28 SC3A
-#> 29 SC3B
-#> 30 SC3C
-#> 31 SC3D
-#> 32 SC3E
-#> 33 SC3G
-#> 34  SD2
-#>                                                                      description
-#> 1                                                              1. Transportation
-#> 2                                                              1.1 Sea transport
-#> 3                                                              1.2 Air transport
-#> 4                                                            1.3 Other transport
-#> 5                                  1.4 Other transport of which: Space transport
-#> 6                                   1.5 Other transport of which: Rail transport
-#> 7                                   1.6 Other transport of which: Road transport
-#> 8                        1.7 Other transport of which: Inland waterway transport
-#> 9  1.8 Other transport of which: Pipeline transport and electricity transmission
-#> 10                          1.9 Other supporting an auxiliary transport services
-#> 11       1. Freight transportation on merchandise, valued on a transaction basis
-#> 12                                                                   3 Transport
-#> 13                                                             3.1 Sea transport
-#> 14                        3.11 Other supporting and auxiliary transport services
-#> 15                                                             3.2 Air transport
-#> 16                                                  3.3 Other modes of transport
-#> 17                                                           3.5 Space transport
-#> 18                                                            3.6 Rail transport
-#> 19                                                            3.7 Road transport
-#> 20                                                 3.8 Inland waterway transport
-#> 21                                                        3.9 Pipeline transport
-#> 22                4.0 Tourism-related services in travel and passenger transport
-#> 23                                                 4a.2 Local transport services
-#> 24                                                                     Transport
-#> 25                                                                 Sea transport
-#> 26                                                                 Air transport
-#> 27                                                      Other modes of transport
-#> 28                                                               Space transport
-#> 29                                                                Rail transport
-#> 30                                                                Road transport
-#> 31                                                     Inland waterway transport
-#> 32                                                            Pipeline transport
-#> 33                             Other supporting and auxiliary transport services
-#> 34                                                      Local transport services
-#>    level parent
-#> 1      3    200
-#> 2      3    205
-#> 3      3    205
-#> 4      3    205
-#> 5      3    205
-#> 6      3    205
-#> 7      3    205
-#> 8      3    205
-#> 9      3    205
-#> 10     3    205
-#> 11     3    999
-#> 12     1   <NA>
-#> 13     3      3
-#> 14     4      3
-#> 15     3      3
-#> 16     3      3
-#> 17     3      3
-#> 18     3      3
-#> 19     3      3
-#> 20     3      3
-#> 21     3      3
-#> 22     3   <NA>
-#> 23     4      4
-#> 24     2      S
-#> 25     3     SC
-#> 26     3     SC
-#> 27     3     SC
-#> 28     4     SC
-#> 29     4     SC
-#> 30     4     SC
-#> 31     4     SC
-#> 32     4     SC
-#> 33     4     SC
-#> 34     3     SD
 ```

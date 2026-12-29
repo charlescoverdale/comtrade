@@ -29,7 +29,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Search product codes</h1>
-      <small class="dont-index">Source: <a href="https://github.com/charlescoverdale/comtrade/blob/main/R/reference.R" class="external-link"><code>R/reference.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/charlescoverdale/comtrade/blob/main/R/codes.R" class="external-link"><code>R/codes.R</code></a></small>
       <div class="d-none name"><code>ct_commodities.Rd</code></div>
     </div>
 
@@ -47,24 +47,25 @@
 
 
 <dl><dt id="arg-query">query<a class="anchor" aria-label="anchor" href="#arg-query"></a></dt>
-<dd><p>A word or phrase to find in the descriptions, or the first digits
-of a code. <code>NULL</code> (the default) returns the whole list.</p></dd>
+<dd><p>A word or phrase to find in the descriptions, or the first digits of a
+code. <code>NULL</code> (the default) returns the whole list.</p></dd>
 
 
 <dt id="arg-level">level<a class="anchor" aria-label="anchor" href="#arg-level"></a></dt>
-<dd><p>Digits of the code: <code>2</code>, <code>4</code> or <code>6</code> for the Harmonised System.
-<code>NULL</code> (the default) returns all levels.</p></dd>
+<dd><p>Digits of the code: <code>2</code>, <code>4</code> or <code>6</code> for the Harmonised System, <code>1</code> to <code>5</code>
+for SITC and <code>1</code> to <code>3</code> for BEC. <code>NULL</code> (the default) returns all of them.</p></dd>
 
 
 <dt id="arg-classification">classification<a class="anchor" aria-label="anchor" href="#arg-classification"></a></dt>
-<dd><p><code>"HS"</code> (Harmonised System) or <code>"SITC"</code>, each with all
-its editions together, <code>"BEC"</code> (Revision 4) or <code>"EBOPS"</code> (services).</p></dd>
+<dd><p><code>"HS"</code> (Harmonised System) or <code>"SITC"</code> (Standard International
+Trade Classification), each with all its editions together, or <code>"BEC"</code> (Broad
+Economic Categories, Revision 4).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A data frame with columns <code>code</code>, <code>description</code>, <code>level</code> (number of
-characters in the code) and <code>parent</code>.</p>
+    <p>A data frame with columns <code>code</code>, <code>description</code>, <code>level</code> (digits in the code)
+and <code>parent</code> (the code one level up). It has no rows if nothing matches.</p>
     </div>
 
     <div class="section level2">
@@ -184,113 +185,6 @@ characters in the code) and <code>parent</code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 21     4     26</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 22     4     26</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 23     4     84</span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">ct_commodities</span><span class="op">(</span><span class="st">"transport"</span>, classification <span class="op">=</span> <span class="st">"EBOPS"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    code</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1   205</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2   206</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3   210</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4   214</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5   218</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6   219</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7   223</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8   227</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9   231</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10  232</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11  950</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12    3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13  3.1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 3.11</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15  3.2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16  3.3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17  3.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18  3.6</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19  3.7</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20  3.8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21  3.9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22  4.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23 4a.2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24   SC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25  SC1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26  SC2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27  SC3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28 SC3A</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29 SC3B</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 30 SC3C</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 31 SC3D</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 32 SC3E</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 33 SC3G</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 34  SD2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                      description</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1                                                              1. Transportation</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2                                                              1.1 Sea transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3                                                              1.2 Air transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4                                                            1.3 Other transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5                                  1.4 Other transport of which: Space transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6                                   1.5 Other transport of which: Rail transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7                                   1.6 Other transport of which: Road transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8                        1.7 Other transport of which: Inland waterway transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  1.8 Other transport of which: Pipeline transport and electricity transmission</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10                          1.9 Other supporting an auxiliary transport services</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11       1. Freight transportation on merchandise, valued on a transaction basis</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12                                                                   3 Transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13                                                             3.1 Sea transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14                        3.11 Other supporting and auxiliary transport services</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15                                                             3.2 Air transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16                                                  3.3 Other modes of transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17                                                           3.5 Space transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18                                                            3.6 Rail transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19                                                            3.7 Road transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20                                                 3.8 Inland waterway transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21                                                        3.9 Pipeline transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22                4.0 Tourism-related services in travel and passenger transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23                                                 4a.2 Local transport services</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24                                                                     Transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25                                                                 Sea transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26                                                                 Air transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27                                                      Other modes of transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28                                                               Space transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29                                                                Rail transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 30                                                                Road transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 31                                                     Inland waterway transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 32                                                            Pipeline transport</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 33                             Other supporting and auxiliary transport services</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 34                                                      Local transport services</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    level parent</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1      3    200</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2      3    205</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3      3    205</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4      3    205</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5      3    205</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6      3    205</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7      3    205</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8      3    205</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9      3    205</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10     3    205</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11     3    999</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12     1   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13     3      3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14     4      3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15     3      3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16     3      3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17     3      3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18     3      3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19     3      3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20     3      3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21     3      3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22     3   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23     4      4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24     2      S</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25     3     SC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26     3     SC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27     3     SC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28     4     SC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29     4     SC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 30     4     SC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 31     4     SC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 32     4     SC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 33     4     SC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 34     3     SD</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

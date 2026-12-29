@@ -1,32 +1,29 @@
 # Countries and areas
 
-The UN's codes for the countries and areas that report trade.
+The UN's codes for the countries and areas that report their trade.
 
 ## Usage
 
 ``` r
-ct_reporters(cache = TRUE)
+ct_reporters()
 ```
-
-## Arguments
-
-- cache:
-
-  No longer used. The list comes with the package.
 
 ## Value
 
-A data frame with columns `code` (UN number), `iso3`, `name`,
-`is_group`, and `from` and `to`, the first and last years of a code that
-is limited to a period.
+A data frame with columns `code` (the UN's number), `iso3`, `name`,
+`is_group` (`TRUE` for a group of countries), and `from` and `to`, the
+first and last years of a code that covers only some years.
 
 ## Details
 
-The UN uses its own number for some countries: 842 for the United
-States, 251 for France, 699 for India, 757 for Switzerland and 579 for
-Norway. The functions in this package take ISO 3-letter codes and look
-up the number. Countries that have split or merged have a code for each
-period, and the one for the year asked for is used.
+The functions in this package take ISO 3-letter codes, and look up the
+UN's number for the year you ask for. That number is not always the ISO
+one: it is 842 for the United States, 251 for France, 699 for India, 757
+for Switzerland and 579 for Norway. A country that split or merged has a
+number for each period.
+
+The code `EUR` is the European Union as one reporter. It counts trade
+with the rest of the world only, not trade between members.
 
 ## Examples
 

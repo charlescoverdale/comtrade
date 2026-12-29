@@ -1,9 +1,9 @@
 # Set your UN Comtrade key
 
 A key is optional. Without one the UN sends at most 500 rows for one
-year at a time, and the package splits larger requests. With a free key
-from <https://comtradedeveloper.un.org/> the limits are 100,000 rows and
-12 years.
+year at a time, and this package splits larger requests. With a free key
+from <https://comtradedeveloper.un.org> the limits are 100,000 rows and
+12 years, and the UN allows 500 requests a day.
 
 ## Usage
 
@@ -28,7 +28,7 @@ The key, invisibly.
 
 ## Details
 
-The key lasts for the session. To keep it, add the line
+The key lasts until you close R. To keep it, add the line
 `COMTRADE_API_KEY=your-key` to your `.Renviron` file
 (`file.edit("~/.Renviron")` opens it) and restart R.
 

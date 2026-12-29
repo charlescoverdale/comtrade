@@ -18,16 +18,16 @@ ct_balance(
 
 - reporter:
 
-  ISO 3-letter code of the reporting country, such as `"GBR"`.
+  The country, as an ISO 3-letter code such as `"GBR"`.
 
 - partner:
 
   The country traded with, or several. `"0"` (the default) is the world,
-  and `"all"` every partner.
+  and `"all"` is every partner and the world.
 
 - year:
 
-  One year or more. `NULL` (the default) is the last year reported.
+  Years from 1988. `NULL` (the default) is the last year reported.
 
 - commodity:
 
@@ -35,22 +35,26 @@ ct_balance(
 
 - cache:
 
-  If `TRUE` (the default), keep the reply for 24 hours.
+  If `TRUE` (the default), keep the reply and use it again for a day.
+  `FALSE` asks the UN again, and never uses a saved copy.
 
 ## Value
 
 A data frame with columns `partner`, `partner_desc`, `year`, `exports`,
-`imports` and `balance`, in US dollars.
+`imports` and `balance`, in US dollars. The largest balances of each
+year, either way, come first.
 
 ## Details
 
-Exports are valued free on board and imports with insurance and freight,
-as countries report them, so a balance is a little lower than one on a
-common basis.
+Most countries count freight and insurance in the value of imports but
+not of exports, so the balance is a little lower than it would be on one
+basis. Two countries' balances with each other rarely mirror each other
+either: see
+[`ct_trade()`](https://charlescoverdale.github.io/comtrade/reference/ct_trade.md).
 
-For total trade, `exports` or `imports` is missing if the country did
-not report it. For a product or a single partner it is zero, since the
-UN keeps no row where there was no trade.
+The UN keeps no row where there was no trade, so a side with no row is
+0. If the country did not report its exports or its imports for the year
+at all, that side is missing, and so is the balance.
 
 ## Examples
 
@@ -61,10 +65,8 @@ try({
   # US goods balance with China
   ct_balance("USA", partner = "CHN", year = 2023)
 })
-#> ℹ Using UN Comtrade without a key. Each request is limited to 500 rows, so
-#>   large ones are split and slower.
-#> ℹ Get a free key at <https://comtradedeveloper.un.org/> and pass it to
-#>   `ct_set_key()`.
+#> ℹ Using UN Comtrade without a key. Large requests are split, which is slower.
+#> ℹ A free key from <https://comtradedeveloper.un.org> helps: see `ct_set_key()`.
 #> This message is displayed once per session.
 #>   partner partner_desc year      exports      imports       balance
 #> 1     156        China 2023 147805519996 448017376384 -300211856388
