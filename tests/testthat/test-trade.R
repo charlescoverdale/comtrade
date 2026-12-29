@@ -76,6 +76,14 @@ test_that("what is missing is named, and the columns are always the same", {
   expect_warning(ct_trade("AUS", "CHN", c("2601", "2602"), year = 2023), "Australia with China, product 2602: 2023")
 })
 
+test_that("every country with every partner gives its rows when something is missing", {
+  fake_un()
+  expect_warning(x <- quiet(ct_trade("all", partner = "all", commodity = "2601", flow = c("X", "RM"), year = 2023)),
+                 "Every country, re-imports, product 2601: 2023")
+  expect_equal(nrow(x), sum(un_db$reporterCode != -2 & un_db$cmdCode == "2601" & un_db$flowCode == "X" & un_db$period == "2023"))
+  expect_gt(nrow(x), 0)
+})
+
 test_that("each gap among what was asked for is named, and once", {
   gaps <- function(have, from, to, commodity, flow, period, ...) {
     x <- data.frame(reporter = have[[1]], partner = have[[2]], flow = have[[3]], code = have[[4]], period = have[[5]])
@@ -95,6 +103,15 @@ test_that("each gap among what was asked for is named, and once", {
                "Australia, exports: 202301 to 202303")
   # Every country, and nobody has the second product
   expect_equal(gaps(list(36L, 0L, "X", "2601", "2023"), NULL, 0, c("2601", "2602"), "X", 2023), "Every country, exports, product 2602: 2023")
+  # Every country with every partner: nobody to name, but the flow, the product or the year
+  expect_equal(gaps(list(36L, 0L, "X", "2601", "2023"), NULL, NULL, "2601", c("X", "RM"), 2023), "Every country, re-imports, product 2601: 2023")
+  expect_equal(gaps(list(36L, 0L, "X", "2601", "2023"), NULL, NULL, "2601", "X", 2023:2024), "Every country, exports, product 2601: 2024")
+  expect_equal(gaps(list(integer(), integer(), character(), character(), character()), NULL, NULL, c("AG2", "TOTAL"), "X", 2023),
+               "Every country, exports: 2023")
+  # One combination out of 2 x 2 x 2 x 2 is missing, and it is the one that is named
+  all <- expand.grid(c(36L, 60L), c(0L, 156L), c("X", "M"), c("01", "02"), "2023", stringsAsFactors = FALSE)
+  expect_equal(gaps(all[!(all[[1]] == 60 & all[[2]] == 156 & all[[3]] == "M" & all[[4]] == "02"), ], c(36, 60), c(0, 156), c("01", "02"), c("X", "M"), 2023),
+               "Bermuda with China, imports, product 02: 2023")
   # Nothing is missing
   expect_equal(gaps(list(36L, c(0L, 156L), "X", "01", "2023"), 36, NULL, "AG2", "X", 2023), character())
   # Germany has two codes. One of them covers each year.
@@ -108,7 +125,9 @@ test_that("countries that were part of another are looked for in the right years
   up_to <- function(iso3, year) ct_before(data.frame(iso3 = iso3, year = as.integer(year)))
   expect_match(up_to("RUS", 1990), "\"810\", which is USSR")
   expect_match(up_to(c("CZE", "SVK"), 1992), "Czechia and Slovakia under \"200\"")
-  expect_match(up_to("SRB", 2005), "\"891\"")
+  # The UN has figures under 891 up to 2005, and Serbia's own from 2006
+  expect_equal(up_to("SRB", 2005), "Up to 2005 the UN has Serbia under \"891\", which is Serbia and Montenegro.")
+  expect_equal(up_to("SSD", 2010), "Up to 2010 the UN has South Sudan under \"736\", which is Sudan.")
   expect_match(up_to("SRB", 1985), "\"890\", which is Yugoslavia")
   # In 1991 nobody has Russia. From 2000 South Africa has its own code.
   for (x in list(list("RUS", 1991), list("ZAF", 2000), list("GBR", 1970))) expect_length(up_to(x[[1]], x[[2]]), 0)

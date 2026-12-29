@@ -69,8 +69,9 @@ These faults are in version 0.1.2:
   It was always last year, for which many countries have no data. With `reporter = "all"`
   you have to give a year.
 * What you asked for and did not get is named in a warning, down to the country, year,
-  partner, flow and product. If a country's trade was reported under another number at the
-  time, as South Africa's was before 2000, the warning gives that number.
+  partner, flow and product. You get the rows that there are, also if you ask for every
+  country with every partner. If a country's trade was reported under another number at the
+  time, as South Africa's was before 2000, the warning gives that number and its last year.
 * `ct_trade()` stops for a year before 1988 in the Harmonised System, which did not exist
   yet. Use `classification = "SITC"`. It also stops for a single edition of the Harmonised
   System, such as `"H5"`. The UN has none to give in this service, so you got an empty table.

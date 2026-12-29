@@ -129,7 +129,6 @@ ct_warn_missing <- function(x, from, to, commodity, flow, period, by_flow = TRUE
   # A country's total is missing only if it did not report, so then do look at each side
   if (!by_flow && !(0L %in% to && "TOTAL" %in% commodity)) flow <- NULL
   have <- data.frame(reporter = iso(x$reporter), partner = iso(x$partner), flow = x$flow, code = x$code, period = x$period)
-  key <- function(d, by) do.call(paste, c(unname(as.list(d[by])), sep = "|"))
   gaps <- lost <- empty <- NULL
   groups <- grepl("^AG", commodity)
   # Every country is NULL, and "AG2" is every product: any row will do for those. If there
@@ -138,20 +137,25 @@ ct_warn_missing <- function(x, from, to, commodity, flow, period, by_flow = TRUE
     asked <- list(reporter = unique(iso(from)), partner = unique(iso(to)), flow = flow,
                   code = if (!group) commodity[!groups], period = period)
     asked <- asked[lengths(asked) > 0L]
+    # One number for each combination of the columns in `by`. NA is something not asked for.
+    key <- function(d, by) Reduce(function(k, b) k * length(asked[[b]]) + match(d[[b]], asked[[b]]), by, 0)
     grid <- expand.grid(asked, stringsAsFactors = FALSE)
     rest <- setdiff(names(asked), "code")
     grid <- grid[!key(grid, rest) %in% empty, , drop = FALSE]
     if (nrow(grid) == 0L) break
     none <- !key(grid, names(asked)) %in% key(have, names(asked))
-    lost <- rbind(lost, data.frame(iso3 = as.character(unlist(grid[none, intersect(c("reporter", "partner"), names(asked))])),
-                                   year = as.integer(substr(grid$period[none], 1L, 4L))))
+    # With every country and every partner there is nobody to name, so this adds nothing
+    for (who in intersect(c("reporter", "partner"), names(asked))) {
+      lost <- rbind(lost, unique(data.frame(iso3 = as.character(grid[[who]][none]), year = as.integer(substr(grid$period[none], 1L, 4L)))))
+    }
     if (group) empty <- key(grid, rest)[none]
     # From the least to the most detail, telling each gap once
     told <- !none
     details <- setdiff(names(asked), c("reporter", "period"))
     for (n in 0:length(details)) for (extra in utils::combn(details, n, simplify = FALSE)) {
       by <- intersect(names(asked), c("reporter", extra))
-      new <- !told & as.logical(stats::ave(none, key(grid, c(by, "period")), FUN = all))
+      k <- key(grid, c(by, "period"))
+      new <- !told & !k %in% k[!none]
       if (!any(new)) next
       told <- told | new
       gaps <- rbind(gaps, data.frame(what = ct_gap(grid[new, ], by, asked, name), period = grid$period[new]))
@@ -197,7 +201,10 @@ ct_before <- function(lost) {
     hit <- lost$iso3 %in% parts[[code]] & lost$year < start & lost$year <= old$to & (is.na(old$from) | lost$year >= old$from)
     if (any(hit)) {
       who <- countries$name[match(unique(lost$iso3[hit]), countries$iso3)]
-      out <- c(out, sprintf("Up to %d the UN has %s under \"%s\", which is %s.", old$to, ct_list(who), code, old$name))
+      # The two codes can overlap by a year. The UN's name ends in the last year, "(...1999)".
+      last <- min(old$to, start[hit] - 1L)
+      out <- c(out, sprintf("Up to %d the UN has %s under \"%s\", which is %s.", last, ct_list(who), code,
+                            sub(" *\\(\\.\\.\\.[0-9]{4}\\)$", "", old$name)))
     }
   }
   out
