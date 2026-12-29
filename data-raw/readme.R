@@ -10,3 +10,8 @@ pkgload::load_all(".", quiet = TRUE, helpers = FALSE)
 options(httr2_progress = FALSE)
 if (is.null(getOption("comtrade.cache_dir"))) options(comtrade.cache_dir = tempfile("ct_"))
 knitr::knit("README.Rmd", "README.md", quiet = TRUE, envir = new.env(parent = globalenv()))
+
+# Hidden chunks leave empty lines behind
+x <- paste(readLines("README.md"), collapse = "\n")
+x <- gsub("\n{3,}", "\n\n", gsub("``` r\n", "```r\n", x, fixed = TRUE))
+writeLines(x, "README.md")

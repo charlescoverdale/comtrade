@@ -1,6 +1,6 @@
 # comtrade
 
-> Download and analyse international merchandise and services trade data from the United Nations Comtrade database. Install with `install.packages("comtrade")`.
+> Download the international trade in goods that countries report to the United Nations Comtrade database (https://comtrade.un.org/), by partner, product and year or month. Works out trade balances, the largest products and partners, revealed comparative advantage (Balassa, 1965, <doi:10.1111/j.1467-9957.1965.tb00050.x>) and concentration. Splits large requests and checks that every row has arrived, because the public service cuts long replies without saying so. Works without registration. A free Application Programming Interface ('API') key from (https://comtradedeveloper.un.org/) makes large requests faster. Install with `install.packages("comtrade")`.
 
 Full API reference (for agents): https://raw.githubusercontent.com/charlescoverdale/comtrade/main/llms-full.txt
 
@@ -8,19 +8,13 @@ Version: 0.1.2.9000. License: MIT.
 
 ## Functions
 
-- [`ct_available()`](https://charlescoverdale.github.io/comtrade/reference/ct_available.html): What a country has reported
 - [`ct_balance()`](https://charlescoverdale.github.io/comtrade/reference/ct_balance.html): Trade balance
-- [`ct_cache_clear()`](https://charlescoverdale.github.io/comtrade/reference/ct_cache_clear.html): Clear the Comtrade Cache
+- [`ct_cache_clear()`](https://charlescoverdale.github.io/comtrade/reference/ct_cache_clear.html): Delete saved replies
 - [`ct_commodities()`](https://charlescoverdale.github.io/comtrade/reference/ct_commodities.html): Search product codes
-- [`ct_compare()`](https://charlescoverdale.github.io/comtrade/reference/ct_compare.html): Compare countries' trade
-- [`ct_concordance()`](https://charlescoverdale.github.io/comtrade/reference/ct_concordance.html): Convert between product classifications
-- [`ct_growth()`](https://charlescoverdale.github.io/comtrade/reference/ct_growth.html): Growth in trade
 - [`ct_hhi()`](https://charlescoverdale.github.io/comtrade/reference/ct_hhi.html): Trade concentration
 - [`ct_rca()`](https://charlescoverdale.github.io/comtrade/reference/ct_rca.html): Revealed comparative advantage
 - [`ct_reporters()`](https://charlescoverdale.github.io/comtrade/reference/ct_reporters.html): Countries and areas
-- [`ct_services()`](https://charlescoverdale.github.io/comtrade/reference/ct_services.html): Services trade
 - [`ct_set_key()`](https://charlescoverdale.github.io/comtrade/reference/ct_set_key.html): Set your UN Comtrade key
-- [`ct_share()`](https://charlescoverdale.github.io/comtrade/reference/ct_share.html): Share of world trade
 - [`ct_top_partners()`](https://charlescoverdale.github.io/comtrade/reference/ct_top_partners.html): Largest trading partners
 - [`ct_top_products()`](https://charlescoverdale.github.io/comtrade/reference/ct_top_products.html): Largest traded products
 - [`ct_trade()`](https://charlescoverdale.github.io/comtrade/reference/ct_trade.html): Goods trade between countries
@@ -30,4 +24,3 @@ Version: 0.1.2.9000. License: MIT.
 - [Full reference](https://charlescoverdale.github.io/comtrade/reference/)
 - [GitHub](https://github.com/charlescoverdale/comtrade)
 - [CRAN](https://CRAN.R-project.org/package=comtrade)
-
