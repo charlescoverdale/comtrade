@@ -377,11 +377,12 @@ A data frame with a row for each reporter, partner, flow, product and period:
 - `commodity_code, commodity_desc`: Product
 - `year, period`: Year, and the year or month (`"202301"`) as text
 - `trade_value_usd`: Value in US dollars of the time
-- `net_weight_kg`: Net weight in kilograms, missing if not reported
-- `quantity, quantity_unit`: Quantity in the unit for the product, missing if not reported
+- `net_weight_kg`: Net weight in kilograms
+- `quantity, quantity_unit`: Quantity in the unit for the product
 - `reporter_iso, partner_iso`: ISO 3-letter codes
+- `weight_estimated, quantity_estimated`: `TRUE` if the country did not report it and the UN put in an estimate
 
-The UN keeps no row where there was no trade. A warning names the countries, years and products that you asked for and that have no row.
+The UN keeps no row where there was no trade. A warning names the countries, partners, flows, products and years that you asked for and that have no row.
 
 **Example**
 

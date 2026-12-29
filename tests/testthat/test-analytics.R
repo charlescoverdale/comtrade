@@ -56,12 +56,12 @@ test_that("the concentration index is right", {
 test_that("nothing reported gives a warning and the same columns", {
   fake_un()
   for (f in list(ct_top_products, ct_top_partners, ct_rca, ct_hhi)) {
-    expect_warning(x <- quiet(f("AUS", year = 2020)), "Australia: 2020")
+    expect_warning(x <- quiet(f("AUS", year = 2020)), "Australia, exports: 2020")
     full <- quiet(f("AUS", year = 2023))
     expect_equal(nrow(x), 0)
     expect_equal(vapply(x, typeof, ""), vapply(full, typeof, ""))
   }
   # Years that are there come without the ones that are not
-  expect_warning(x <- quiet(ct_hhi("AUS", year = 2022:2023)), "Australia: 2022")
+  expect_warning(x <- quiet(ct_hhi("AUS", year = 2022:2023)), "Australia, exports: 2022")
   expect_equal(x$year, 2023)
 })

@@ -57,13 +57,14 @@ A data frame with a row for each reporter, partner, flow, product and period:
 \item{commodity_code, commodity_desc}{Product}
 \item{year, period}{Year, and the year or month (\code{"202301"}) as text}
 \item{trade_value_usd}{Value in US dollars of the time}
-\item{net_weight_kg}{Net weight in kilograms, missing if not reported}
-\item{quantity, quantity_unit}{Quantity in the unit for the product, missing if not
-reported}
+\item{net_weight_kg}{Net weight in kilograms}
+\item{quantity, quantity_unit}{Quantity in the unit for the product}
 \item{reporter_iso, partner_iso}{ISO 3-letter codes}
+\item{weight_estimated, quantity_estimated}{\code{TRUE} if the country did not report it and
+the UN put in an estimate}
 }
-The UN keeps no row where there was no trade. A warning names the countries, years and
-products that you asked for and that have no row.
+The UN keeps no row where there was no trade. A warning names the countries, partners,
+flows, products and years that you asked for and that have no row.
 }
 \description{
 Exports and imports of goods as each country reports them, by partner and product.
@@ -72,12 +73,23 @@ Exports and imports of goods as each country reports them, by partner and produc
 Every trade is reported twice: as an export by one country and as an import by the
 other. The two figures rarely agree. Most countries value exports at their own border
 and imports with the freight and insurance it took to bring them in. Exports go by the
-last known destination, and imports by where the goods were made.
+last known destination, and imports by where the goods were made. Some countries value
+imports without freight and insurance. In 2023 they included Canada, Mexico and South
+Africa.
 
 Without a key the UN sends at most 500 rows for one year at a time, and does not say
 when it has left some out. This function splits larger requests, and stops if the rows
 it gets do not match the UN's own count. A free key raises the limit: see \code{\link[=ct_set_key]{ct_set_key()}}.
 }
+\section{Weights and quantities}{
+
+Many are the UN's estimates, not reports: more than half of the weights in the first
+500 rows of China's exports of machinery for 2023. The UN works many of them out from the
+value and a standard price, so a price per kilogram based on them says nothing new.
+Leave out the rows where \code{weight_estimated} or \code{quantity_estimated} is \code{TRUE}. Where
+there is neither a report nor an estimate, the figure is missing.
+}
+
 \examples{
 \donttest{
 op <- options(comtrade.cache_dir = tempdir())

@@ -92,7 +92,8 @@ ct_fetch <- function(frequency, classification, reporter, partner, commodity, fl
                      add_reporters = FALSE, cache = TRUE, what = "this trade") {
   q <- list(frequency = frequency, classification = classification, reporter = reporter, partner = partner,
             commodity = commodity, flow = flow, period = period, add_reporters = add_reporters)
-  ct_cached("data", q, cache, what, function() ct_download(q, what))
+  # `layout` goes up when the columns change, so that older saved copies are not used
+  ct_cached("data", c(q, layout = 2), cache, what, function() ct_download(q, what))
 }
 
 ct_download <- function(q, what) {
@@ -264,10 +265,15 @@ ct_rows <- function(x, q = NULL) {
   out[number] <- lapply(out[number], as.numeric)
   text <- setdiff(names(out), c(whole, number))
   out[text] <- lapply(out[text], function(v) trimws(as.character(v)))
-  # The UN writes 0 for a weight or a quantity that was not reported
+  flag <- function(name) if (is.null(x[[name]])) rep(NA, nrow(x)) else as.logical(x[[name]])
+  out$weight_estimated <- flag("isNetWgtEstimated")
+  out$quantity_estimated <- flag("isQtyEstimated")
+  # The UN writes 0 for a weight or a quantity that was not reported or estimated
   out$unit[tolower(out$unit) %in% c("n/a", "")] <- NA
   out$weight[out$weight == 0 & out$value != 0] <- NA
   out$quantity[(out$quantity == 0 & out$value != 0) | is.na(out$unit)] <- NA
+  out$weight_estimated[is.na(out$weight)] <- NA
+  out$quantity_estimated[is.na(out$quantity)] <- NA
   rownames(out) <- NULL
 
   for (k in c("reporter", "partner", "flow", "period")) {

@@ -18,7 +18,8 @@ The UN's codes for the countries and areas that report their trade.
 The functions in this package take ISO 3-letter codes, and look up the UN's number
 for the year you ask for. That number is not always the ISO one: it is 842 for the
 United States, 251 for France, 699 for India, 757 for Switzerland and 579 for Norway.
-A country that split or merged has a number for each period.
+A country that split or merged has a number for each period. South Africa has none
+before 2000, when the UN has the Southern African Customs Union, 711.
 
 The code \code{EUR} is the European Union as one reporter. It counts trade with the rest of
 the world only, not trade between members.

@@ -67,13 +67,66 @@ test_that("a key is sent in a header, with longer replies and 12 years at a time
 test_that("what is missing is named, and the columns are always the same", {
   fake_un()
   full <- quiet(ct_trade("USA", year = 2023))
-  expect_warning(x <- ct_trade("USA", year = 2020:2021), "USA, exports: 2020 to 2021")
+  expect_warning(x <- ct_trade("USA", year = 2020:2021), "\\* USA: 2020 to 2021$")
   expect_equal(x, full[0, ])
   expect_equal(vapply(x, typeof, ""), vapply(full, typeof, ""))
   expect_warning(x <- ct_trade("BMU", year = 2010), "Bermuda, exports: 2010")
   expect_equal(x$flow, "M")
-  expect_warning(ct_trade("AUS", c("CHN", "PRK"), "2601", year = 2023), "Trade with Dem. People's Rep. of Korea")
-  expect_warning(ct_trade("AUS", "CHN", c("2601", "2602"), year = 2023), "Product 2602")
+  expect_warning(ct_trade("AUS", c("CHN", "PRK"), "2601", year = 2023), "Australia with Dem. People's Rep. of Korea, product 2601: 2023")
+  expect_warning(ct_trade("AUS", "CHN", c("2601", "2602"), year = 2023), "Australia with China, product 2602: 2023")
+})
+
+test_that("each gap among what was asked for is named, and once", {
+  gaps <- function(have, from, to, commodity, flow, period, ...) {
+    x <- data.frame(reporter = have[[1]], partner = have[[2]], flow = have[[3]], code = have[[4]], period = have[[5]])
+    w <- tryCatch(ct_warn_missing(x, from, to, commodity, flow, as.character(period), ...), warning = conditionMessage)
+    if (is.null(w)) character() else gsub("\n", " ", sub("^[^*]*\\* ", "", cli::ansi_strip(w)))
+  }
+  # The UK's exports to China are there for all four years, and to South Africa from 2000
+  uk <- list(826L, c(rep(156L, 4), 710L, 710L), "X", "TOTAL", as.character(c(1998:2001, 2000:2001)))
+  said <- gaps(uk, 826, c(156, 710), "TOTAL", "X", 1998:2001)
+  expect_match(said, "^United Kingdom with South Africa, exports: 1998 to 1999 ")
+  expect_match(said, "Up to 1999 the UN has South Africa under \"711\", which is Southern African Customs Union")
+  # Hong Kong's exports are there and its re-exports are not
+  expect_equal(gaps(list(344L, 0L, "X", "TOTAL", "2023"), 344, 0, "TOTAL", c("X", "RX"), 2023), "China, Hong Kong SAR, re-exports: 2023")
+  # A country with nothing is named once, whatever else was asked for
+  expect_equal(gaps(list(36L, 0L, c("X", "M"), "01", "2023"), c(36, 60), 0, c("AG2", "01"), c("X", "M"), 2023), "Bermuda: 2023")
+  expect_equal(gaps(list(integer(), integer(), character(), character(), character()), 36, NULL, c("AG2", "TOTAL"), "X", 202301:202303),
+               "Australia, exports: 202301 to 202303")
+  # Every country, and nobody has the second product
+  expect_equal(gaps(list(36L, 0L, "X", "2601", "2023"), NULL, 0, c("2601", "2602"), "X", 2023), "Every country, exports, product 2602: 2023")
+  # Nothing is missing
+  expect_equal(gaps(list(36L, c(0L, 156L), "X", "01", "2023"), 36, NULL, "AG2", "X", 2023), character())
+  # Germany has two codes. One of them covers each year.
+  expect_equal(gaps(list(c(280L, 276L), 0L, "X", "TOTAL", c("1990", "1991")), c(280, 276), 0, "TOTAL", "X", 1990:1991), character())
+  # For a balance, one side without a row is not a gap, unless it is the country's total
+  expect_equal(gaps(list(36L, 156L, "X", "2601", "2023"), 36, 156, "2601", c("X", "M"), 2023, by_flow = FALSE), character())
+  expect_equal(gaps(list(36L, 0L, "X", "TOTAL", "2023"), 36, 0, "TOTAL", c("X", "M"), 2023, by_flow = FALSE), "Australia, imports: 2023")
+})
+
+test_that("countries that were part of another are looked for in the right years", {
+  up_to <- function(iso3, year) ct_before(data.frame(iso3 = iso3, year = as.integer(year)))
+  expect_match(up_to("RUS", 1990), "\"810\", which is USSR")
+  expect_match(up_to(c("CZE", "SVK"), 1992), "Czechia and Slovakia under \"200\"")
+  expect_match(up_to("SRB", 2005), "\"891\"")
+  expect_match(up_to("SRB", 1985), "\"890\", which is Yugoslavia")
+  # In 1991 nobody has Russia. From 2000 South Africa has its own code.
+  for (x in list(list("RUS", 1991), list("ZAF", 2000), list("GBR", 1970))) expect_length(up_to(x[[1]], x[[2]]), 0)
+})
+
+test_that("the UN's estimates are marked", {
+  row <- un_db[un_db$reporterCode == 36 & un_db$partnerCode == 0 & un_db$cmdCode == "26" & un_db$flowCode == "X", ][c(1, 1, 1), ]
+  row$cmdCode <- c("2601", "2602", "2603")
+  row$netWgt <- c(10, 20, 0)
+  row$qty <- c(5, 6, 7)
+  row$qtyUnitAbbr <- c("kg", "kg", "N/A")
+  row$isNetWgtEstimated <- c(FALSE, TRUE, FALSE)
+  row$isQtyEstimated <- c(TRUE, FALSE, TRUE)
+  fake_un(row)
+  x <- quiet(ct_trade("AUS", commodity = c("2601", "2602", "2603"), flow = "X", year = 2023))
+  expect_equal(x$net_weight_kg, c(10, 20, NA))
+  expect_equal(x$weight_estimated, c(FALSE, TRUE, NA))
+  expect_equal(x$quantity_estimated, c(TRUE, FALSE, NA))
 })
 
 test_that("a balance is exports less imports, and 0 is not the same as not reported", {

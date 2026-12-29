@@ -109,7 +109,9 @@ ct_top_partners <- function(reporter, flow = "X", year = NULL, n = 20L,
 #'
 #' World exports are the sum over the countries that have reported for the year. The UN
 #' makes no estimate for the others. So for the last year or two the index changes as more
-#' countries report, and a message says so.
+#' countries report, and a message says so. Some have stopped: in December 2026 the last
+#' year from Russia was 2021 and from Bangladesh 2018. Bangladesh sells mostly clothes, so
+#' without it the index for clothes is a little too high for every other country.
 #'
 #' At 4 and 6 digits, take care with codes that have changed. Countries move to a new
 #' edition of the Harmonised System in different years. World exports of a code that only
