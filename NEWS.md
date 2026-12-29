@@ -12,9 +12,9 @@ someone has to keep up to date.
 | `ct_growth()` | `x <- ct_trade("GBR", flow = "X", year = 2019:2023)`, then `100 * (x$trade_value_usd[-1] / head(x$trade_value_usd, -1) - 1)`, once you have checked that no year is missing |
 | `ct_share()` | `ct_rca()`, which has a country's exports and the world's for each product: `100 * x$reporter_value / x$world_value` |
 | `ct_compare()` | `ct_trade(c("GBR", "DEU"), commodity = "87", year = 2023)`, which takes several countries at once |
-| `ct_services()` | The UN's [services data](https://comtradeplus.un.org/) on its website, or the comtradr package |
-| `ct_available()` | `ct_trade()` with no year gives the last one reported. The UN's [data availability page](https://comtradeplus.un.org/DataAvailability) lists the rest |
-| `ct_concordance()` | The [concordance](https://CRAN.R-project.org/package=concordance) package, or the UN's [conversion tables](https://unstats.un.org/unsd/classifications/Econ) |
+| `ct_services()` | The UN's [services data](https://comtrade.un.org/) on its website, or the comtradr package |
+| `ct_available()` | `ct_trade()` with no year gives the last one reported. The UN's [data availability page](https://comtrade.un.org/en/data-availability) lists the rest |
+| `ct_concordance()` | The [concordance](https://CRAN.R-project.org/package=concordance) package, or the UN's [conversion tables](https://unstats.un.org/unsd/econstats/classifications/econ) |
 
 `ct_commodities()` no longer has the services codes, `classification = "EBOPS"`.
 
@@ -43,10 +43,10 @@ These faults are in version 0.1.2:
   country or as the partner. The UN has its own numbers for them, and the package used the
   ISO ones. A country that split or merged now gets the UN's number for the year.
 * `ct_top_products()` at 4 and 6 digits left out the largest products without a key. The UN
-  sends at most 500 rows and does not say when it has left some out. Australia's top export
-  in 2023 came out as gold, with 24 per cent. It is iron ore, with 24 per cent, and gold has
-  5. Large requests are now split, and the answer must match the UN's own count of rows. If
-  it does not, that is an error.
+  sends at most 500 rows and does not say when it has left some out. Which 500 you get can
+  change. On 29 December 2026 Australia's top export in 2023 came out as gold, with 43 per
+  cent. It is iron ore, with 24 per cent, and gold has 5. Large requests are now split, and
+  the answer must match the UN's own count of rows. If it does not, that is an error.
 * `ct_rca()` always returned an empty table. It asked for the world as a reporting country,
   and only countries report. World exports are now the sum over all countries that did.
 * `ct_top_partners()` and `ct_hhi()` by partner always failed.

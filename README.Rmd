@@ -31,9 +31,9 @@ Download what countries buy from and sell to each other into R, by product and p
 
 How much did the United States buy from China in 2023? The United States says USD `r bn(us[14])` billion. China says it sold USD `r bn(cn[14])` billion. Same goods, same year, and the two are USD `r bn(cn[14] - us[14], 0)` billion apart.
 
-Neither has to be wrong. Every shipment is counted twice, once by the country it leaves and once by the country it enters, and the two [count differently](https://uncomtrade.org/docs/bilateral-asymmetries/). The buyer looks at where the goods were made. The seller looks at where they were last known to be going. The buyer usually adds the cost of freight and insurance, and the seller does not. Goods that leave in December can arrive in January.
+Gaps like this are normal, and neither side has to be wrong. Every shipment is counted twice, once by the country it leaves and once by the country it enters, and the two [count differently](https://uncomtrade.org/docs/bilateral-asymmetries/). The buyer looks at where the goods were made. The seller looks at where they were last known to be going. The buyer usually adds the cost of freight and insurance, and the seller does not. Goods that leave in December can arrive in January.
 
-[UN Comtrade](https://comtradeplus.un.org/) holds both sides. Almost 200 countries report to it, by partner and by product, with annual figures back to 1962. The data are free. Getting the right number out takes some care:
+[UN Comtrade](https://comtrade.un.org/) holds both sides. Almost 200 countries report to it, by partner and by product, with annual figures back to 1962. The data are free. Getting the right number out takes some care:
 
 - **Countries have the UN's own numbers.** The United States is 842, not the 840 of the ISO standard. If you ask for 840 you get nothing, and no error
 - **Products have codes, at several levels.** Crude oil is 2709. It is also part of 27, mineral fuels, and of the total. Add up the wrong rows and you count it three times
@@ -70,7 +70,7 @@ Other packages on CRAN work with trade data too:
 
 - [comtradr](https://CRAN.R-project.org/package=comtradr) is the established package for UN Comtrade, reviewed by rOpenSci. It has more of the UN's options, such as mode of transport, services and bulk files. It needs a key, which is free. Choose it if you need those options
 - [tradestatistics](https://CRAN.R-project.org/package=tradestatistics) downloads from Open Trade Statistics, a different source
-- [economiccomplexity](https://CRAN.R-project.org/package=economiccomplexity) works out complexity measures from data that you already have
+- [economiccomplexity](https://CRAN.R-project.org/package=economiccomplexity) works out complexity measures, and Balassa's index, from data that you already have
 - [concordance](https://CRAN.R-project.org/package=concordance) converts codes from one product classification to another
 
 `comtrade` is for getting a figure quickly and being able to trust it. It works without a key, checks each long answer against the UN's own count of rows, and has the few measures that are easy to get wrong.
@@ -106,7 +106,9 @@ legend("bottomright", c("Reported by the United States", "Reported by China"),
        col = c("#1f4e79", "#c0504d"), lwd = 2, bty = "n")
 ```
 
-In 2010 the United States reported USD `r bn(us[1] - cn[1], 0)` billion more than China did. Since 2021 it has reported less. So the choice of reporter can change the size of a trend, and it is worth saying which one you used.
+In 2010 the United States reported USD `r bn(us[1] - cn[1], 0)` billion more than China did. Since 2021 it has reported less. Freight costs and goods that travel by way of Hong Kong help to explain the first gap. They can't explain the second. A [Federal Reserve note](https://www.federalreserve.gov/econres/notes/feds-notes/did-the-us-bilateral-goods-deficit-with-china-increase-or-decrease-during-the-us-china-trade-conflict-20210621.html) on the years to 2020 puts most of the change down to US importers who reported less, to avoid the new tariffs.
+
+So the choice of reporter can change the size of a trend, and it is worth saying which one you used. If you compare with the [US Census Bureau](https://www.census.gov/foreign-trade/balance/c5700.html), its USD 427 billion for 2023 is the same trade without freight and insurance.
 
 ### 2. What does Australia sell to the world?
 
@@ -146,7 +148,9 @@ named <- hhi$hhi[5] - buyers$share_pct[2]^2
 stopifnot(hhi$hhi[5] > 2 * hhi$hhi[1], named > 1.5 * hhi$hhi[1], hhi$top_item == c("Japan", "Japan", "China", "China", "China"))
 ```
 
-Yes. The index has doubled since 2003, and the largest buyer is now China, not Japan. The last column is a warning, though: in 2023 no country was named for `r round(hhi$unspecified_pct[5])` per cent of exports. "Areas, nes" counts as if it were one buyer. Leave it out of the sum and the index is about `r n0(round(named, -1))`: still a clear rise, but not a doubling.
+Yes. The index has doubled since 2003, and the largest buyer is now China, not Japan. The last column is a warning, though: in 2023 no country was named for `r round(hhi$unspecified_pct[5])` per cent of exports. "Areas, nes" counts as if it were one buyer. If it were really a great many small ones, the index would be about `r n0(round(named, -1))`: still a clear rise, but not a doubling.
+
+`concentration` goes by the US merger guidelines of 2023, which call 1,000 to 1,800 moderate.
 
 ### 5. What is Australia unusually good at selling?
 
@@ -207,7 +211,7 @@ Ores are `r round(rca$rca[1])` times as important to Australia as to the world. 
 
 ### Good to know
 
-- **A key is optional.** Without one, a long request is split into many short ones, a few seconds apart, and after too many the UN asks you to wait a few minutes. A free key from the [UN's developer site](https://comtradedeveloper.un.org/) allows 100,000 rows at a time. To keep it, add the line `COMTRADE_API_KEY=your-key` to your `.Renviron` file
+- **A key is optional.** Without one, a long request is split into many short ones, a few seconds apart, and after too many the UN asks you to wait, which can take half an hour. A free key from the [UN's developer site](https://comtradedeveloper.un.org/) allows 100,000 rows at a time. To keep it, add the line `COMTRADE_API_KEY=your-key` to your `.Renviron` file
 - **Missing is not zero.** If a country did not report, you get a warning that names it. Countries can take a year or more, so by default you get the last year that yours has reported
 - **Don't add the world to its parts.** `partner = "all"` has a row for each partner and one for the world, which is partner 0
 - **World totals** are the sum of the countries that have reported so far. For recent years they grow as more do
@@ -235,7 +239,7 @@ Ores are `r round(rca$rca[1])` times as important to Australia as to the world. 
 
 ## Licence
 
-The package is under the MIT licence. The data are not: they belong to the United Nations. Its [terms](https://uncomtrade.org/docs/policy-on-comtrade-data-use/) let you use them for your own work, and ask you to cite "UN Comtrade" as the source. Free charts and analysis can be published. To pass on the data themselves, read the [rules](https://uncomtrade.org/docs/re-dissemination-of-data/) first: beyond 100,000 records you may need permission. This package is not affiliated with or endorsed by the United Nations.
+The package is under the MIT licence. The data are not: they belong to the United Nations. Its [terms](https://uncomtrade.org/docs/policy-on-comtrade-data-use/) let you use them inside your own organisation, and ask you to cite "UN Comtrade" as the source. You can also publish charts, a few tables and your own analysis without asking. To pass on the data themselves, read the [rules](https://uncomtrade.org/docs/re-dissemination-of-data/) first: from 100,000 records you may need a licence, and for a paid data service you may need one for fewer. This package is not affiliated with or endorsed by the United Nations.
 
 Please report problems at [GitHub Issues](https://github.com/charlescoverdale/comtrade/issues).
 

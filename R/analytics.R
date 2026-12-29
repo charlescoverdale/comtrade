@@ -70,7 +70,7 @@ ct_top_products <- function(reporter, flow = "X", year = NULL, n = 20L,
 #'
 #' Some trade has no country named, because it was not known or not disclosed. It is
 #' under `Areas, nes` ("not elsewhere specified"), `Bunkers`, `Free Zones` and `Special
-#' Categories`, and it can be large: 17 per cent of Australia's exports in 2023.
+#' Categories`, and it can be large: 18 per cent of Australia's exports in 2023.
 #'
 #' For imports, the partner is the country where the goods were made. A country can be its
 #' own partner, when goods it exported come back.
@@ -104,6 +104,8 @@ ct_top_partners <- function(reporter, flow = "X", year = NULL, n = 20L,
 #' The Balassa index: a product's share of a country's exports, divided by its share of
 #' world exports. Above 1, the country exports more of the product than its size would
 #' suggest.
+#'
+#' Balassa (1965) looked at manufactured goods only. This function takes all goods.
 #'
 #' World exports are the sum over the countries that have reported for the year. The UN
 #' makes no estimate for the others. So for the last year or two the index changes as more

@@ -29,6 +29,8 @@ world exports. Above 1, the country exports more of the product than its size wo
 suggest.
 }
 \details{
+Balassa (1965) looked at manufactured goods only. This function takes all goods.
+
 World exports are the sum over the countries that have reported for the year. The UN
 makes no estimate for the others. So for the last year or two the index changes as more
 countries report, and a message says so.

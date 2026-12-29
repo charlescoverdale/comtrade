@@ -28,7 +28,7 @@ A country's exports or imports by partner, largest first, with the share of its 
 }
 \details{
 Some trade has no country named, because it was not known or not disclosed. It is
-under \verb{Areas, nes} ("not elsewhere specified"), \code{Bunkers}, \verb{Free Zones} and \verb{Special Categories}, and it can be large: 17 per cent of Australia's exports in 2023.
+under \verb{Areas, nes} ("not elsewhere specified"), \code{Bunkers}, \verb{Free Zones} and \verb{Special Categories}, and it can be large: 18 per cent of Australia's exports in 2023.
 
 For imports, the partner is the country where the goods were made. A country can be its
 own partner, when goods it exported come back.
