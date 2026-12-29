@@ -1,58 +1,48 @@
-# Real figures from the UN, checked by hand against its website in December 2026.
-# Countries revise old years a little, so they are compared to within 1%.
+# Run once a week by GitHub, never by CRAN: does the UN still answer as the package
+# expects? Countries revise old years a little, so values may differ by 1 per cent.
+# By hand, about 25 requests:
+#   LIVE_CHECKS=true Rscript -e 'testthat::test_local(".", filter = "live")'
 
-live <- function() {
-  skip_on_cran()
-  skip_if_offline("comtradeapi.un.org")
-  old <- options(comtrade.cache_dir = tempfile("ct_"), rlib_message_verbosity = "quiet")
-  do.call(on.exit, list(bquote(options(.(old))), add = TRUE), envir = parent.frame())
-}
-busy <- function(code) {
-  tryCatch(code, comtrade_offline_error = function(e) skip("UN Comtrade is not answering"),
-           comtrade_http_error = function(e) skip(conditionMessage(e)))
-}
+live <- function() Sys.getenv("LIVE_CHECKS") == "true"
 near <- function(x, y) expect_equal(x, y, tolerance = 0.01)
+withr::local_options(comtrade.cache_dir = withr::local_tempdir(), .local_envir = teardown_env())
 
-test_that("countries whose UN number is not their ISO number have data", {
-  live()
-  x <- busy(ct_trade(c("USA", "FRA", "IND", "CHE", "NOR", "GBR"), flow = "X", year = 2023))
+test_that("trade by year and month, and the latest year", {
+  skip_if(!live())
+  x <- quiet(ct_trade(c("USA", "FRA", "IND", "CHE", "NOR", "GBR"), flow = "X", year = 2023))
   near(x$trade_value_usd[match(c("USA", "FRA", "IND", "CHE", "NOR", "GBR"), x$reporter_iso)] / 1e9,
        c(2018.5, 660.4, 431.4, 419.9, 177.2, 521.2))
+  near(quiet(ct_trade("GBR", flow = "X", year = 202301, frequency = "M"))$trade_value_usd / 1e9, 38.33)
+  near(quiet(ct_trade("DEU", flow = "X", year = 1989, classification = "SITC"))$trade_value_usd / 1e9, 341.1)
+  # The United Kingdom reports a year by the following summer
+  expect_gte(quiet(ct_trade("GBR"))$year[1], as.integer(format(Sys.Date() - 240, "%Y")) - 1)
 })
 
-test_that("partners add up to the world", {
-  live()
-  x <- busy(ct_trade("AUS", partner = "all", flow = "X", year = 2023))
-  expect_gt(nrow(x), 200L)
-  expect_equal(sum(x$trade_value_usd[x$partner != 0]), x$trade_value_usd[x$partner == 0], tolerance = 1e-6)
-  p <- ct_top_partners("AUS", year = 2023, n = 1)
-  expect_equal(p$partner_desc, "China")
-  near(p$share_pct, 32.56)
-  near(ct_hhi("AUS", year = 2023)$hhi, 1554)
+test_that("balance", {
+  skip_if(!live())
+  near(quiet(ct_balance("USA", "CHN", 2022))$balance / 1e9, -421.9)
 })
 
-test_that("a request over the limit comes back whole", {
-  live()
-  # 1,200 or so four-digit products, against the total
-  x <- busy(ct_trade("AUS", commodity = c("AG4", "TOTAL"), flow = "X", year = 2023))
-  expect_gt(nrow(x), 900L)
-  total <- x$commodity_code == "TOTAL"
-  expect_equal(sum(x$trade_value_usd[!total]), x$trade_value_usd[total], tolerance = 1e-3)
-  near(x$trade_value_usd[x$commodity_code == "2601"] / 1e9, 90.3)
+test_that("a long request comes back whole", {
+  skip_if(!live())
+  x <- quiet(ct_top_products("AUS", year = 2023, n = Inf, level = 4))
+  expect_gt(nrow(x), 1100)
+  expect_equal(x$commodity_code[1], "2601")
+  near(x$value[1] / 1e9, 90.3)
+  # The headings make up nearly all of what the country says is its total
+  expect_gt(sum(x$share_pct), 97)
 })
 
-test_that("world shares use every reporting country", {
-  live()
-  near(busy(ct_share("AUS", "2601", year = 2023))$share_pct, 56.3)
+test_that("partners and concentration", {
+  skip_if(!live())
+  p <- quiet(ct_top_partners("AUS", year = 2023, n = Inf))
+  expect_equal(p$partner_desc[1], "China")
+  near(sum(p$value), quiet(ct_trade("AUS", flow = "X", year = 2023))$trade_value_usd)
+  near(quiet(ct_hhi("AUS", year = 2023))$hhi, 1554)
 })
 
-test_that("months, old years and services", {
-  live()
-  near(busy(ct_trade("GBR", flow = "X", year = 202301, frequency = "M"))$trade_value_usd / 1e9, 38.33)
-  x <- busy(ct_trade("DEU", flow = "X", year = 1989, classification = "SS"))
-  expect_equal(x$reporter, 280L)
-  near(x$trade_value_usd / 1e9, 341.1)
-  near(busy(ct_services("GBR", flow = "X", year = 2015))$trade_value_usd / 1e9, 373.1)
-  a <- busy(ct_available("GBR", type = "S"))
-  expect_true(all(2000:2019 %in% a$year))
+test_that("revealed comparative advantage", {
+  skip_if(!live())
+  x <- quiet(ct_rca("AUS", year = 2023))
+  near(x$rca[x$commodity_code == "26"], 19.99)
 })

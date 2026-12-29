@@ -1,0 +1,52 @@
+# The expected figures were worked out in Python from the UN's own rows, asked for
+# directly: every partner and chapter of Australia, and every country's exports.
+
+test_that("the largest products and partners are ranked, with shares of the total", {
+  fake_un()
+  x <- quiet(ct_top_products("AUS", year = 2023, n = 3))
+  expect_equal(x$commodity_code, c("27", "26", "71"))
+  expect_equal(x$share_pct, c(34.98, 28.07, 5.43))
+  expect_equal(sum(ct_top_products("AUS", year = 2023, n = Inf)$value), truth(36, 0, "TOTAL"))
+  y <- ct_top_partners("AUS", year = 2023, n = Inf)
+  expect_equal(y$partner_desc[1:3], c("China", "Areas, nes", "Japan"))
+  expect_equal(y$share_pct[1:2], c(32.56, 17.30))
+  expect_equal(nrow(y), 211)  # the world is not a partner
+  expect_equal(sum(y$value), truth(36, 0, "TOTAL"))
+})
+
+test_that("the revealed comparative advantage is right", {
+  # In the version on CRAN it never returned a row
+  fake_un()
+  x <- quiet(ct_rca("AUS", year = 2023))
+  expect_equal(x$commodity_code[1], "26")
+  expect_equal(x$rca[match(c("26", "51", "02", "87"), x$commodity_code)], c(19.9851, 10.9828, 4.5698, 0.0523))
+  expect_equal(c(sum(x$reporter_share), sum(x$world_share)), c(1, 1))
+  # A product that the country does not export has 0
+  fake_un(un_db[!(un_db$reporterCode == 36 & un_db$cmdCode == "87"), ])
+  x <- quiet(ct_rca("AUS", year = 2023))
+  expect_equal(x[x$commodity_code == "87", c("reporter_value", "rca")], data.frame(reporter_value = 0, rca = 0), ignore_attr = TRUE)
+  # World exports without one of the products are not world exports
+  fake_un(un_db[!(un_db$reporterCode == -2 & un_db$cmdCode == "87"), ])
+  expect_error(quiet(ct_rca("AUS", year = 2023)), "not complete")
+})
+
+test_that("the concentration index is right", {
+  fake_un()
+  x <- quiet(ct_hhi("AUS", year = 2023))
+  expect_equal(x, data.frame(year = 2023L, hhi = 1554, concentration = "moderate", n_items = 211L, top_item = "China",
+                             top_share_pct = 32.56, unspecified_pct = 17.86))
+  expect_equal(ct_hhi("AUS", year = 2023, by = "product")$hhi, 2095)
+})
+
+test_that("nothing reported gives a warning and the same columns", {
+  fake_un()
+  for (f in list(ct_top_products, ct_top_partners, ct_rca, ct_hhi)) {
+    expect_warning(x <- quiet(f("AUS", year = 2020)), "Australia: 2020")
+    full <- quiet(f("AUS", year = 2023))
+    expect_equal(nrow(x), 0)
+    expect_equal(vapply(x, typeof, ""), vapply(full, typeof, ""))
+  }
+  # Years that are there come without the ones that are not
+  expect_warning(x <- quiet(ct_hhi("AUS", year = 2022:2023)), "Australia: 2022")
+  expect_equal(x$year, 2023)
+})

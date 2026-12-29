@@ -1,0 +1,455 @@
+reporterCode,reporterISO,reporterDesc,partnerCode,partnerISO,partnerDesc,flowCode,flowDesc,cmdCode,cmdDesc,refYear,period,classificationCode,primaryValue,netWgt,qty,qtyUnitAbbr
+36,AUS,Australia,0,W00,World,X,Export,30,Pharmaceutical products,2023,2023,H6,2662567731.989,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,42,Articles of leather; saddlery and harnes,2023,2023,H6,152253382.421,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,37,Photographic or cinematographic goods,2023,2023,H6,11257288.448,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,29,Organic chemicals,2023,2023,H6,547254092.565,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,96,Miscellaneous manufactured articles,2023,2023,H6,69742562.5,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,TOTAL,All Commodities,2023,2023,H6,369235124159.052,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,68,"Stone, plaster, cement, asbestos, mica o",2023,2023,H6,85204343.748,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,43,Furskins and artificial fur; manufacture,2023,2023,H6,15532907.102,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,75,Nickel and articles thereof,2023,2023,H6,96996540.367,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,71,"Natural, cultured pearls; precious, semi",2023,2023,H6,20060925272.969,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,88,"Aircraft, spacecraft, and parts thereof",2023,2023,H6,1250544029.545,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,86,"Railway, tramway locomotives, rolling-st",2023,2023,H6,75738584.004,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,58,"Fabrics; special woven fabrics, tufted t",2023,2023,H6,4163278.763,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,56,"Wadding, felt and nonwovens, special yar",2023,2023,H6,36906823.494,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,44,Wood and articles of wood; wood charcoal,2023,2023,H6,1022020290.098,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,26,"Ores, slag and ash",2023,2023,H6,103636755026.15,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,41,Raw hides and skins (other than furskins,2023,2023,H6,363294331.415,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,01,Animals; live,2023,2023,H6,822312083.761,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,03,"Fish and crustaceans, molluscs and other",2023,2023,H6,869409673.295,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,91,Clocks and watches and parts thereof,2023,2023,H6,203056829.056,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,70,Glass and glassware,2023,2023,H6,100462124.981,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,82,"Tools, implements, cutlery, spoons and f",2023,2023,H6,174946772.497,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,73,Iron or steel articles,2023,2023,H6,655129274.434,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,78,Lead and articles thereof,2023,2023,H6,757601409.352,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,89,"Ships, boats and floating structures",2023,2023,H6,416353333.558,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,47,Pulp of wood or other fibrous cellulosic,2023,2023,H6,138089035.794,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,04,Dairy produce; birds' eggs; natural hone,2023,2023,H6,2008568888.128,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,94,"Furniture; bedding, mattresses, mattress",2023,2023,H6,268001908.922,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,49,"Printed books, newspapers, pictures and",2023,2023,H6,133351841.852,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,12,Oil seeds and oleaginous fruits; miscell,2023,2023,H6,4463746333.903,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,34,"Soap, organic surface-active agents; was",2023,2023,H6,238873265.398,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,87,Vehicles; other than railway or tramway,2023,2023,H6,1596041457.561,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,57,Carpets and other textile floor covering,2023,2023,H6,32212030.813,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,95,"Toys, games and sports requisites; parts",2023,2023,H6,465229879.305,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,90,"Optical, photographic, cinematographic,",2023,2023,H6,3882997688.961,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,59,"Textile fabrics; impregnated, coated, co",2023,2023,H6,40637873.409,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,33,"Essential oils and resinoids; perfumery,",2023,2023,H6,927232782.242,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,61,Apparel and clothing accessories; knitte,2023,2023,H6,187061524.843,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,54,Man-made filaments; strip and the like o,2023,2023,H6,17321803.582,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,93,Arms and ammunition; parts and accessori,2023,2023,H6,144585937.231,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,64,Footwear; gaiters and the like; parts of,2023,2023,H6,122030486.455,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,40,Rubber and articles thereof,2023,2023,H6,281934225.87,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,83,Metal; miscellaneous products of base me,2023,2023,H6,136870096.856,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,69,Ceramic products,2023,2023,H6,53181917.435,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,21,Miscellaneous edible preparations,2023,2023,H6,1161424712.387,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,92,Musical instruments; parts and accessori,2023,2023,H6,14626259.414,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,65,Headgear and parts thereof,2023,2023,H6,15053776.567,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,05,Animal originated products; not elsewher,2023,2023,H6,279511726.108,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,66,"Umbrellas, sun umbrellas, walking-sticks",2023,2023,H6,1368418.3,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,67,"Feathers and down, prepared; and article",2023,2023,H6,3014376.116,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,45,Cork and articles of cork,2023,2023,H6,1209771.996,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,97,Works of art; collectors' pieces and ant,2023,2023,H6,90126585.958,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,62,Apparel and clothing accessories; not kn,2023,2023,H6,212883369.575,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,46,"Manufactures of straw, esparto or other",2023,2023,H6,741133.153,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,85,Electrical machinery and equipment and p,2023,2023,H6,3890069100.186,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,84,"Machinery and mechanical appliances, boi",2023,2023,H6,5275476393.655,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,39,Plastics and articles thereof,2023,2023,H6,749540135.755,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,38,Chemical products n.e.c.,2023,2023,H6,417738555.704,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,63,"Textiles, made up articles; sets; worn c",2023,2023,H6,151798398.988,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,07,Vegetables and certain roots and tubers;,2023,2023,H6,2140205565.668,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,81,"Metals; n.e.c., cermets and articles the",2023,2023,H6,108179139.294,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,52,Cotton,2023,2023,H6,2890616132.446,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,17,Sugars and sugar confectionery,2023,2023,H6,155916347.957,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,27,"Mineral fuels, mineral oils and products",2023,2023,H6,129171296046.456,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,35,Albuminoidal substances; modified starch,2023,2023,H6,279041008.459,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,74,Copper and articles thereof,2023,2023,H6,4133909946.888,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,36,Explosives; pyrotechnic products; matche,2023,2023,H6,26361094.544,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,31,Fertilizers,2023,2023,H6,233641296.396,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,11,"Products of the milling industry; malt,",2023,2023,H6,950557163.307,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,24,Tobacco and manufactured tobacco substit,2023,2023,H6,15933949.211,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,55,Man-made staple fibres,2023,2023,H6,7674882.784,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,79,Zinc and articles thereof,2023,2023,H6,1304813030.897,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,25,"Salt; sulphur; earths, stone; plastering",2023,2023,H6,12815697510.315,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,22,"Beverages, spirits and vinegar",2023,2023,H6,1776446477.974,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,15,"Animal, vegetable or microbial fats and",2023,2023,H6,1160669348.483,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,50,Silk,2023,2023,H6,1327580.295,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,19,"Preparations of cereals, flour, starch o",2023,2023,H6,639055213.442,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,51,"Wool, fine or coarse animal hair; horseh",2023,2023,H6,2000619020.321,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,06,"Trees and other plants, live; bulbs, roo",2023,2023,H6,13564651.997,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,18,Cocoa and cocoa preparations,2023,2023,H6,226015819.964,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,53,Vegetable textile fibres; paper yarn and,2023,2023,H6,1265348.329,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,08,"Fruit and nuts, edible; peel of citrus f",2023,2023,H6,1611251851.454,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,28,Inorganic chemicals; organic and inorgan,2023,2023,H6,6255362830.829,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,76,Aluminium and articles thereof,2023,2023,H6,4305133528.936,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,48,Paper and paperboard; articles of paper,2023,2023,H6,592786772.465,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,23,"Food industries, residues and wastes the",2023,2023,H6,498660191.997,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,09,"Coffee, tea, mate and spices",2023,2023,H6,42311716.722,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,10,Cereals,2023,2023,H6,12863411421.604,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,60,Fabrics; knitted or crocheted,2023,2023,H6,8675335.175,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,72,Iron and steel,2023,2023,H6,1505967053.682,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,32,Tanning or dyeing extracts; tannins and,2023,2023,H6,618398851.137,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,16,"Meat, fish, crustaceans, molluscs or oth",2023,2023,H6,141402526.761,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,20,"Preparations of vegetables, fruit, nuts",2023,2023,H6,156728048.231,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,80,Tin; articles thereof,2023,2023,H6,23049897.639,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,13,"Lac; gums, resins and other vegetable sa",2023,2023,H6,20576450.192,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,14,Vegetable plaiting materials; vegetable,2023,2023,H6,157823.817,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,02,Meat and edible meat offal,2023,2023,H6,11791322047.454,0.0,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,99,Commodities not specified according to k,2023,2023,H6,7254141556.592,0.0,0.0,N/A
+36,AUS,Australia,4,AFG,Afghanistan,X,Export,TOTAL,All Commodities,2023,2023,H6,35755.594,,0.0,N/A
+36,AUS,Australia,8,ALB,Albania,X,Export,TOTAL,All Commodities,2023,2023,H6,1464127.744,0.0,0.0,N/A
+36,AUS,Australia,10,ATA,Antarctica,X,Export,TOTAL,All Commodities,2023,2023,H6,8083071.495,0.0,0.0,N/A
+36,AUS,Australia,12,DZA,Algeria,X,Export,TOTAL,All Commodities,2023,2023,H6,36618436.85,0.0,0.0,N/A
+36,AUS,Australia,16,ASM,American Samoa,X,Export,TOTAL,All Commodities,2023,2023,H6,9021131.806,0.0,0.0,N/A
+36,AUS,Australia,24,AGO,Angola,X,Export,TOTAL,All Commodities,2023,2023,H6,8279669.127,0.0,0.0,N/A
+36,AUS,Australia,28,ATG,Antigua and Barbuda,X,Export,TOTAL,All Commodities,2023,2023,H6,506033.431,0.0,0.0,N/A
+36,AUS,Australia,31,AZE,Azerbaijan,X,Export,TOTAL,All Commodities,2023,2023,H6,1608025.755,0.0,0.0,N/A
+36,AUS,Australia,32,ARG,Argentina,X,Export,TOTAL,All Commodities,2023,2023,H6,292916570.486,0.0,0.0,N/A
+36,AUS,Australia,40,AUT,Austria,X,Export,TOTAL,All Commodities,2023,2023,H6,41468995.138,0.0,0.0,N/A
+36,AUS,Australia,44,BHS,Bahamas,X,Export,TOTAL,All Commodities,2023,2023,H6,3069588.376,0.0,0.0,N/A
+36,AUS,Australia,48,BHR,Bahrain,X,Export,TOTAL,All Commodities,2023,2023,H6,1081476329.28,0.0,0.0,N/A
+36,AUS,Australia,50,BGD,Bangladesh,X,Export,TOTAL,All Commodities,2023,2023,H6,1263623854.72,0.0,0.0,N/A
+36,AUS,Australia,51,ARM,Armenia,X,Export,TOTAL,All Commodities,2023,2023,H6,406855.325,0.0,0.0,N/A
+36,AUS,Australia,52,BRB,Barbados,X,Export,TOTAL,All Commodities,2023,2023,H6,2576098.203,0.0,0.0,N/A
+36,AUS,Australia,56,BEL,Belgium,X,Export,TOTAL,All Commodities,2023,2023,H6,1230388808.268,0.0,0.0,N/A
+36,AUS,Australia,60,BMU,Bermuda,X,Export,TOTAL,All Commodities,2023,2023,H6,820825.361,0.0,0.0,N/A
+36,AUS,Australia,64,BTN,Bhutan,X,Export,TOTAL,All Commodities,2023,2023,H6,2277453.06,0.0,0.0,N/A
+36,AUS,Australia,68,BOL,Bolivia (Plurinational State of),X,Export,TOTAL,All Commodities,2023,2023,H6,946414.068,0.0,0.0,N/A
+36,AUS,Australia,70,BIH,Bosnia Herzegovina,X,Export,TOTAL,All Commodities,2023,2023,H6,1339510.342,0.0,0.0,N/A
+36,AUS,Australia,72,BWA,Botswana,X,Export,TOTAL,All Commodities,2023,2023,H6,14711800.714,0.0,0.0,N/A
+36,AUS,Australia,76,BRA,Brazil,X,Export,TOTAL,All Commodities,2023,2023,H6,1279311526.228,0.0,0.0,N/A
+36,AUS,Australia,84,BLZ,Belize,X,Export,TOTAL,All Commodities,2023,2023,H6,57635.208,0.0,0.0,N/A
+36,AUS,Australia,90,SLB,Solomon Isds,X,Export,TOTAL,All Commodities,2023,2023,H6,74833337.467,0.0,0.0,N/A
+36,AUS,Australia,92,VGB,Br. Virgin Isds,X,Export,TOTAL,All Commodities,2023,2023,H6,305860.173,0.0,0.0,N/A
+36,AUS,Australia,96,BRN,Brunei Darussalam,X,Export,TOTAL,All Commodities,2023,2023,H6,357877722.066,0.0,0.0,N/A
+36,AUS,Australia,100,BGR,Bulgaria,X,Export,TOTAL,All Commodities,2023,2023,H6,18673744.24,0.0,0.0,N/A
+36,AUS,Australia,104,MMR,Myanmar,X,Export,TOTAL,All Commodities,2023,2023,H6,122539492.931,0.0,0.0,N/A
+36,AUS,Australia,108,BDI,Burundi,X,Export,TOTAL,All Commodities,2023,2023,H6,39335.206,0.0,0.0,N/A
+36,AUS,Australia,116,KHM,Cambodia,X,Export,TOTAL,All Commodities,2023,2023,H6,77436460.146,0.0,0.0,N/A
+36,AUS,Australia,120,CMR,Cameroon,X,Export,TOTAL,All Commodities,2023,2023,H6,114447635.84,0.0,0.0,N/A
+36,AUS,Australia,124,CAN,Canada,X,Export,TOTAL,All Commodities,2023,2023,H6,1632270425.583,0.0,0.0,N/A
+36,AUS,Australia,132,CPV,Cabo Verde,X,Export,TOTAL,All Commodities,2023,2023,H6,2581.732,0.0,0.0,N/A
+36,AUS,Australia,136,CYM,Cayman Isds,X,Export,TOTAL,All Commodities,2023,2023,H6,7017085.231,0.0,0.0,N/A
+36,AUS,Australia,140,CAF,Central African Rep.,X,Export,TOTAL,All Commodities,2023,2023,H6,46629.296,,0.0,N/A
+36,AUS,Australia,144,LKA,Sri Lanka,X,Export,TOTAL,All Commodities,2023,2023,H6,146577318.968,0.0,0.0,N/A
+36,AUS,Australia,148,TCD,Chad,X,Export,TOTAL,All Commodities,2023,2023,H6,170988.923,0.0,0.0,N/A
+36,AUS,Australia,152,CHL,Chile,X,Export,TOTAL,All Commodities,2023,2023,H6,421931164.299,0.0,0.0,N/A
+36,AUS,Australia,156,CHN,China,X,Export,TOTAL,All Commodities,2023,2023,H6,120219456120.135,0.0,0.0,N/A
+36,AUS,Australia,162,CXR,Christmas Isds,X,Export,TOTAL,All Commodities,2023,2023,H6,37791994.839,0.0,0.0,N/A
+36,AUS,Australia,166,CCK,Cocos Isds,X,Export,TOTAL,All Commodities,2023,2023,H6,13074904.206,0.0,0.0,N/A
+36,AUS,Australia,170,COL,Colombia,X,Export,TOTAL,All Commodities,2023,2023,H6,32777566.325,0.0,0.0,N/A
+36,AUS,Australia,174,COM,Comoros,X,Export,TOTAL,All Commodities,2023,2023,H6,2531.24,0.0,0.0,N/A
+36,AUS,Australia,178,COG,Congo,X,Export,TOTAL,All Commodities,2023,2023,H6,1092246.717,0.0,0.0,N/A
+36,AUS,Australia,180,COD,Dem. Rep. of the Congo,X,Export,TOTAL,All Commodities,2023,2023,H6,2687726.556,0.0,0.0,N/A
+36,AUS,Australia,184,COK,Cook Isds,X,Export,TOTAL,All Commodities,2023,2023,H6,6982156.111,0.0,0.0,N/A
+36,AUS,Australia,188,CRI,Costa Rica,X,Export,TOTAL,All Commodities,2023,2023,H6,4348861.847,0.0,0.0,N/A
+36,AUS,Australia,191,HRV,Croatia,X,Export,TOTAL,All Commodities,2023,2023,H6,4851254.545,0.0,0.0,N/A
+36,AUS,Australia,192,CUB,Cuba,X,Export,TOTAL,All Commodities,2023,2023,H6,3101.932,0.0,0.0,N/A
+36,AUS,Australia,196,CYP,Cyprus,X,Export,TOTAL,All Commodities,2023,2023,H6,29487859.715,0.0,0.0,N/A
+36,AUS,Australia,203,CZE,Czechia,X,Export,TOTAL,All Commodities,2023,2023,H6,65230302.128,0.0,0.0,N/A
+36,AUS,Australia,204,BEN,Benin,X,Export,TOTAL,All Commodities,2023,2023,H6,1700568.159,0.0,0.0,N/A
+36,AUS,Australia,208,DNK,Denmark,X,Export,TOTAL,All Commodities,2023,2023,H6,77313304.353,0.0,0.0,N/A
+36,AUS,Australia,214,DOM,Dominican Rep.,X,Export,TOTAL,All Commodities,2023,2023,H6,12905203.491,0.0,0.0,N/A
+36,AUS,Australia,218,ECU,Ecuador,X,Export,TOTAL,All Commodities,2023,2023,H6,27225687.106,0.0,0.0,N/A
+36,AUS,Australia,222,SLV,El Salvador,X,Export,TOTAL,All Commodities,2023,2023,H6,3078565.309,0.0,0.0,N/A
+36,AUS,Australia,226,GNQ,Equatorial Guinea,X,Export,TOTAL,All Commodities,2023,2023,H6,346303.544,0.0,0.0,N/A
+36,AUS,Australia,231,ETH,Ethiopia,X,Export,TOTAL,All Commodities,2023,2023,H6,833746.644,0.0,0.0,N/A
+36,AUS,Australia,232,ERI,Eritrea,X,Export,TOTAL,All Commodities,2023,2023,H6,220753.37,0.0,0.0,N/A
+36,AUS,Australia,233,EST,Estonia,X,Export,TOTAL,All Commodities,2023,2023,H6,4800931.365,0.0,0.0,N/A
+36,AUS,Australia,238,FLK,Falkland Isds (Malvinas),X,Export,TOTAL,All Commodities,2023,2023,H6,81747.097,0.0,0.0,N/A
+36,AUS,Australia,242,FJI,Fiji,X,Export,TOTAL,All Commodities,2023,2023,H6,391681063.148,0.0,0.0,N/A
+36,AUS,Australia,246,FIN,Finland,X,Export,TOTAL,All Commodities,2023,2023,H6,216248504.484,0.0,0.0,N/A
+36,AUS,Australia,251,FRA,France,X,Export,TOTAL,All Commodities,2023,2023,H6,1502745962.281,0.0,0.0,N/A
+36,AUS,Australia,258,PYF,French Polynesia,X,Export,TOTAL,All Commodities,2023,2023,H6,46442416.897,0.0,0.0,N/A
+36,AUS,Australia,262,DJI,Djibouti,X,Export,TOTAL,All Commodities,2023,2023,H6,4380765.438,0.0,0.0,N/A
+36,AUS,Australia,266,GAB,Gabon,X,Export,TOTAL,All Commodities,2023,2023,H6,3651119.199,0.0,0.0,N/A
+36,AUS,Australia,268,GEO,Georgia,X,Export,TOTAL,All Commodities,2023,2023,H6,12994764.878,0.0,0.0,N/A
+36,AUS,Australia,270,GMB,Gambia,X,Export,TOTAL,All Commodities,2023,2023,H6,84449.744,0.0,0.0,N/A
+36,AUS,Australia,276,DEU,Germany,X,Export,TOTAL,All Commodities,2023,2023,H6,1923262714.119,0.0,0.0,N/A
+36,AUS,Australia,288,GHA,Ghana,X,Export,TOTAL,All Commodities,2023,2023,H6,68676410.809,0.0,0.0,N/A
+36,AUS,Australia,292,GIB,Gibraltar,X,Export,TOTAL,All Commodities,2023,2023,H6,48988.465,0.0,0.0,N/A
+36,AUS,Australia,296,KIR,Kiribati,X,Export,TOTAL,All Commodities,2023,2023,H6,32649141.433,0.0,0.0,N/A
+36,AUS,Australia,300,GRC,Greece,X,Export,TOTAL,All Commodities,2023,2023,H6,46565799.904,0.0,0.0,N/A
+36,AUS,Australia,308,GRD,Grenada,X,Export,TOTAL,All Commodities,2023,2023,H6,225171.414,0.0,0.0,N/A
+36,AUS,Australia,316,GUM,Guam,X,Export,TOTAL,All Commodities,2023,2023,H6,9652843.634,0.0,0.0,N/A
+36,AUS,Australia,320,GTM,Guatemala,X,Export,TOTAL,All Commodities,2023,2023,H6,5020710.108,0.0,0.0,N/A
+36,AUS,Australia,324,GIN,Guinea,X,Export,TOTAL,All Commodities,2023,2023,H6,15500153.785,0.0,0.0,N/A
+36,AUS,Australia,328,GUY,Guyana,X,Export,TOTAL,All Commodities,2023,2023,H6,3464203.394,0.0,0.0,N/A
+36,AUS,Australia,332,HTI,Haiti,X,Export,TOTAL,All Commodities,2023,2023,H6,211155.917,0.0,0.0,N/A
+36,AUS,Australia,340,HND,Honduras,X,Export,TOTAL,All Commodities,2023,2023,H6,2378658.817,0.0,0.0,N/A
+36,AUS,Australia,344,HKG,"China, Hong Kong SAR",X,Export,TOTAL,All Commodities,2023,2023,H6,6458977550.521,0.0,0.0,N/A
+36,AUS,Australia,348,HUN,Hungary,X,Export,TOTAL,All Commodities,2023,2023,H6,39231575.533,0.0,0.0,N/A
+36,AUS,Australia,352,ISL,Iceland,X,Export,TOTAL,All Commodities,2023,2023,H6,232690852.939,0.0,0.0,N/A
+36,AUS,Australia,360,IDN,Indonesia,X,Export,TOTAL,All Commodities,2023,2023,H6,7477464250.685,0.0,0.0,N/A
+36,AUS,Australia,364,IRN,Iran,X,Export,TOTAL,All Commodities,2023,2023,H6,52018758.126,0.0,0.0,N/A
+36,AUS,Australia,368,IRQ,Iraq,X,Export,TOTAL,All Commodities,2023,2023,H6,344928168.724,0.0,0.0,N/A
+36,AUS,Australia,372,IRL,Ireland,X,Export,TOTAL,All Commodities,2023,2023,H6,62688846.703,0.0,0.0,N/A
+36,AUS,Australia,376,ISR,Israel,X,Export,TOTAL,All Commodities,2023,2023,H6,187269028.068,0.0,0.0,N/A
+36,AUS,Australia,380,ITA,Italy,X,Export,TOTAL,All Commodities,2023,2023,H6,568723229.426,0.0,0.0,N/A
+36,AUS,Australia,384,CIV,Côte d'Ivoire,X,Export,TOTAL,All Commodities,2023,2023,H6,51589949.443,0.0,0.0,N/A
+36,AUS,Australia,388,JAM,Jamaica,X,Export,TOTAL,All Commodities,2023,2023,H6,26420485.675,0.0,0.0,N/A
+36,AUS,Australia,392,JPN,Japan,X,Export,TOTAL,All Commodities,2023,2023,H6,36190353028.187,0.0,0.0,N/A
+36,AUS,Australia,398,KAZ,Kazakhstan,X,Export,TOTAL,All Commodities,2023,2023,H6,32338724.363,0.0,0.0,N/A
+36,AUS,Australia,400,JOR,Jordan,X,Export,TOTAL,All Commodities,2023,2023,H6,153722559.358,0.0,0.0,N/A
+36,AUS,Australia,404,KEN,Kenya,X,Export,TOTAL,All Commodities,2023,2023,H6,130866355.402,0.0,0.0,N/A
+36,AUS,Australia,410,KOR,Rep. of Korea,X,Export,TOTAL,All Commodities,2023,2023,H6,20904849457.501,0.0,0.0,N/A
+36,AUS,Australia,414,KWT,Kuwait,X,Export,TOTAL,All Commodities,2023,2023,H6,312389171.447,0.0,0.0,N/A
+36,AUS,Australia,417,KGZ,Kyrgyzstan,X,Export,TOTAL,All Commodities,2023,2023,H6,2347856.083,0.0,0.0,N/A
+36,AUS,Australia,418,LAO,Lao People's Dem. Rep.,X,Export,TOTAL,All Commodities,2023,2023,H6,15624009.822,0.0,0.0,N/A
+36,AUS,Australia,422,LBN,Lebanon,X,Export,TOTAL,All Commodities,2023,2023,H6,14601821.985,0.0,0.0,N/A
+36,AUS,Australia,426,LSO,Lesotho,X,Export,TOTAL,All Commodities,2023,2023,H6,234748.935,0.0,0.0,N/A
+36,AUS,Australia,428,LVA,Latvia,X,Export,TOTAL,All Commodities,2023,2023,H6,23770766.255,0.0,0.0,N/A
+36,AUS,Australia,430,LBR,Liberia,X,Export,TOTAL,All Commodities,2023,2023,H6,4413744.64,0.0,0.0,N/A
+36,AUS,Australia,434,LBY,Libya,X,Export,TOTAL,All Commodities,2023,2023,H6,7802239.373,0.0,0.0,N/A
+36,AUS,Australia,440,LTU,Lithuania,X,Export,TOTAL,All Commodities,2023,2023,H6,7767675.655,0.0,0.0,N/A
+36,AUS,Australia,442,LUX,Luxembourg,X,Export,TOTAL,All Commodities,2023,2023,H6,996093.475,0.0,0.0,N/A
+36,AUS,Australia,446,MAC,"China, Macao SAR",X,Export,TOTAL,All Commodities,2023,2023,H6,72106066.43,0.0,0.0,N/A
+36,AUS,Australia,450,MDG,Madagascar,X,Export,TOTAL,All Commodities,2023,2023,H6,19362550.481,0.0,0.0,N/A
+36,AUS,Australia,454,MWI,Malawi,X,Export,TOTAL,All Commodities,2023,2023,H6,8553834.321,0.0,0.0,N/A
+36,AUS,Australia,458,MYS,Malaysia,X,Export,TOTAL,All Commodities,2023,2023,H6,5735815469.283,0.0,0.0,N/A
+36,AUS,Australia,462,MDV,Maldives,X,Export,TOTAL,All Commodities,2023,2023,H6,44268940.669,0.0,0.0,N/A
+36,AUS,Australia,466,MLI,Mali,X,Export,TOTAL,All Commodities,2023,2023,H6,4954491.937,0.0,0.0,N/A
+36,AUS,Australia,470,MLT,Malta,X,Export,TOTAL,All Commodities,2023,2023,H6,3735446.7,0.0,0.0,N/A
+36,AUS,Australia,478,MRT,Mauritania,X,Export,TOTAL,All Commodities,2023,2023,H6,5311983.429,0.0,0.0,N/A
+36,AUS,Australia,480,MUS,Mauritius,X,Export,TOTAL,All Commodities,2023,2023,H6,71786616.62,0.0,0.0,N/A
+36,AUS,Australia,484,MEX,Mexico,X,Export,TOTAL,All Commodities,2023,2023,H6,660123019.859,0.0,0.0,N/A
+36,AUS,Australia,490,S19,"Other Asia, nes",X,Export,TOTAL,All Commodities,2023,2023,H6,9948099276.912,0.0,0.0,N/A
+36,AUS,Australia,496,MNG,Mongolia,X,Export,TOTAL,All Commodities,2023,2023,H6,32548423.323,0.0,0.0,N/A
+36,AUS,Australia,498,MDA,Rep. of Moldova,X,Export,TOTAL,All Commodities,2023,2023,H6,35379.562,0.0,0.0,N/A
+36,AUS,Australia,499,MNE,Montenegro,X,Export,TOTAL,All Commodities,2023,2023,H6,15625185.752,0.0,0.0,N/A
+36,AUS,Australia,504,MAR,Morocco,X,Export,TOTAL,All Commodities,2023,2023,H6,18341122.68,0.0,0.0,N/A
+36,AUS,Australia,508,MOZ,Mozambique,X,Export,TOTAL,All Commodities,2023,2023,H6,400256142.612,0.0,0.0,N/A
+36,AUS,Australia,512,OMN,Oman,X,Export,TOTAL,All Commodities,2023,2023,H6,394077629.99,0.0,0.0,N/A
+36,AUS,Australia,516,NAM,Namibia,X,Export,TOTAL,All Commodities,2023,2023,H6,15311986.976,0.0,0.0,N/A
+36,AUS,Australia,520,NRU,Naoero,X,Export,TOTAL,All Commodities,2023,2023,H6,36832208.382,0.0,0.0,N/A
+36,AUS,Australia,524,NPL,Nepal,X,Export,TOTAL,All Commodities,2023,2023,H6,89555177.438,0.0,0.0,N/A
+36,AUS,Australia,528,NLD,Netherlands,X,Export,TOTAL,All Commodities,2023,2023,H6,3460306566.657,0.0,0.0,N/A
+36,AUS,Australia,531,CUW,Curaçao,X,Export,TOTAL,All Commodities,2023,2023,H6,415937.228,0.0,0.0,N/A
+36,AUS,Australia,540,NCL,New Caledonia,X,Export,TOTAL,All Commodities,2023,2023,H6,391456992.592,0.0,0.0,N/A
+36,AUS,Australia,548,VUT,Vanuatu,X,Export,TOTAL,All Commodities,2023,2023,H6,76760667.535,0.0,0.0,N/A
+36,AUS,Australia,554,NZL,New Zealand,X,Export,TOTAL,All Commodities,2023,2023,H6,8264594026.237,0.0,0.0,N/A
+36,AUS,Australia,558,NIC,Nicaragua,X,Export,TOTAL,All Commodities,2023,2023,H6,233977.605,0.0,0.0,N/A
+36,AUS,Australia,562,NER,Niger,X,Export,TOTAL,All Commodities,2023,2023,H6,574083.928,0.0,0.0,N/A
+36,AUS,Australia,566,NGA,Nigeria,X,Export,TOTAL,All Commodities,2023,2023,H6,14833704.174,0.0,0.0,N/A
+36,AUS,Australia,570,NIU,Niue,X,Export,TOTAL,All Commodities,2023,2023,H6,194486.937,0.0,0.0,N/A
+36,AUS,Australia,574,NFK,Norfolk Isds,X,Export,TOTAL,All Commodities,2023,2023,H6,22453348.124,0.0,0.0,N/A
+36,AUS,Australia,579,NOR,Norway,X,Export,TOTAL,All Commodities,2023,2023,H6,70438692.064,0.0,0.0,N/A
+36,AUS,Australia,580,MNP,N. Mariana Isds,X,Export,TOTAL,All Commodities,2023,2023,H6,1056885.757,0.0,0.0,N/A
+36,AUS,Australia,583,FSM,FS Micronesia,X,Export,TOTAL,All Commodities,2023,2023,H6,5128462.541,0.0,0.0,N/A
+36,AUS,Australia,584,MHL,Marshall Isds,X,Export,TOTAL,All Commodities,2023,2023,H6,5034197.432,0.0,0.0,N/A
+36,AUS,Australia,585,PLW,Palau,X,Export,TOTAL,All Commodities,2023,2023,H6,1316202.338,0.0,0.0,N/A
+36,AUS,Australia,586,PAK,Pakistan,X,Export,TOTAL,All Commodities,2023,2023,H6,686157692.721,0.0,0.0,N/A
+36,AUS,Australia,591,PAN,Panama,X,Export,TOTAL,All Commodities,2023,2023,H6,56606521.87,0.0,0.0,N/A
+36,AUS,Australia,598,PNG,Papua New Guinea,X,Export,TOTAL,All Commodities,2023,2023,H6,1499820740.959,0.0,0.0,N/A
+36,AUS,Australia,600,PRY,Paraguay,X,Export,TOTAL,All Commodities,2023,2023,H6,583431.579,0.0,0.0,N/A
+36,AUS,Australia,604,PER,Peru,X,Export,TOTAL,All Commodities,2023,2023,H6,117990029.308,0.0,0.0,N/A
+36,AUS,Australia,608,PHL,Philippines,X,Export,TOTAL,All Commodities,2023,2023,H6,2262490726.103,0.0,0.0,N/A
+36,AUS,Australia,612,PCN,Pitcairn,X,Export,TOTAL,All Commodities,2023,2023,H6,10386.721,0.0,0.0,N/A
+36,AUS,Australia,616,POL,Poland,X,Export,TOTAL,All Commodities,2023,2023,H6,405986533.387,0.0,0.0,N/A
+36,AUS,Australia,620,PRT,Portugal,X,Export,TOTAL,All Commodities,2023,2023,H6,33771683.971,0.0,0.0,N/A
+36,AUS,Australia,626,TLS,Timor-Leste,X,Export,TOTAL,All Commodities,2023,2023,H6,42769555.607,0.0,0.0,N/A
+36,AUS,Australia,634,QAT,Qatar,X,Export,TOTAL,All Commodities,2023,2023,H6,660850013.943,0.0,0.0,N/A
+36,AUS,Australia,642,ROU,Romania,X,Export,TOTAL,All Commodities,2023,2023,H6,14277901.646,0.0,0.0,N/A
+36,AUS,Australia,643,RUS,Russian Federation,X,Export,TOTAL,All Commodities,2023,2023,H6,2590896.988,0.0,0.0,N/A
+36,AUS,Australia,646,RWA,Rwanda,X,Export,TOTAL,All Commodities,2023,2023,H6,501081.236,0.0,0.0,N/A
+36,AUS,Australia,654,SHN,Saint Helena,X,Export,TOTAL,All Commodities,2023,2023,H6,57576.079,0.0,0.0,N/A
+36,AUS,Australia,659,KNA,Saint Kitts and Nevis,X,Export,TOTAL,All Commodities,2023,2023,H6,198817.284,0.0,0.0,N/A
+36,AUS,Australia,660,AIA,Anguilla,X,Export,TOTAL,All Commodities,2023,2023,H6,12978.419,0.0,0.0,N/A
+36,AUS,Australia,662,LCA,Saint Lucia,X,Export,TOTAL,All Commodities,2023,2023,H6,1502322.231,0.0,0.0,N/A
+36,AUS,Australia,670,VCT,Saint Vincent and the Grenadines,X,Export,TOTAL,All Commodities,2023,2023,H6,23036271.462,0.0,0.0,N/A
+36,AUS,Australia,678,STP,Sao Tome and Principe,X,Export,TOTAL,All Commodities,2023,2023,H6,33218.374,0.0,0.0,N/A
+36,AUS,Australia,682,SAU,Saudi Arabia,X,Export,TOTAL,All Commodities,2023,2023,H6,789645987.006,0.0,0.0,N/A
+36,AUS,Australia,686,SEN,Senegal,X,Export,TOTAL,All Commodities,2023,2023,H6,37663711.457,0.0,0.0,N/A
+36,AUS,Australia,688,SRB,Serbia,X,Export,TOTAL,All Commodities,2023,2023,H6,1722242.484,0.0,0.0,N/A
+36,AUS,Australia,690,SYC,Seychelles,X,Export,TOTAL,All Commodities,2023,2023,H6,4079114.033,0.0,0.0,N/A
+36,AUS,Australia,694,SLE,Sierra Leone,X,Export,TOTAL,All Commodities,2023,2023,H6,4209361.285,0.0,0.0,N/A
+36,AUS,Australia,699,IND,India,X,Export,TOTAL,All Commodities,2023,2023,H6,16177355222.12,0.0,0.0,N/A
+36,AUS,Australia,702,SGP,Singapore,X,Export,TOTAL,All Commodities,2023,2023,H6,6627937845.152,0.0,0.0,N/A
+36,AUS,Australia,703,SVK,Slovakia,X,Export,TOTAL,All Commodities,2023,2023,H6,3265999.986,0.0,0.0,N/A
+36,AUS,Australia,704,VNM,Viet Nam,X,Export,TOTAL,All Commodities,2023,2023,H6,7824073994.63,0.0,0.0,N/A
+36,AUS,Australia,705,SVN,Slovenia,X,Export,TOTAL,All Commodities,2023,2023,H6,94554600.547,0.0,0.0,N/A
+36,AUS,Australia,706,SOM,Somalia,X,Export,TOTAL,All Commodities,2023,2023,H6,505388.331,0.0,0.0,N/A
+36,AUS,Australia,710,ZAF,South Africa,X,Export,TOTAL,All Commodities,2023,2023,H6,1100569131.947,0.0,0.0,N/A
+36,AUS,Australia,716,ZWE,Zimbabwe,X,Export,TOTAL,All Commodities,2023,2023,H6,887320.574,0.0,0.0,N/A
+36,AUS,Australia,724,ESP,Spain,X,Export,TOTAL,All Commodities,2023,2023,H6,544122763.19,0.0,0.0,N/A
+36,AUS,Australia,728,SSD,South Sudan,X,Export,TOTAL,All Commodities,2023,2023,H6,375938.984,0.0,0.0,N/A
+36,AUS,Australia,729,SDN,Sudan,X,Export,TOTAL,All Commodities,2023,2023,H6,11619528.839,0.0,0.0,N/A
+36,AUS,Australia,740,SUR,Suriname,X,Export,TOTAL,All Commodities,2023,2023,H6,4645657.39,0.0,0.0,N/A
+36,AUS,Australia,748,SWZ,Eswatini,X,Export,TOTAL,All Commodities,2023,2023,H6,78864.406,0.0,0.0,N/A
+36,AUS,Australia,752,SWE,Sweden,X,Export,TOTAL,All Commodities,2023,2023,H6,459463368.199,0.0,0.0,N/A
+36,AUS,Australia,757,CHE,Switzerland,X,Export,TOTAL,All Commodities,2023,2023,H6,1600118563.875,0.0,0.0,N/A
+36,AUS,Australia,760,SYR,Syria,X,Export,TOTAL,All Commodities,2023,2023,H6,966099.941,0.0,0.0,N/A
+36,AUS,Australia,762,TJK,Tajikistan,X,Export,TOTAL,All Commodities,2023,2023,H6,375911.08,0.0,0.0,N/A
+36,AUS,Australia,764,THA,Thailand,X,Export,TOTAL,All Commodities,2023,2023,H6,4446453821.619,0.0,0.0,N/A
+36,AUS,Australia,768,TGO,Togo,X,Export,TOTAL,All Commodities,2023,2023,H6,1613524.724,0.0,0.0,N/A
+36,AUS,Australia,776,TON,Tonga,X,Export,TOTAL,All Commodities,2023,2023,H6,22704429.87,0.0,0.0,N/A
+36,AUS,Australia,780,TTO,Trinidad and Tobago,X,Export,TOTAL,All Commodities,2023,2023,H6,16789766.143,0.0,0.0,N/A
+36,AUS,Australia,784,ARE,United Arab Emirates,X,Export,TOTAL,All Commodities,2023,2023,H6,3085372825.87,0.0,0.0,N/A
+36,AUS,Australia,788,TUN,Tunisia,X,Export,TOTAL,All Commodities,2023,2023,H6,12099471.23,0.0,0.0,N/A
+36,AUS,Australia,792,TUR,Türkiye,X,Export,TOTAL,All Commodities,2023,2023,H6,857639546.964,0.0,0.0,N/A
+36,AUS,Australia,795,TKM,Turkmenistan,X,Export,TOTAL,All Commodities,2023,2023,H6,98354.955,0.0,0.0,N/A
+36,AUS,Australia,796,TCA,Turks and Caicos Isds,X,Export,TOTAL,All Commodities,2023,2023,H6,734827.641,0.0,0.0,N/A
+36,AUS,Australia,798,TUV,Tuvalu,X,Export,TOTAL,All Commodities,2023,2023,H6,10876339.469,0.0,0.0,N/A
+36,AUS,Australia,800,UGA,Uganda,X,Export,TOTAL,All Commodities,2023,2023,H6,14707807.865,0.0,0.0,N/A
+36,AUS,Australia,804,UKR,Ukraine,X,Export,TOTAL,All Commodities,2023,2023,H6,51929804.635,0.0,0.0,N/A
+36,AUS,Australia,807,MKD,North Macedonia,X,Export,TOTAL,All Commodities,2023,2023,H6,13313137.084,0.0,0.0,N/A
+36,AUS,Australia,818,EGY,Egypt,X,Export,TOTAL,All Commodities,2023,2023,H6,465245772.969,0.0,0.0,N/A
+36,AUS,Australia,826,GBR,United Kingdom,X,Export,TOTAL,All Commodities,2023,2023,H6,3780439889.171,0.0,0.0,N/A
+36,AUS,Australia,834,TZA,United Rep. of Tanzania,X,Export,TOTAL,All Commodities,2023,2023,H6,40355759.723,0.0,0.0,N/A
+36,AUS,Australia,837,X1 ,Bunkers,X,Export,TOTAL,All Commodities,2023,2023,H6,2069308321.188,0.0,0.0,N/A
+36,AUS,Australia,842,USA,USA,X,Export,TOTAL,All Commodities,2023,2023,H6,12593054655.494,0.0,0.0,N/A
+36,AUS,Australia,854,BFA,Burkina Faso,X,Export,TOTAL,All Commodities,2023,2023,H6,9895273.322,0.0,0.0,N/A
+36,AUS,Australia,858,URY,Uruguay,X,Export,TOTAL,All Commodities,2023,2023,H6,6938721.094,0.0,0.0,N/A
+36,AUS,Australia,860,UZB,Uzbekistan,X,Export,TOTAL,All Commodities,2023,2023,H6,2573673.261,0.0,0.0,N/A
+36,AUS,Australia,862,VEN,Venezuela,X,Export,TOTAL,All Commodities,2023,2023,H6,4881776.251,0.0,0.0,N/A
+36,AUS,Australia,876,WLF,Wallis and Futuna Isds,X,Export,TOTAL,All Commodities,2023,2023,H6,3067087.697,0.0,0.0,N/A
+36,AUS,Australia,882,WSM,Samoa,X,Export,TOTAL,All Commodities,2023,2023,H6,40833908.987,0.0,0.0,N/A
+36,AUS,Australia,887,YEM,Yemen,X,Export,TOTAL,All Commodities,2023,2023,H6,427789801.251,0.0,0.0,N/A
+36,AUS,Australia,894,ZMB,Zambia,X,Export,TOTAL,All Commodities,2023,2023,H6,7549981.033,0.0,0.0,N/A
+36,AUS,Australia,899,_X ,"Areas, nes",X,Export,TOTAL,All Commodities,2023,2023,H6,63868434018.087,0.0,0.0,N/A
+-2,-2,ALL,0,W00,World,X,Export,55,Man-made staple fibres,2023,2023,GG,35462294806.41501,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,99,Commodities not specified according to k,2023,2023,GG,418523869108.29395,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,58,"Fabrics; special woven fabrics, tufted t",2023,2023,GG,12150078659.820004,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,31,Fertilizers,2023,2023,GG,72738168776.115,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,54,Man-made filaments; strip and the like o,2023,2023,GG,54407043896.39302,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,12,Oil seeds and oleaginous fruits; miscell,2023,2023,GG,145340150734.875,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,03,"Fish and crustaceans, molluscs and other",2023,2023,GG,128003769794.95996,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,70,Glass and glassware,2023,2023,GG,90729590531.90797,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,83,Metal; miscellaneous products of base me,2023,2023,GG,83244864499.00198,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,93,Arms and ammunition; parts and accessori,2023,2023,GG,24626713398.318,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,68,"Stone, plaster, cement, asbestos, mica o",2023,2023,GG,61174940598.11503,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,61,Apparel and clothing accessories; knitte,2023,2023,GG,235204332297.13394,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,28,Inorganic chemicals; organic and inorgan,2023,2023,GG,191877176208.26685,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,85,Electrical machinery and equipment and p,2023,2023,GG,3439225449229.566,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,24,Tobacco and manufactured tobacco substit,2023,2023,GG,60619919094.54004,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,09,"Coffee, tea, mate and spices",2023,2023,GG,63315593550.890015,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,75,Nickel and articles thereof,2023,2023,GG,37561029228.30302,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,88,"Aircraft, spacecraft, and parts thereof",2023,2023,GG,304505690387.71094,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,42,Articles of leather; saddlery and harnes,2023,2023,GG,101798015099.05301,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,25,"Salt; sulphur; earths, stone; plastering",2023,2023,GG,64334997434.82201,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,84,"Nuclear reactors, boilers, machinery and",2023,2023,GG,2560214100556.0615,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,14,Vegetable plaiting materials; vegetable,2023,2023,GG,1774497862.9159997,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,94,"Furniture; bedding, mattresses, mattress",2023,2023,GG,300945909522.58093,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,43,Furskins and artificial fur; manufacture,2023,2023,GG,4054775855.2339993,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,15,"Animal, vegetable or microbial fats and",2023,2023,GG,141640848210.55002,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,18,Cocoa and cocoa preparations,2023,2023,GG,59649366129.619026,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,32,Tanning or dyeing extracts; tannins and,2023,2023,GG,84642298238.17903,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,95,"Toys, games and sports requisites; parts",2023,2023,GG,156260548440.03006,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,23,"Food industries, residues and wastes the",2023,2023,GG,109536447852.335,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,59,"Textile fabrics; impregnated, coated, co",2023,2023,GG,27537966132.28701,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,56,"Wadding, felt and nonwovens, special yar",2023,2023,GG,29937987706.391006,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,30,Pharmaceutical products,2023,2023,GG,809089758836.649,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,67,"Feathers and down, prepared; and article",2023,2023,GG,12799188243.852997,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,08,"Fruit and nuts, edible; peel of citrus f",2023,2023,GG,144089644517.64893,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,62,Apparel and clothing accessories; not kn,2023,2023,GG,221225097772.23514,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,76,Aluminium and articles thereof,2023,2023,GG,230848867698.435,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,04,Dairy produce; birds' eggs; natural hone,2023,2023,GG,110207634473.46004,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,36,Explosives; pyrotechnic products; matche,2023,2023,GG,5932054718.730998,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,05,Animal originated products; not elsewher,2023,2023,GG,11249667277.808,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,13,"Lac; gums, resins and other vegetable sa",2023,2023,GG,9371874486.171003,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,37,Photographic or cinematographic goods,2023,2023,GG,14223943591.596994,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,44,Wood and articles of wood; wood charcoal,2023,2023,GG,142741536929.992,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,53,Vegetable textile fibres; paper yarn and,2023,2023,GG,5428235878.556999,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,48,Paper and paperboard; articles of paper,2023,2023,GG,185006134986.658,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,45,Cork and articles of cork,2023,2023,GG,2252639793.9329996,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,79,Zinc and articles thereof,2023,2023,GG,18080741599.181007,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,82,"Tools, implements, cutlery, spoons and f",2023,2023,GG,73322709047.802,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,71,"Natural, cultured pearls; precious, semi",2023,2023,GG,882764329434.7511,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,41,Raw hides and skins (other than furskins,2023,2023,GG,16000449697.661,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,96,Miscellaneous manufactured articles,2023,2023,GG,64654160066.01397,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,80,Tin; articles thereof,2023,2023,GG,6615207420.318999,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,63,"Textiles, made up articles; sets; worn c",2023,2023,GG,74877251598.67902,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,97,Works of art; collectors' pieces and ant,2023,2023,GG,35613688078.09998,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,27,"Mineral fuels, mineral oils and products",2023,2023,GG,2933539222233.0933,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,60,Fabrics; knitted or crocheted,2023,2023,GG,37582493279.704,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,26,"Ores, slag and ash",2023,2023,GG,320098002635.9749,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,72,Iron and steel,2023,2023,GG,459205947424.87616,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,10,Cereals,2023,2023,GG,152321523720.381,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,TOTAL,All Commodities,2023,2023,GG,22791745977675.55,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,74,Copper and articles thereof,2023,2023,GG,199927818175.927,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,81,"Metals; n.e.c., cermets and articles the",2023,2023,GG,21114102715.588997,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,06,"Trees and other plants, live; bulbs, roo",2023,2023,GG,25702601769.670002,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,40,Rubber and articles thereof,2023,2023,GG,214156786402.97192,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,57,Carpets and other textile floor covering,2023,2023,GG,17124076919.319006,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,07,Vegetables and certain roots and tubers;,2023,2023,GG,92669587085.97298,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,78,Lead and articles thereof,2023,2023,GG,8972215425.485998,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,33,"Essential oils and resinoids; perfumery,",2023,2023,GG,180286036117.26703,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,11,"Products of the milling industry; malt,",2023,2023,GG,28364436656.051003,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,51,"Wool, fine or coarse animal hair; horseh",2023,2023,GG,11244091654.731998,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,90,"Optical, photographic, cinematographic,",2023,2023,GG,670663509533.3789,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,38,Chemical products n.e.s.,2023,2023,GG,279042107634.40894,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,17,Sugars and sugar confectionery,2023,2023,GG,67318928191.98102,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,73,Iron or steel articles,2023,2023,GG,380844166928.06506,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,02,Meat and edible meat offal,2023,2023,GG,159273498708.19806,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,49,"Printed books, newspapers, pictures and",2023,2023,GG,37002927667.09799,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,64,Footwear; gaiters and the like; parts of,2023,2023,GG,157874654438.01505,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,21,Miscellaneous edible preparations,2023,2023,GG,104608805685.833,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,16,"Meat, fish, crustaceans, molluscs or oth",2023,2023,GG,60666494712.358955,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,92,Musical instruments; parts and accessori,2023,2023,GG,8035521879.370996,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,65,Headgear and parts thereof,2023,2023,GG,13495603389.325994,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,47,Pulp of wood or other fibrous cellulosic,2023,2023,GG,49347488418.142,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,35,Albuminoidal substances; modified starch,2023,2023,GG,41194444683.411995,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,19,"Preparations of cereals, flour, starch o",2023,2023,GG,105789677358.131,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,46,"Manufactures of straw, esparto or other",2023,2023,GG,2931253221.2199974,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,34,"Soap, organic surface-active agents; was",2023,2023,GG,76488325286.414,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,29,Organic chemicals,2023,2023,GG,474765685382.4171,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,20,"Preparations of vegetables, fruit, nuts",2023,2023,GG,83450596935.65598,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,50,Silk,2023,2023,GG,1821922367.84,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,89,"Ships, boats and floating structures",2023,2023,GG,140228089136.20105,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,91,Clocks and watches and parts thereof,2023,2023,GG,61172127474.46901,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,86,"Railway, tramway locomotives, rolling-st",2023,2023,GG,46697533026.491,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,66,"Umbrellas, sun umbrellas, walking-sticks",2023,2023,GG,4189942280.608,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,69,Ceramic products,2023,2023,GG,66194796193.98397,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,01,Animals; live,2023,2023,GG,25576144185.130985,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,52,Cotton,2023,2023,GG,52445176255.796005,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,87,Vehicles; other than railway or tramway,2023,2023,GG,1882482296420.0132,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,22,"Beverages, spirits and vinegar",2023,2023,GG,148797249438.37503,0.0,,n/a
+-2,-2,ALL,0,W00,World,X,Export,39,Plastics and articles thereof,2023,2023,GG,709604818637.2535,0.0,,n/a
+842,USA,USA,0,W00,World,M,Import,TOTAL,All Commodities,2022,2022,H6,3372902165775.0,0.0,0.0,N/A
+842,USA,USA,156,CHN,China,M,Import,TOTAL,All Commodities,2022,2022,H6,575688091172.0,0.0,0.0,N/A
+842,USA,USA,0,W00,World,X,Export,TOTAL,All Commodities,2022,2022,H6,2062089832731.0,0.0,0.0,N/A
+842,USA,USA,156,CHN,China,X,Export,TOTAL,All Commodities,2022,2022,H6,153837022415.0,0.0,0.0,N/A
+842,USA,USA,0,W00,World,M,Import,TOTAL,All Commodities,2023,2023,H6,3168471121076.0,0.0,0.0,N/A
+842,USA,USA,156,CHN,China,M,Import,TOTAL,All Commodities,2023,2023,H6,448017376384.0,0.0,0.0,N/A
+842,USA,USA,0,W00,World,X,Export,TOTAL,All Commodities,2023,2023,H6,2018542583771.0,0.0,0.0,N/A
+842,USA,USA,156,CHN,China,X,Export,TOTAL,All Commodities,2023,2023,H6,147805519996.0,0.0,0.0,N/A
+60,BMU,Bermuda,0,W00,World,M,Import,TOTAL,All Commodities,2010,2010,H3,969629106.0,,,N/A
+60,BMU,Bermuda,842,USA,USA,M,Import,TOTAL,All Commodities,2010,2010,H3,695275013.0,,,N/A
+36,AUS,Australia,156,CHN,China,M,Import,2601,Iron ores and concentrates; including ro,2023,2023,H6,1721253.035,11795490.0,11795490.0,kg
+36,AUS,Australia,156,CHN,China,X,Export,2601,Iron ores and concentrates; including ro,2023,2023,H6,76689927346.086,757114426000.0,757114426000.0,kg
+36,AUS,Australia,392,JPN,Japan,M,Import,2601,Iron ores and concentrates; including ro,2023,2023,H6,2759.188,14940.0,14940.0,kg
+36,AUS,Australia,392,JPN,Japan,X,Export,2601,Iron ores and concentrates; including ro,2023,2023,H6,5245014033.072,53501754000.0,53501754000.0,kg
+36,AUS,Australia,410,KOR,Rep. of Korea,X,Export,2601,Iron ores and concentrates; including ro,2023,2023,H6,4943908388.602,49908500000.0,49908500000.0,kg
+36,AUS,Australia,0,W00,World,M,Import,TOTAL,All Commodities,2023,2023,H6,287861341163.506,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,2601,Iron ores and concentrates; including ro,2023,2023,H6,90296062549.54,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,2603,Copper ores and concentrates,2023,2023,H6,4344555886.229,1403491920.0,1403491920.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2605,Cobalt ores and concentrates,2023,2023,H6,27504.149,4071.17,4071.17,kg
+36,AUS,Australia,0,W00,World,X,Export,2606,Aluminium ores and concentrates,2023,2023,H6,1115856730.657,37479513780.0,37479513780.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2607,Lead ores and concentrates,2023,2023,H6,534026053.648,348208930.0,348208930.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2608,Zinc ores and concentrates,2023,2023,H6,1418334834.774,2007024300.0,2007024300.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2609,Tin ores and concentrates,2023,2023,H6,217052860.839,17886050.0,17886050.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2611,Tungsten ores and concentrates,2023,2023,H6,12537926.53,1025030.0,1025030.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2613,Molybdenum ores and concentrates,2023,2023,H6,58118670.76,2680716.0,2680716.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2614,Titanium ores and concentrates,2023,2023,H6,43987374.422,86877620.0,86877620.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2615,"Niobium, tantalum, vanadium or zirconium",2023,2023,H6,77242237.627,36778000.0,36778000.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2616,Precious metal ores and concentrates,2023,2023,H6,1814779491.835,272792473.0,272792473.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2617,Ores and concentrates; n.e.c. in heading,2023,2023,H6,43975952.616,6554205.0,6554205.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2618,Granulated slag (slag sand) from the man,2023,2023,H6,40392.214,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,2619,"Slag, dross; (other than granulated slag",2023,2023,H6,424910.84,207594.0,207594.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2620,"Slag, ash and residues; (not from the ma",2023,2023,H6,353990497.958,330495669.0,330495669.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2621,Slag and ash n.e.c. in chapter 26; inclu,2023,2023,H6,2909386.787,4421533.0,4421533.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2701,"Coal; briquettes, ovoids and similar sol",2023,2023,H6,67642290602.836,353029781910.0,353029781910.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2702,"Lignite; whether or not agglomerated, ex",2023,2023,H6,24827.413,19220.0,19220.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2703,"Peat; (including peat litter), whether o",2023,2023,H6,20421.992,49310.0,49310.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2704,"Coke and semi-coke; of coal, lignite or",2023,2023,H6,95198354.701,209047040.0,209047040.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2705,"Coal gas, water gas, producer gas and si",2023,2023,H6,18660.089,9809.88,9809.88,kg
+36,AUS,Australia,0,W00,World,X,Export,2706,"Tar distilled from coal, from lignite, p",2023,2023,H6,399.285,33.0,33.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2707,Oils and other products of the distillat,2023,2023,H6,19345795.133,40251025.0,40251025.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2709,Petroleum oils and oils obtained from bi,2023,2023,H6,7678708458.698,,14880141230.07,kg
+36,AUS,Australia,0,W00,World,X,Export,2710,Petroleum oils and oils from bituminous,2023,2023,H6,2795053596.073,3737703659.25,3737703659.25,kg
+36,AUS,Australia,0,W00,World,X,Export,2711,Petroleum gases and other gaseous hydroc,2023,2023,H6,50935619705.146,83485538626.744,83485538626.744,kg
+36,AUS,Australia,0,W00,World,X,Export,2712,"Petroleum jelly; paraffin wax, micro-cry",2023,2023,H6,1383987.088,,0.0,N/A
+36,AUS,Australia,0,W00,World,X,Export,2713,"Petroleum coke, petroleum bitumen; other",2023,2023,H6,2114766.737,1934765.0,1934765.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2714,"Bitumen and asphalt, natural; bituminous",2023,2023,H6,116579.884,84570.0,84570.0,kg
+36,AUS,Australia,0,W00,World,X,Export,2715,Bituminous mixtures based on natural asp,2023,2023,H6,1399891.381,352450.42,352450.42,kg
