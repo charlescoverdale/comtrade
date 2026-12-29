@@ -57,12 +57,11 @@ Other packages on CRAN work with trade data too:
 ## Installation
 
 ```r
-# From CRAN
 install.packages("comtrade")
 
-# The development version, from GitHub
-# install.packages("pak")
-pak::pak("charlescoverdale/comtrade")
+# Or install the development version from GitHub
+# install.packages("devtools")
+devtools::install_github("charlescoverdale/comtrade")
 ```
 
 This page describes the development version. It has fewer functions than the one on CRAN and corrects several of its results: see the [changes](https://github.com/charlescoverdale/comtrade/blob/main/NEWS.md).
@@ -79,7 +78,8 @@ sold <- ct_trade("CHN", partner = "USA", flow = "X", year = 2010:2024)
 
 par(mar = c(2.5, 4, 2.5, 1), las = 1, bty = "l")
 plot(bought$year, bought$trade_value_usd / 1e9, type = "l", lwd = 2, col = "#1f4e79", ylim = c(0, 620),
-     main = "Goods sold by China to the United States", xlab = "", ylab = "USD billion")
+     xlab = "", ylab = "USD billion")
+title("Goods sold by China to the United States", adj = 0, font.main = 1)
 lines(sold$year, sold$trade_value_usd / 1e9, lwd = 2, col = "#c0504d")
 legend("bottomright", c("Reported by the United States", "Reported by China"),
        col = c("#1f4e79", "#c0504d"), lwd = 2, bty = "n")
@@ -103,7 +103,7 @@ head(products, 5)
 
 `level` sets the detail: 2, 4 or 6 digits. `share_pct` is the share of the total that Australia reported, not of the rows you see.
 
-57% of its exports are iron ore, coal and gas. To find the code of another product, search for it with `ct_commodities("lithium")`.
+Iron ore, coal and gas make up 57 per cent of its exports. To find the code of another product, search for it with `ct_commodities("lithium")`.
 
 ### 3. Who buys it?
 
@@ -117,7 +117,7 @@ ct_top_partners("AUS", year = 2023, n = 5)
 #>      699         India  16177355222      4.38    5
 ```
 
-China takes 33%. The second line is not a country. "Areas, nes" is short for areas not elsewhere specified. Countries use it for small trades, when they don't know who the buyer was, and sometimes [to protect a company's information](https://uncomtrade.org/docs/areas-not-elsewhere-specified/).
+China takes 33 per cent. The second line is not a country. "Areas, nes" is short for areas not elsewhere specified. Countries use it for small trades, when they don't know who the buyer was, and sometimes [to protect a company's information](https://uncomtrade.org/docs/areas-not-elsewhere-specified/).
 
 ### 4. Does Australia depend on fewer buyers than it used to?
 
@@ -134,7 +134,7 @@ hhi
 #>  2023 1554      moderate     211    China         32.56           17.86
 ```
 
-Yes. The index has doubled since 2003, and the largest buyer is now China, not Japan. The last column is a warning, though: in 2023 no country was named for 18% of exports. "Areas, nes" counts as if it were one buyer. Leave it out of the sum and the index is about 1,250: still a clear rise, but not a doubling.
+Yes. The index has doubled since 2003, and the largest buyer is now China, not Japan. The last column is a warning, though: in 2023 no country was named for 18 per cent of exports. "Areas, nes" counts as if it were one buyer. Leave it out of the sum and the index is about 1,250: still a clear rise, but not a doubling.
 
 ### 5. What is Australia unusually good at selling?
 
@@ -148,7 +148,8 @@ names <- vapply(strwrap(top$commodity_desc, 40, simplify = FALSE), paste, "", co
 
 par(mar = c(4, 18, 2.5, 2), las = 1)
 bars <- barplot(top$rca, horiz = TRUE, col = "#1f4e79", border = NA, xlim = c(0, 22),
-                main = "Australia's specialities, 2023", xlab = "Times the world's share")
+                xlab = "Times the world's share")
+title("Australia's specialities, 2023", adj = 0, font.main = 1)
 axis(2, bars, names, tick = FALSE, cex.axis = 0.9)
 abline(v = 1, lty = 2)
 ```

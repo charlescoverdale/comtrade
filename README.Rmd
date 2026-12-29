@@ -78,12 +78,11 @@ Other packages on CRAN work with trade data too:
 ## Installation
 
 ```r
-# From CRAN
 install.packages("comtrade")
 
-# The development version, from GitHub
-# install.packages("pak")
-pak::pak("charlescoverdale/comtrade")
+# Or install the development version from GitHub
+# install.packages("devtools")
+devtools::install_github("charlescoverdale/comtrade")
 ```
 
 This page describes the development version. It has fewer functions than the one on CRAN and corrects several of its results: see the [changes](https://github.com/charlescoverdale/comtrade/blob/main/NEWS.md).
@@ -100,7 +99,8 @@ sold <- ct_trade("CHN", partner = "USA", flow = "X", year = 2010:2024)
 
 par(mar = c(2.5, 4, 2.5, 1), las = 1, bty = "l")
 plot(bought$year, bought$trade_value_usd / 1e9, type = "l", lwd = 2, col = "#1f4e79", ylim = c(0, 620),
-     main = "Goods sold by China to the United States", xlab = "", ylab = "USD billion")
+     xlab = "", ylab = "USD billion")
+title("Goods sold by China to the United States", adj = 0, font.main = 1)
 lines(sold$year, sold$trade_value_usd / 1e9, lwd = 2, col = "#c0504d")
 legend("bottomright", c("Reported by the United States", "Reported by China"),
        col = c("#1f4e79", "#c0504d"), lwd = 2, bty = "n")
@@ -122,7 +122,7 @@ buyers <- ct_top_partners("AUS", year = 2023, n = 5)
 stopifnot(buyers$partner_desc[1:2] == c("China", "Areas, nes"))
 ```
 
-`r round(sum(products$share_pct[1:3]))`% of its exports are iron ore, coal and gas. To find the code of another product, search for it with `ct_commodities("lithium")`.
+Iron ore, coal and gas make up `r round(sum(products$share_pct[1:3]))` per cent of its exports. To find the code of another product, search for it with `ct_commodities("lithium")`.
 
 ### 3. Who buys it?
 
@@ -130,7 +130,7 @@ stopifnot(buyers$partner_desc[1:2] == c("China", "Areas, nes"))
 ct_top_partners("AUS", year = 2023, n = 5)
 ```
 
-China takes `r round(buyers$share_pct[1])`%. The second line is not a country. "Areas, nes" is short for areas not elsewhere specified. Countries use it for small trades, when they don't know who the buyer was, and sometimes [to protect a company's information](https://uncomtrade.org/docs/areas-not-elsewhere-specified/).
+China takes `r round(buyers$share_pct[1])` per cent. The second line is not a country. "Areas, nes" is short for areas not elsewhere specified. Countries use it for small trades, when they don't know who the buyer was, and sometimes [to protect a company's information](https://uncomtrade.org/docs/areas-not-elsewhere-specified/).
 
 ### 4. Does Australia depend on fewer buyers than it used to?
 
@@ -146,13 +146,13 @@ named <- hhi$hhi[5] - buyers$share_pct[2]^2
 stopifnot(hhi$hhi[5] > 2 * hhi$hhi[1], named > 1.5 * hhi$hhi[1], hhi$top_item == c("Japan", "Japan", "China", "China", "China"))
 ```
 
-Yes. The index has doubled since 2003, and the largest buyer is now China, not Japan. The last column is a warning, though: in 2023 no country was named for `r round(hhi$unspecified_pct[5])`% of exports. "Areas, nes" counts as if it were one buyer. Leave it out of the sum and the index is about `r n0(round(named, -1))`: still a clear rise, but not a doubling.
+Yes. The index has doubled since 2003, and the largest buyer is now China, not Japan. The last column is a warning, though: in 2023 no country was named for `r round(hhi$unspecified_pct[5])` per cent of exports. "Areas, nes" counts as if it were one buyer. Leave it out of the sum and the index is about `r n0(round(named, -1))`: still a clear rise, but not a doubling.
 
 ### 5. What is Australia unusually good at selling?
 
 A big export is not always a speciality: every rich country sells machines. Balassa's index of revealed comparative advantage divides a product's share of a country's exports by its share of the world's. Above 1, the country sells more of it than you would expect.
 
-```{r rca, fig.width = 8, fig.height = 4.2, dpi = 150, fig.cap = "", fig.alt = "Bar chart of the eight product chapters in which Australia has the highest revealed comparative advantage in 2023. Ores are first, at 20 times the world share"}
+```{r rca, fig.width = 8, fig.height = 5, dpi = 150, fig.cap = "", fig.alt = "Bar chart of the eight product chapters in which Australia has the highest revealed comparative advantage in 2023. Ores are first, at 20 times the world share"}
 rca <- ct_rca("AUS", year = 2023)
 top <- rca[8:1, ]
 
@@ -160,7 +160,8 @@ names <- vapply(strwrap(top$commodity_desc, 40, simplify = FALSE), paste, "", co
 
 par(mar = c(4, 18, 2.5, 2), las = 1)
 bars <- barplot(top$rca, horiz = TRUE, col = "#1f4e79", border = NA, xlim = c(0, 22),
-                main = "Australia's specialities, 2023", xlab = "Times the world's share")
+                xlab = "Times the world's share")
+title("Australia's specialities, 2023", adj = 0, font.main = 1)
 axis(2, bars, names, tick = FALSE, cex.axis = 0.9)
 abline(v = 1, lty = 2)
 ```
