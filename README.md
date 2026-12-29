@@ -49,7 +49,7 @@ Other packages on CRAN work with trade data too:
 - [economiccomplexity](https://CRAN.R-project.org/package=economiccomplexity) works out complexity measures, and Balassa's index, from data that you already have
 - [concordance](https://CRAN.R-project.org/package=concordance) converts codes from one product classification to another
 
-`comtrade` is for getting a figure quickly and being able to trust it. It works without a key, checks each long answer against the UN's own count of rows, and has the few measures that are easy to get wrong.
+We built `comtrade` so that you can get a trade figure quickly and trust it. It works without a key, checks each long answer against the UN's own count of rows, and has the few measures that are easy to get wrong.
 
 ## Installation
 
