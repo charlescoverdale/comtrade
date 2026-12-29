@@ -124,28 +124,43 @@ each for some years only.</p></dd>
 <dd><p>Value in US dollars of the time</p></dd>
 
 <dt>net_weight_kg</dt>
-<dd><p>Net weight in kilograms, missing if not reported</p></dd>
+<dd><p>Net weight in kilograms</p></dd>
 
 <dt>quantity, quantity_unit</dt>
-<dd><p>Quantity in the unit for the product, missing if not
-reported</p></dd>
+<dd><p>Quantity in the unit for the product</p></dd>
 
 <dt>reporter_iso, partner_iso</dt>
 <dd><p>ISO 3-letter codes</p></dd>
 
+<dt>weight_estimated, quantity_estimated</dt>
+<dd><p><code>TRUE</code> if the country did not report it and
+the UN put in an estimate</p></dd>
 
-</dl><p>The UN keeps no row where there was no trade. A warning names the countries, years and
-products that you asked for and that have no row.</p>
+
+</dl><p>The UN keeps no row where there was no trade. A warning names the countries, partners,
+flows, products and years that you asked for and that have no row.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Every trade is reported twice: as an export by one country and as an import by the
 other. The two figures rarely agree. Most countries value exports at their own border
 and imports with the freight and insurance it took to bring them in. Exports go by the
-last known destination, and imports by where the goods were made.</p>
+last known destination, and imports by where the goods were made. Some countries value
+imports without freight and insurance. In 2023 they included Canada, Mexico and South
+Africa.</p>
 <p>Without a key the UN sends at most 500 rows for one year at a time, and does not say
 when it has left some out. This function splits larger requests, and stops if the rows
 it gets do not match the UN's own count. A free key raises the limit: see <code><a href="ct_set_key.html">ct_set_key()</a></code>.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="weights-and-quantities">Weights and quantities<a class="anchor" aria-label="anchor" href="#weights-and-quantities"></a></h2>
+
+
+<p>Many are the UN's estimates, not reports: more than half of the weights in the first
+500 rows of China's exports of machinery for 2023. The UN works many of them out from the
+value and a standard price, so a price per kilogram based on them says nothing new.
+Leave out the rows where <code>weight_estimated</code> or <code>quantity_estimated</code> is <code>TRUE</code>. Where
+there is neither a report nor an estimate, the figure is missing.</p>
     </div>
 
     <div class="section level2">
@@ -160,16 +175,18 @@ it gets do not match the UN's own count. A free key raises the limit: see <code>
 <span class="r-in"><span>  <span class="fu">ct_trade</span><span class="op">(</span><span class="st">"USA"</span>, partner <span class="op">=</span> <span class="st">"SAU"</span>, commodity <span class="op">=</span> <span class="st">"2709"</span>, flow <span class="op">=</span> <span class="st">"M"</span>, year <span class="op">=</span> <span class="fl">2023</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 3s for throttling delay <span style="color: #00BB00;">■■■■■■■■■■                      </span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 3s for throttling delay <span style="color: #00BB00;">■■■■■■■■■■■■■■                  </span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 3s for throttling delay <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  </span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 4s for throttling delay <span style="color: #00BB00;">■■■■■■■■                        </span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 4s for throttling delay <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■          </span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 4s for throttling delay <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  </span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   reporter reporter_desc partner partner_desc flow flow_desc commodity_code</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1      842           USA     682 Saudi Arabia    M    Import           2709</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                                     commodity_desc year period</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 Petroleum oils and oils obtained from bituminous minerals; crude 2023   2023</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   trade_value_usd net_weight_kg    quantity quantity_unit reporter_iso</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1     10815650999   19984335714 19984335714            kg          USA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   partner_iso</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1         SAU</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   partner_iso weight_estimated quantity_estimated</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1         SAU            FALSE              FALSE</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>

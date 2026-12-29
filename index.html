@@ -305,7 +305,9 @@
 <li>
 <strong>A key is optional.</strong> Without one, a long request is split into many short ones, a few seconds apart, and after too many the UN asks you to wait, which can take half an hour. A free key from the <a href="https://comtradedeveloper.un.org/" class="external-link">UN’s developer site</a> allows 100,000 rows at a time. To keep it, add the line <code>COMTRADE_API_KEY=your-key</code> to your <code>.Renviron</code> file</li>
 <li>
-<strong>Missing is not zero.</strong> If a country did not report, you get a warning that names it. Countries can take a year or more, so by default you get the last year that yours has reported</li>
+<strong>Many weights and quantities are the UN’s estimates,</strong> worked out from the value. The columns <code>weight_estimated</code> and <code>quantity_estimated</code> say which</li>
+<li>
+<strong>Missing is not zero.</strong> A warning names the countries, partners, flows and products that have no figure. Some are elsewhere: South Africa before 2000 is in the Southern African Customs Union, <code>"711"</code>, and the warning says so. Countries can take a year or more, so by default you get the last year that yours has reported</li>
 <li>
 <strong>Don’t add the world to its parts.</strong> <code>partner = "all"</code> has a row for each partner and one for the world, which is partner 0</li>
 <li>

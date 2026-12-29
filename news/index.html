@@ -89,7 +89,7 @@
 <li>
 <code><a href="../reference/ct_balance.html">ct_balance()</a></code> failed if a country had only exports or only imports. A side with no trade is now 0. If the country did not report that side at all, it is missing.</li>
 <li>A request for several years failed without a key. Monthly data always failed.</li>
-<li>Weights and quantities that were not reported were 0, and are now missing.</li>
+<li>Weights and quantities that were not reported were 0, and are now missing, or marked as the UN’s estimate in the new columns <code>weight_estimated</code> and <code>quantity_estimated</code>.</li>
 <li>Shares in <code><a href="../reference/ct_top_products.html">ct_top_products()</a></code> and <code><a href="../reference/ct_top_partners.html">ct_top_partners()</a></code> are of the total that the country reported. <code><a href="../reference/ct_hhi.html">ct_hhi()</a></code> uses exact shares, not rounded ones. Its new column <code>unspecified_pct</code> says how much trade had no partner or product named.</li>
 <li>The labels of <code><a href="../reference/ct_hhi.html">ct_hhi()</a></code> follow the US merger guidelines of 2023: 1,000 to 1,800 is moderate. They were 1,500 to 2,500. Only the label changes, not the index.</li>
 <li>
@@ -98,7 +98,7 @@
 <div class="section level3">
 <h3 id="what-works-differently-development-version">What works differently<a class="anchor" aria-label="anchor" href="#what-works-differently-development-version"></a></h3>
 <ul><li>The default year is the last one that the country has reported, and a message says which. It was always last year, for which many countries have no data. With <code>reporter = "all"</code> you have to give a year.</li>
-<li>What you asked for and did not get is named in a warning: countries, years, partners and products with no row.</li>
+<li>What you asked for and did not get is named in a warning, down to the country, year, partner, flow and product. If a country’s trade was reported under another number at the time, as South Africa’s was before 2000, the warning gives that number.</li>
 <li>
 <code><a href="../reference/ct_trade.html">ct_trade()</a></code> stops for a year before 1988 in the Harmonised System, which did not exist yet. Use <code>classification = "SITC"</code>. It also stops for a single edition of the Harmonised System, such as <code>"H5"</code>. The UN has none to give in this service, so you got an empty table.</li>
 <li>Product codes are checked against the UN’s list before anything is sent, and so are all other arguments.</li>

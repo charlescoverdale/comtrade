@@ -82,7 +82,9 @@ Level 6 takes about 25 requests, and some minutes.</p></dd>
     <p>Balassa (1965) looked at manufactured goods only. This function takes all goods.</p>
 <p>World exports are the sum over the countries that have reported for the year. The UN
 makes no estimate for the others. So for the last year or two the index changes as more
-countries report, and a message says so.</p>
+countries report, and a message says so. Some have stopped: in December 2026 the last
+year from Russia was 2021 and from Bangladesh 2018. Bangladesh sells mostly clothes, so
+without it the index for clothes is a little too high for every other country.</p>
 <p>At 4 and 6 digits, take care with codes that have changed. Countries move to a new
 edition of the Harmonised System in different years. World exports of a code that only
 one edition has are those of the countries that use that edition, which makes the index
@@ -109,6 +111,11 @@ international specialization. <em>Eurasian Business Review</em>, 5(1), 99-115.
 <span class="r-in"><span>  <span class="va">rca</span> <span class="op">&lt;-</span> <span class="fu">ct_rca</span><span class="op">(</span><span class="st">"AUS"</span>, year <span class="op">=</span> <span class="fl">2023</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">rca</span><span class="op">[</span><span class="va">rca</span><span class="op">$</span><span class="va">has_advantage</span>, <span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 3s for throttling delay <span style="color: #00BB00;">■■■■■■■■■■■■                    </span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 3s for throttling delay <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  </span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 4s for throttling delay <span style="color: #00BB00;">■■■■■■■■                        </span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 4s for throttling delay <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■    </span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 4s for throttling delay <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  </span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   commodity_code</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1             26</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2             25</span>

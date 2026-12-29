@@ -72,7 +72,8 @@ These faults are in version 0.1.2:
 - A request for several years failed without a key. Monthly data always
   failed.
 - Weights and quantities that were not reported were 0, and are now
-  missing.
+  missing, or marked as the UN’s estimate in the new columns
+  `weight_estimated` and `quantity_estimated`.
 - Shares in
   [`ct_top_products()`](https://charlescoverdale.github.io/comtrade/reference/ct_top_products.md)
   and
@@ -95,8 +96,10 @@ These faults are in version 0.1.2:
 - The default year is the last one that the country has reported, and a
   message says which. It was always last year, for which many countries
   have no data. With `reporter = "all"` you have to give a year.
-- What you asked for and did not get is named in a warning: countries,
-  years, partners and products with no row.
+- What you asked for and did not get is named in a warning, down to the
+  country, year, partner, flow and product. If a country’s trade was
+  reported under another number at the time, as South Africa’s was
+  before 2000, the warning gives that number.
 - [`ct_trade()`](https://charlescoverdale.github.io/comtrade/reference/ct_trade.md)
   stops for a year before 1988 in the Harmonised System, which did not
   exist yet. Use `classification = "SITC"`. It also stops for a single

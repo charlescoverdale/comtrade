@@ -104,18 +104,23 @@ period:
 
 - net_weight_kg:
 
-  Net weight in kilograms, missing if not reported
+  Net weight in kilograms
 
 - quantity, quantity_unit:
 
-  Quantity in the unit for the product, missing if not reported
+  Quantity in the unit for the product
 
 - reporter_iso, partner_iso:
 
   ISO 3-letter codes
 
+- weight_estimated, quantity_estimated:
+
+  `TRUE` if the country did not report it and the UN put in an estimate
+
 The UN keeps no row where there was no trade. A warning names the
-countries, years and products that you asked for and that have no row.
+countries, partners, flows, products and years that you asked for and
+that have no row.
 
 ## Details
 
@@ -123,13 +128,24 @@ Every trade is reported twice: as an export by one country and as an
 import by the other. The two figures rarely agree. Most countries value
 exports at their own border and imports with the freight and insurance
 it took to bring them in. Exports go by the last known destination, and
-imports by where the goods were made.
+imports by where the goods were made. Some countries value imports
+without freight and insurance. In 2023 they included Canada, Mexico and
+South Africa.
 
 Without a key the UN sends at most 500 rows for one year at a time, and
 does not say when it has left some out. This function splits larger
 requests, and stops if the rows it gets do not match the UN's own count.
 A free key raises the limit: see
 [`ct_set_key()`](https://charlescoverdale.github.io/comtrade/reference/ct_set_key.md).
+
+## Weights and quantities
+
+Many are the UN's estimates, not reports: more than half of the weights
+in the first 500 rows of China's exports of machinery for 2023. The UN
+works many of them out from the value and a standard price, so a price
+per kilogram based on them says nothing new. Leave out the rows where
+`weight_estimated` or `quantity_estimated` is `TRUE`. Where there is
+neither a report nor an estimate, the figure is missing.
 
 ## Examples
 
@@ -144,16 +160,18 @@ try({
   ct_trade("USA", partner = "SAU", commodity = "2709", flow = "M", year = 2023)
 })
 #> Waiting 3s for throttling delay ■■■■■■■■■■                      
-#> Waiting 3s for throttling delay ■■■■■■■■■■■■■■                  
 #> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
+#> Waiting 4s for throttling delay ■■■■■■■■                        
+#> Waiting 4s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■          
+#> Waiting 4s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
 #>   reporter reporter_desc partner partner_desc flow flow_desc commodity_code
 #> 1      842           USA     682 Saudi Arabia    M    Import           2709
 #>                                                     commodity_desc year period
 #> 1 Petroleum oils and oils obtained from bituminous minerals; crude 2023   2023
 #>   trade_value_usd net_weight_kg    quantity quantity_unit reporter_iso
 #> 1     10815650999   19984335714 19984335714            kg          USA
-#>   partner_iso
-#> 1         SAU
+#>   partner_iso weight_estimated quantity_estimated
+#> 1         SAU            FALSE              FALSE
 options(op)
 # }
 ```

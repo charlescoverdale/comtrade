@@ -269,8 +269,13 @@ only 2.7.
   site](https://comtradedeveloper.un.org/) allows 100,000 rows at a
   time. To keep it, add the line `COMTRADE_API_KEY=your-key` to your
   `.Renviron` file
-- **Missing is not zero.** If a country did not report, you get a
-  warning that names it. Countries can take a year or more, so by
+- **Many weights and quantities are the UN’s estimates,** worked out
+  from the value. The columns `weight_estimated` and
+  `quantity_estimated` say which
+- **Missing is not zero.** A warning names the countries, partners,
+  flows and products that have no figure. Some are elsewhere: South
+  Africa before 2000 is in the Southern African Customs Union, `"711"`,
+  and the warning says so. Countries can take a year or more, so by
   default you get the last year that yours has reported
 - **Don’t add the world to its parts.** `partner = "all"` has a row for
   each partner and one for the world, which is partner 0
