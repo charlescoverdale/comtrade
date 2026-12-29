@@ -97,9 +97,11 @@ These faults are in version 0.1.2:
   message says which. It was always last year, for which many countries
   have no data. With `reporter = "all"` you have to give a year.
 - What you asked for and did not get is named in a warning, down to the
-  country, year, partner, flow and product. If a country’s trade was
-  reported under another number at the time, as South Africa’s was
-  before 2000, the warning gives that number.
+  country, year, partner, flow and product. You get the rows that there
+  are, also if you ask for every country with every partner. If a
+  country’s trade was reported under another number at the time, as
+  South Africa’s was before 2000, the warning gives that number and its
+  last year.
 - [`ct_trade()`](https://charlescoverdale.github.io/comtrade/reference/ct_trade.md)
   stops for a year before 1988 in the Harmonised System, which did not
   exist yet. Use `classification = "SITC"`. It also stops for a single

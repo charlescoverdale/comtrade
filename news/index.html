@@ -98,7 +98,7 @@
 <div class="section level3">
 <h3 id="what-works-differently-development-version">What works differently<a class="anchor" aria-label="anchor" href="#what-works-differently-development-version"></a></h3>
 <ul><li>The default year is the last one that the country has reported, and a message says which. It was always last year, for which many countries have no data. With <code>reporter = "all"</code> you have to give a year.</li>
-<li>What you asked for and did not get is named in a warning, down to the country, year, partner, flow and product. If a country’s trade was reported under another number at the time, as South Africa’s was before 2000, the warning gives that number.</li>
+<li>What you asked for and did not get is named in a warning, down to the country, year, partner, flow and product. You get the rows that there are, also if you ask for every country with every partner. If a country’s trade was reported under another number at the time, as South Africa’s was before 2000, the warning gives that number and its last year.</li>
 <li>
 <code><a href="../reference/ct_trade.html">ct_trade()</a></code> stops for a year before 1988 in the Harmonised System, which did not exist yet. Use <code>classification = "SITC"</code>. It also stops for a single edition of the Harmonised System, such as <code>"H5"</code>. The UN has none to give in this service, so you got an empty table.</li>
 <li>Product codes are checked against the UN’s list before anything is sent, and so are all other arguments.</li>
