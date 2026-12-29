@@ -1,41 +1,29 @@
 # comtrade
 
-Download what countries buy from and sell to each other into R, by
-product and partner, from the United Nations Comtrade database.
+Download data on trade in goods between countries, by product and
+partner, from the United Nations Comtrade database into R.
 
-## One trade, two figures
+## About the data
 
-How much did the United States buy from China in 2023? The United States
-says USD 448.0 billion. China says it sold USD 501.2 billion. Same
-goods, same year, and the two are USD 53 billion apart.
+[UN Comtrade](https://comtrade.un.org/) holds the trade statistics that
+almost 200 countries report to the United Nations, with annual figures
+back to 1962. The data are free, and you can use this package without a
+key.
 
-Gaps like this are normal, and neither side has to be wrong. Every
-shipment is counted twice, once by the country it leaves and once by the
-country it enters, and the two [count
-differently](https://uncomtrade.org/docs/bilateral-asymmetries/). The
-buyer looks at where the goods were made. The seller looks at where they
-were last known to be going. The buyer usually adds the cost of freight
-and insurance, and the seller does not. Goods that leave in December can
-arrive in January.
+Each trade is reported twice, by the country that sells and by the
+country that buys, and the two figures [often
+differ](https://uncomtrade.org/docs/bilateral-asymmetries/). In 2023 the
+United States reported buying USD 448.0 billion of goods from China, and
+China reported selling USD 501.2 billion.
 
-[UN Comtrade](https://comtrade.un.org/) holds both sides. Almost 200
-countries report to it, by partner and by product, with annual figures
-back to 1962. The data are free. Getting the right number out takes some
-care:
+`comtrade` returns data frames, and handles these steps:
 
-- **Countries have the UN’s own numbers.** The United States is 842, not
-  the 840 of the ISO standard. If you ask for 840 you get nothing, and
-  no error
-- **Products have codes, at several levels.** Crude oil is 2709. It is
-  also part of 27, mineral fuels, and of the total. Add up the wrong
-  rows and you count it three times
-- **The world is a partner but not a reporter.** Ask for the world’s
-  exports and you get nothing. You have to add up every country’s
-- **Long replies are cut off.** Without a key you get the first 500
-  rows, and nothing says that there were more
-
-`comtrade` takes care of this. You get each trade once, and all of it,
-or an error that says why not.
+- Some countries have a different code in Comtrade from the ISO
+  standard. The United States is 842, not 840
+- Product codes have several levels, so adding up all the rows counts
+  the same goods more than once
+- Without a key, a reply stops at 500 rows and nothing says so. The
+  package splits the request, or gives you an error
 
 ## How is this different from what already exists?
 
@@ -77,8 +65,8 @@ Other packages on CRAN work with trade data too:
 - [concordance](https://CRAN.R-project.org/package=concordance) converts
   codes from one product classification to another
 
-`comtrade` is for getting a figure quickly and being able to trust it.
-It works without a key, checks each long answer against the UN’s own
+We built `comtrade` so that you can get a trade figure quickly and trust
+it. It works without a key, checks each long answer against the UN’s own
 count of rows, and has the few measures that are easy to get wrong.
 
 ## Installation
@@ -106,19 +94,13 @@ Ask both of them. `flow` is `"M"` for imports and `"X"` for exports.
 
 bought <- ct_trade("USA", partner = "CHN", flow = "M", year = 2010:2024)
 sold <- ct_trade("CHN", partner = "USA", flow = "X", year = 2010:2024)
-
-par(mar = c(2.5, 4, 2.5, 1), las = 1, bty = "l")
-plot(bought$year, bought$trade_value_usd / 1e9, type = "l", lwd = 2, col = "#1f4e79", ylim = c(0, 620),
-     xlab = "", ylab = "USD billion")
-title("Goods sold by China to the United States", adj = 0, font.main = 1)
-lines(sold$year, sold$trade_value_usd / 1e9, lwd = 2, col = "#c0504d")
-legend("bottomright", c("Reported by the United States", "Reported by China"),
-       col = c("#1f4e79", "#c0504d"), lwd = 2, bty = "n")
 ```
 
 ![Line chart of US imports from China as reported by the United States
 and by China, 2010 to 2024. The US figure is higher until 2020, and
 China's is higher from 2021](reference/figures/README-mirror-1.png)
+
+_(The code for the charts on this page is in [README.Rmd](https://github.com/charlescoverdale/comtrade/blob/main/README.Rmd).)
 
 In 2010 the United States reported USD 99 billion more than China did.
 Since 2021 it has reported less. Freight costs and goods that travel by
@@ -210,15 +192,6 @@ Above 1, the country sells more of it than you would expect.
 
 rca <- ct_rca("AUS", year = 2023)
 top <- rca[8:1, ]
-
-names <- vapply(strwrap(top$commodity_desc, 40, simplify = FALSE), paste, "", collapse = "\n")
-
-par(mar = c(4, 18, 2.5, 2), las = 1)
-bars <- barplot(top$rca, horiz = TRUE, col = "#1f4e79", border = NA, xlim = c(0, 22),
-                xlab = "Times the world's share")
-title("Australia's specialities, 2023", adj = 0, font.main = 1)
-axis(2, bars, names, tick = FALSE, cex.axis = 0.9)
-abline(v = 1, lty = 2)
 ```
 
 ![Bar chart of the eight product chapters in which Australia has the

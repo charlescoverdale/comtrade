@@ -160,9 +160,10 @@ try({
   ct_trade("USA", partner = "SAU", commodity = "2709", flow = "M", year = 2023)
 })
 #> Waiting 3s for throttling delay ■■■■■■■■■■                      
+#> Waiting 3s for throttling delay ■■■■■■■■■■■■■                   
 #> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
 #> Waiting 4s for throttling delay ■■■■■■■■                        
-#> Waiting 4s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■         
+#> Waiting 4s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■   
 #> Waiting 4s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
 #>   reporter reporter_desc partner partner_desc flow flow_desc commodity_code
 #> 1      842           USA     682 Saudi Arabia    M    Import           2709
