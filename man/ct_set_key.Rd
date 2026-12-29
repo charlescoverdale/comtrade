@@ -9,22 +9,21 @@ ct_set_key(key, install = FALSE)
 \arguments{
 \item{key}{Your key, as text.}
 
-\item{install}{If \code{TRUE}, also set the environment variable \code{COMTRADE_API_KEY},
-for programs that you start from this session. It is not saved.}
+\item{install}{If \code{TRUE}, also set the environment variable \code{COMTRADE_API_KEY}, for
+programs that you start from this session. It is not saved.}
 }
 \value{
 The key, invisibly.
 }
 \description{
-A key is optional. Without one the UN sends at most 500 rows for one year at a
-time, and the package splits larger requests. With a free key from
-\url{https://comtradedeveloper.un.org/} the limits are 100,000 rows and 12
-years.
+A key is optional. Without one the UN sends at most 500 rows for one year at a time,
+and this package splits larger requests. With a free key from
+\url{https://comtradedeveloper.un.org} the limits are 100,000 rows and 12 years, and
+the UN allows 500 requests a day.
 }
 \details{
-The key lasts for the session. To keep it, add the line
-\code{COMTRADE_API_KEY=your-key} to your \code{.Renviron} file (\code{file.edit("~/.Renviron")}
-opens it) and restart R.
+The key lasts until you close R. To keep it, add the line \code{COMTRADE_API_KEY=your-key}
+to your \code{.Renviron} file (\code{file.edit("~/.Renviron")} opens it) and restart R.
 }
 \examples{
 op <- options(comtrade.key = NULL)

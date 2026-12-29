@@ -8,42 +8,44 @@ ct_hhi(
   reporter,
   flow = "X",
   year = NULL,
-  by = c("partner", "product"),
+  by = "partner",
   level = 2L,
   cache = TRUE
 )
 }
 \arguments{
-\item{reporter}{ISO 3-letter code of the reporting country, such as \code{"GBR"}.}
+\item{reporter}{The country, as an ISO 3-letter code such as \code{"GBR"}.}
 
 \item{flow}{\code{"X"} (exports, the default) or \code{"M"} (imports).}
 
-\item{year}{One year or more. \code{NULL} (the default) is the last year reported.}
+\item{year}{Years from 1988. \code{NULL} (the default) is the last year reported.}
 
 \item{by}{\code{"partner"} (the default) or \code{"product"}.}
 
-\item{level}{Digits of the Harmonised System for \code{by = "product"}: \code{2}, \code{4} or
-\code{6}. An index is higher with fewer digits, so compare like with like.}
+\item{level}{Digits of the Harmonised System for \code{by = "product"}: \code{2} (the default), \code{4}
+or \code{6}. The index is higher with fewer digits, so compare like with like.}
 
-\item{cache}{If \code{TRUE} (the default), keep the reply for 24 hours.}
+\item{cache}{If \code{TRUE} (the default), keep the reply and use it again for a day.
+\code{FALSE} asks the UN again, and never uses a saved copy.}
 }
 \value{
-A data frame with a row for each year and columns \code{year}, \code{hhi},
-\code{concentration} (\code{"low"}, \code{"moderate"} or \code{"high"}), \code{n_items}, \code{top_item},
-\code{top_share_pct} and \code{unspecified_pct}.
+A data frame with a row for each year and columns \code{year}, \code{hhi}, \code{concentration}
+(\code{"low"}, \code{"moderate"} or \code{"high"}), \code{n_items} (number of partners or products),
+\code{top_item}, \code{top_share_pct} and \code{unspecified_pct}.
 }
 \description{
-The Herfindahl-Hirschman index of a country's exports or imports, by partner
-or by product: the sum of the squared percentage shares. It runs from near 0
-(spread evenly over many) to 10,000 (all with one).
+The Herfindahl-Hirschman index of a country's exports or imports, by partner or by
+product: the sum of the squared percentage shares. It runs from near 0 (spread evenly
+over many) to 10,000 (all with one).
 }
 \details{
-\code{concentration} uses the cut-offs of 1,500 and 2,500 from the 2010 US merger
-guidelines. They were made for markets, so take them as a rough guide.
+\code{concentration} uses the cut-offs of 1,500 and 2,500 from the US merger guidelines of
+2010. Those were made for companies in a market, and the guidelines of 2023 use 1,000
+and 1,800, so take the label as a rough guide.
 
-Trade with no partner or product named counts as if it were one more partner
-or product, which can raise the index. \code{unspecified_pct} says how much there
-is.
+Trade with no partner or product named counts as if it were one more partner or
+product, which can raise the index. \code{unspecified_pct} says how much there is. It leaves
+out \verb{Other Asia, nes}, which for most countries is trade with Taiwan.
 }
 \examples{
 \donttest{

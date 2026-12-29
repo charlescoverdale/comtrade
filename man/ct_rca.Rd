@@ -7,30 +7,40 @@
 ct_rca(reporter, year = NULL, level = 2L, cache = TRUE)
 }
 \arguments{
-\item{reporter}{ISO 3-letter code of the reporting country, such as \code{"GBR"}.}
+\item{reporter}{The country, as an ISO 3-letter code such as \code{"GBR"}.}
 
-\item{year}{One year. \code{NULL} (the default) is the last year reported.}
+\item{year}{One year from 1988. \code{NULL} (the default) is the last year reported.}
 
-\item{level}{Digits of the Harmonised System: \code{2} (the default, 97 chapters),
-\code{4} or \code{6}. Without a key, level 6 takes about 15 requests.}
+\item{level}{Digits of the Harmonised System: \code{2} (the default, 97 chapters), \code{4} or \code{6}.
+Level 6 takes about 25 requests, and some minutes.}
 
-\item{cache}{If \code{TRUE} (the default), keep the reply for 24 hours.}
+\item{cache}{If \code{TRUE} (the default), keep the reply and use it again for a day.
+\code{FALSE} asks the UN again, and never uses a saved copy.}
 }
 \value{
-A data frame with a row for each product and columns
-\code{commodity_code}, \code{commodity_desc}, \code{reporter_value} and \code{world_value} (US
-dollars), \code{reporter_share} and \code{world_share} (from 0 to 1), \code{rca} and
-\code{has_advantage}, highest index first.
+A data frame with a row for each product that any country exports, and columns
+\code{commodity_code}, \code{commodity_desc}, \code{reporter_value} and \code{world_value} (US dollars),
+\code{reporter_share} and \code{world_share} (from 0 to 1), \code{rca} and \code{has_advantage} (\code{TRUE} if
+\code{rca} is above 1), highest index first.
 }
 \description{
-The Balassa index: a product's share of a country's exports, divided by its
-share of world exports. Above 1, the country exports relatively more of the
-product than the world does.
+The Balassa index: a product's share of a country's exports, divided by its share of
+world exports. Above 1, the country exports more of the product than its size would
+suggest.
 }
 \details{
-World exports are the sum over the countries that have reported for the year,
-so figures for a recent year change as more report. The UN takes about half a
-minute to add them up.
+World exports are the sum over the countries that have reported for the year. The UN
+makes no estimate for the others. So for the last year or two the index changes as more
+countries report, and a message says so.
+
+At 4 and 6 digits, take care with codes that have changed. Countries move to a new
+edition of the Harmonised System in different years. World exports of a code that only
+one edition has are those of the countries that use that edition, which makes the index
+too high. Every edition has the same chapters (\code{level = 2}).
+
+The index runs from 0 to far above 1, and 1 is not its middle. Laursen (2015) suggests
+\code{(rca - 1) / (rca + 1)}, which runs from -1 to 1, before you average it or use it in a
+regression.
 }
 \examples{
 \donttest{
@@ -43,7 +53,11 @@ options(op)
 }
 }
 \references{
-Balassa, B. (1965). Trade liberalisation and "revealed"
-comparative advantage. \emph{The Manchester School}, 33(2), 99-123.
+Balassa, B. (1965). Trade liberalisation and "revealed" comparative
+advantage. \emph{The Manchester School}, 33(2), 99-123.
 \doi{10.1111/j.1467-9957.1965.tb00050.x}
+
+Laursen, K. (2015). Revealed comparative advantage and the alternatives as measures of
+international specialization. \emph{Eurasian Business Review}, 5(1), 99-115.
+\doi{10.1007/s40821-015-0017-1}
 }

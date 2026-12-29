@@ -5,38 +5,31 @@ template:
 
 navbar:
   structure:
-    left:  [intro, reference, articles, news]
+    left:  [intro, reference, news]
     right: [search, github]
 
 reference:
-  - title: "Data Access"
-    desc: "Fetch trade flows from the UN Comtrade API"
+  - title: "Trade figures"
     contents:
       - ct_trade
-      - ct_services
-      - ct_reporters
-      - ct_commodities
-      - ct_set_key
-      - ct_available
+      - ct_balance
+      - ct_top_products
+      - ct_top_partners
 
-  - title: "Analysis"
-    desc: "Trade indicators and market structure"
+  - title: "Indicators"
     contents:
       - ct_rca
       - ct_hhi
-      - ct_balance
-      - ct_growth
-      - ct_share
-      - ct_top_partners
-      - ct_top_products
-      - ct_compare
-      - ct_concordance
 
-  - title: "Utilities"
-    desc: "Cache management"
+  - title: "Codes"
     contents:
-      - ct_cache_clear
+      - ct_commodities
+      - ct_reporters
 
+  - title: "Key and saved replies"
+    contents:
+      - ct_set_key
+      - ct_cache_clear
 
   - title: "Package"
     contents:

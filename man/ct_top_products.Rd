@@ -14,27 +14,32 @@ ct_top_products(
 )
 }
 \arguments{
-\item{reporter}{ISO 3-letter code of the reporting country, such as \code{"GBR"}.}
+\item{reporter}{The country, as an ISO 3-letter code such as \code{"GBR"}.}
 
 \item{flow}{\code{"X"} (exports, the default) or \code{"M"} (imports).}
 
-\item{year}{One year. \code{NULL} (the default) is the last year reported.}
+\item{year}{One year from 1988. \code{NULL} (the default) is the last year reported.}
 
-\item{n}{Number of products to return.}
+\item{n}{Number of rows to return. \code{Inf} returns all of them.}
 
-\item{level}{Digits of the Harmonised System: \code{2} (the default, 97 chapters),
-\code{4} or \code{6}. Without a key, level 6 takes about 15 requests.}
+\item{level}{Digits of the Harmonised System: \code{2} (the default, 97 chapters), \code{4} or \code{6}.
+Without a key, level 4 takes about 5 requests and level 6 about 20, a few seconds
+each.}
 
-\item{cache}{If \code{TRUE} (the default), keep the reply for 24 hours.}
+\item{cache}{If \code{TRUE} (the default), keep the reply and use it again for a day.
+\code{FALSE} asks the UN again, and never uses a saved copy.}
 }
 \value{
-A data frame with columns \code{commodity_code}, \code{commodity_desc}, \code{value}
-(US dollars), \code{share_pct} (percent of all the country's exports or imports)
-and \code{rank}. Chapter 99 is trade the country did not assign to a product.
+A data frame with columns \code{commodity_code}, \code{commodity_desc}, \code{value} (US
+dollars), \code{share_pct} (per cent of all the country's exports or imports) and \code{rank}.
 }
 \description{
-A country's exports or imports by product, largest first, with the share of
-its total trade.
+A country's exports or imports by product, largest first, with the share of its total.
+}
+\details{
+At 4 and 6 digits, the products can add up to less than the total. Countries hold back
+some detail, for example where it would show what one company sells. Chapter 99 is trade
+that was not assigned to a product.
 }
 \examples{
 \donttest{

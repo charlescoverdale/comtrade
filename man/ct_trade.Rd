@@ -16,65 +16,67 @@ ct_trade(
 )
 }
 \arguments{
-\item{reporter}{The country reporting the trade, or several: ISO 3-letter
-codes such as \code{"GBR"}, or the UN's numbers. \code{"all"} for every country.}
+\item{reporter}{The country reporting the trade, or several: ISO 3-letter codes such as
+\code{"GBR"}, or the UN's numbers. \code{"all"} is every country, without the totals the UN has
+for the EU and ASEAN.}
 
-\item{partner}{The country traded with, or several. \code{"0"} (the default) or
-\code{"world"} is the total over all partners. \code{"all"} gives every partner, along
-with a row for the world, so do not add them up.}
+\item{partner}{The country traded with, or several. \code{"0"} (the default) or \code{"world"} is
+the total over all partners. \code{"all"} gives every partner and also a row for the
+world, so do not add them up.}
 
-\item{commodity}{Product codes as text: \code{"TOTAL"} (the default), a
-Harmonised System code of 2, 4 or 6 digits such as \code{"2709"} for crude oil,
-or \code{"AG2"}, \code{"AG4"} or \code{"AG6"} for every code with so many digits.
-\code{\link[=ct_commodities]{ct_commodities()}} searches the codes. SITC also has \code{"AG1"}, \code{"AG3"} and
-\code{"AG5"}, but many products stop short of five digits, so those rows do not
-add up to the total.}
+\item{commodity}{Product codes as text: \code{"TOTAL"} (the default), a Harmonised System
+code of 2, 4 or 6 digits such as \code{"2709"} for crude oil, or \code{"AG2"}, \code{"AG4"} or
+\code{"AG6"} for every code with so many digits. \code{\link[=ct_commodities]{ct_commodities()}} searches the codes.
+Codes of different lengths overlap, so do not add them up.}
 
 \item{flow}{\code{"X"} (exports), \code{"M"} (imports), \code{"RX"} (re-exports) or \code{"RM"}
-(re-imports). Re-exports are part of exports and re-imports part of imports.}
+(re-imports). Re-exports are part of exports, and re-imports part of imports.}
 
-\item{year}{Years from 1962. With monthly data also months, such as \code{202301}.
-\code{NULL} (the default) is the last year the country has reported.}
+\item{year}{Years from 1962. For monthly data also months, such as \code{202301}. \code{NULL} (the
+default) is the last year that all the countries have reported.}
 
-\item{frequency}{\code{"A"} (annual) or \code{"M"} (monthly). A year of monthly data is
-twelve requests without a key.}
+\item{frequency}{\code{"A"} (annual) or \code{"M"} (monthly). The months do not always add up to
+the year, because countries revise them separately. Without a key, a year of monthly
+data takes twelve requests.}
 
-\item{classification}{\code{"HS"} (Harmonised System, from 1988) or \code{"SS"} (SITC,
-from 1962), each in the edition the country used. A single edition is \code{"H0"}
-to \code{"H6"} or \code{"S1"} to \code{"S4"}, and \code{"B4"} or \code{"B5"} is Broad Economic
-Categories.}
+\item{classification}{\code{"HS"} (Harmonised System, from 1988), \code{"SITC"} (Standard
+International Trade Classification, from 1962) or \code{"BEC"} (Broad Economic Categories,
+Revision 4, from 1995). HS and SITC give each country's data in the edition it used.
+\code{"S1"} to \code{"S4"} is one revision of SITC, and \code{"B5"} is BEC Revision 5, but the UN has
+each for some years only.}
 
-\item{cache}{If \code{TRUE} (the default), keep the reply for 24 hours.}
+\item{cache}{If \code{TRUE} (the default), keep the reply and use it again for a day.
+\code{FALSE} asks the UN again, and never uses a saved copy.}
 }
 \value{
-A data frame with a row for each reporter, partner, flow, product and
-period:
+A data frame with a row for each reporter, partner, flow, product and period:
 \describe{
-\item{reporter, reporter_desc}{UN code and name of the reporting country}
-\item{partner, partner_desc}{UN code and name of the partner}
+\item{reporter, reporter_desc}{The UN's number and name for the reporting country}
+\item{partner, partner_desc}{The same for the partner. 0 is the world}
 \item{flow, flow_desc}{Trade flow}
 \item{commodity_code, commodity_desc}{Product}
 \item{year, period}{Year, and the year or month (\code{"202301"}) as text}
-\item{trade_value_usd}{Value in US dollars}
+\item{trade_value_usd}{Value in US dollars of the time}
 \item{net_weight_kg}{Net weight in kilograms, missing if not reported}
-\item{quantity, quantity_unit}{Quantity in the unit for the product, missing
-if not reported}
+\item{quantity, quantity_unit}{Quantity in the unit for the product, missing if not
+reported}
 \item{reporter_iso, partner_iso}{ISO 3-letter codes}
 }
-No rows means that no trade was reported. A warning names any reporter with
-none at all.
+The UN keeps no row where there was no trade. A warning names the countries, years and
+products that you asked for and that have no row.
 }
 \description{
-Imports and exports of goods from the UN Comtrade database, by reporting
-country, partner and product.
+Exports and imports of goods as each country reports them, by partner and product.
 }
 \details{
-Exports are valued free on board and imports with insurance and freight, so
-one country's exports to another rarely equal the other's reported imports.
+Every trade is reported twice: as an export by one country and as an import by the
+other. The two figures rarely agree. Most countries value exports at their own border
+and imports with the freight and insurance it took to bring them in. Exports go by the
+last known destination, and imports by where the goods were made.
 
-Without a key the UN sends at most 500 rows for one year at a time. Larger
-requests are split and joined, which is slower. A free key raises the limit:
-see \code{\link[=ct_set_key]{ct_set_key()}}.
+Without a key the UN sends at most 500 rows for one year at a time, and does not say
+when it has left some out. This function splits larger requests, and stops if the rows
+it gets do not match the UN's own count. A free key raises the limit: see \code{\link[=ct_set_key]{ct_set_key()}}.
 }
 \examples{
 \donttest{

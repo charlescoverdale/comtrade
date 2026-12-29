@@ -7,29 +7,31 @@
 ct_top_partners(reporter, flow = "X", year = NULL, n = 20L, cache = TRUE)
 }
 \arguments{
-\item{reporter}{ISO 3-letter code of the reporting country, such as \code{"GBR"}.}
+\item{reporter}{The country, as an ISO 3-letter code such as \code{"GBR"}.}
 
 \item{flow}{\code{"X"} (exports, the default) or \code{"M"} (imports).}
 
-\item{year}{One year. \code{NULL} (the default) is the last year reported.}
+\item{year}{One year from 1988. \code{NULL} (the default) is the last year reported.}
 
-\item{n}{Number of partners to return.}
+\item{n}{Number of rows to return. \code{Inf} returns all of them.}
 
-\item{cache}{If \code{TRUE} (the default), keep the reply for 24 hours.}
+\item{cache}{If \code{TRUE} (the default), keep the reply and use it again for a day.
+\code{FALSE} asks the UN again, and never uses a saved copy.}
 }
 \value{
-A data frame with columns \code{partner} (UN code), \code{partner_desc}, \code{value}
-(US dollars), \code{share_pct} and \code{rank}.
+A data frame with columns \code{partner} (the UN's number), \code{partner_desc}, \code{value}
+(US dollars), \code{share_pct} (per cent of all the country's exports or imports) and
+\code{rank}.
 }
 \description{
-A country's exports or imports by partner, largest first, with the share of
-its total trade.
+A country's exports or imports by partner, largest first, with the share of its total.
 }
 \details{
-Some trade has no partner named: \verb{Areas, nes} ("not elsewhere specified"),
-\code{Bunkers}, \verb{Free Zones} and \verb{Special Categories}. It can be large. It was 17\%
-of Australia's exports in 2023, when Australia did not say where some of its
-gas went.
+Some trade has no country named, because it was not known or not disclosed. It is
+under \verb{Areas, nes} ("not elsewhere specified"), \code{Bunkers}, \verb{Free Zones} and \verb{Special Categories}, and it can be large: 17 per cent of Australia's exports in 2023.
+
+For imports, the partner is the country where the goods were made. A country can be its
+own partner, when goods it exported come back.
 }
 \examples{
 \donttest{

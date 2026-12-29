@@ -4,9 +4,28 @@
 \name{comtrade-package}
 \alias{comtrade}
 \alias{comtrade-package}
-\title{comtrade: Access and Analyse UN Comtrade International Trade Data}
+\title{International trade data from UN Comtrade}
 \description{
-Download and analyse international trade data from the United Nations Comtrade database \url{https://comtrade.un.org/}. Retrieves trade in goods and services by country, partner and product, by year or month, and works out trade balances, revealed comparative advantage, concentration, growth and world shares. Converts between the Harmonised System ('HS'), the Standard International Trade Classification ('SITC') and Broad Economic Categories ('BEC') with the United Nations' own table. Works without registration, within the limits of the public service. A free Application Programming Interface ('API') key from \url{https://comtradedeveloper.un.org/} raises them.
+Downloads the trade in goods that countries report to the United Nations, and works
+out the usual measures from it:
+}
+\details{
+\itemize{
+\item \code{\link[=ct_trade]{ct_trade()}}: exports and imports by country, partner, product and year or month
+\item \code{\link[=ct_balance]{ct_balance()}}: exports less imports
+\item \code{\link[=ct_top_products]{ct_top_products()}} and \code{\link[=ct_top_partners]{ct_top_partners()}}: what a country trades, and with whom
+\item \code{\link[=ct_rca]{ct_rca()}}: what it exports more of than the rest of the world
+\item \code{\link[=ct_hhi]{ct_hhi()}}: how much it depends on a few partners or products
+\item \code{\link[=ct_commodities]{ct_commodities()}} and \code{\link[=ct_reporters]{ct_reporters()}}: the codes for products and countries
+}
+
+No account is needed. A free key makes large requests faster: see \code{\link[=ct_set_key]{ct_set_key()}}.
+Replies are saved for a day, and \code{\link[=ct_cache_clear]{ct_cache_clear()}} deletes them. If the UN cannot be
+reached, an older saved copy is used, with a warning that gives its date.
+
+The data are the UN's copyright. Its
+\href{https://uncomtrade.org/docs/policy-on-comtrade-data-use/}{terms} limit passing them
+on. This package is not made or endorsed by the United Nations.
 }
 \seealso{
 Useful links:
@@ -26,6 +45,4 @@ Authors:
 }
 
 }
-\concept{comtrade}
-\concept{trade}
 \keyword{internal}

@@ -4,16 +4,15 @@ Version: 0.1.2.9000
 Authors@R:
     person("Charles", "Coverdale", , "charlesfcoverdale@gmail.com", role = c("aut", "cre"),
       comment = c(ORCID = "0009-0005-0405-6153"))
-Description: Download and analyse international trade data from the United
-    Nations Comtrade database <https://comtrade.un.org/>. Retrieves trade in
-    goods and services by country, partner and product, by year or month, and
-    works out trade balances, revealed comparative advantage, concentration,
-    growth and world shares. Converts between the Harmonised System ('HS'), the
-    Standard International Trade Classification ('SITC') and Broad Economic
-    Categories ('BEC') with the United Nations' own table. Works without
-    registration, within the limits of the public service. A free Application
-    Programming Interface ('API') key from <https://comtradedeveloper.un.org/>
-    raises them.
+Description: Download the international trade in goods that countries report to
+    the United Nations Comtrade database <https://comtrade.un.org/>, by partner,
+    product and year or month. Works out trade balances, the largest products and
+    partners, revealed comparative advantage (Balassa, 1965,
+    <doi:10.1111/j.1467-9957.1965.tb00050.x>) and concentration. Splits large
+    requests and checks that every row has arrived, because the public service
+    cuts long replies without saying so. Works without registration. A free
+    Application Programming Interface ('API') key from
+    <https://comtradedeveloper.un.org/> makes large requests faster.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Language: en-GB
@@ -26,10 +25,12 @@ Imports:
     cli (>= 3.6.0),
     httr2 (>= 1.2.2),
     jsonlite,
+    rlang (>= 1.1.0),
     stats,
     tools,
     utils
 Suggests:
-    testthat (>= 3.0.0)
+    testthat (>= 3.2.0),
+    withr
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.0
