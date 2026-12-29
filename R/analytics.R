@@ -184,9 +184,10 @@ ct_rca <- function(reporter, year = NULL, level = 2L, cache = TRUE) {
 #' product: the sum of the squared percentage shares. It runs from near 0 (spread evenly
 #' over many) to 10,000 (all with one).
 #'
-#' `concentration` uses the cut-offs of 1,500 and 2,500 from the US merger guidelines of
-#' 2010. Those were made for companies in a market, and the guidelines of 2023 use 1,000
-#' and 1,800, so take the label as a rough guide.
+#' `concentration` uses the cut-offs of the US merger guidelines of 2023: `"moderate"` from
+#' 1,000 to 1,800, `"low"` below that and `"high"` above. They were made for companies in a
+#' market, so take the label as a rough guide. Version 0.1.2 used the cut-offs of the 2010
+#' guidelines, 1,500 and 2,500. The index itself is not affected.
 #'
 #' Trade with no partner or product named counts as if it were one more partner or
 #' product, which can raise the index. `unspecified_pct` says how much there is. It leaves
@@ -200,6 +201,10 @@ ct_rca <- function(reporter, year = NULL, level = 2L, cache = TRUE) {
 #' @return A data frame with a row for each year and columns `year`, `hhi`, `concentration`
 #'   (`"low"`, `"moderate"` or `"high"`), `n_items` (number of partners or products),
 #'   `top_item`, `top_share_pct` and `unspecified_pct`.
+#' @references
+#' US Department of Justice and Federal Trade Commission (2023). *Merger Guidelines*, section
+#'   2.1. The cut-offs are on the department's page on the
+#'   [Herfindahl-Hirschman index](https://www.justice.gov/atr/herfindahl-hirschman-index).
 #' @export
 #' @examples
 #' \donttest{
@@ -228,7 +233,7 @@ ct_hhi <- function(reporter, flow = "X", year = NULL, by = "partner",
   hhi <- round(one(function(d) 1e4 * sum((d$trade_value_usd / sum(d$trade_value_usd))^2), 0))
   data.frame(
     year = years, hhi = hhi,
-    concentration = as.character(cut(hhi, c(-Inf, 1500, 2500, Inf), c("low", "moderate", "high"), right = FALSE)),
+    concentration = c("low", "moderate", "high")[1L + (hhi >= 1000) + (hhi > 1800)],
     n_items = one(nrow, 0L), top_item = one(function(d) d$item[1L], ""),
     top_share_pct = one(function(d) round(100 * d$trade_value_usd[1L] / sum(d$trade_value_usd), 2), 0),
     unspecified_pct = one(function(d) round(100 * sum(d$trade_value_usd[d$unnamed]) / sum(d$trade_value_usd), 2), 0)

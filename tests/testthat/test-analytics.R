@@ -35,7 +35,22 @@ test_that("the concentration index is right", {
   x <- quiet(ct_hhi("AUS", year = 2023))
   expect_equal(x, data.frame(year = 2023L, hhi = 1554, concentration = "moderate", n_items = 211L, top_item = "China",
                              top_share_pct = 32.56, unspecified_pct = 17.86))
-  expect_equal(ct_hhi("AUS", year = 2023, by = "product")$hhi, 2095)
+  x <- ct_hhi("AUS", year = 2023, by = "product")
+  expect_equal(c(x$hhi, x$concentration), c("2095", "high"))
+  # Shares in per cent, with the sum of their squares worked out by hand. The US guidelines
+  # of 2023 call 1,000 to 1,800 moderate
+  label <- function(share) {
+    db <- un_db[un_db$reporterCode == 36 & un_db$cmdCode == "TOTAL" & un_db$flowCode == "X", ]
+    db <- rbind(db[db$partnerCode == 0, ], utils::head(db[db$partnerCode != 0, ], length(share)))
+    db$primaryValue <- c(100, share)
+    fake_un(db)
+    x <- quiet(ct_hhi("AUS", year = 2023))
+    paste(x$hhi, x$concentration)
+  }
+  expect_equal(label(c(20, 20, 10, rep(1, 50))), "950 low")
+  expect_equal(label(rep(10, 10)), "1000 moderate")
+  expect_equal(label(c(40, 12, rep(2, 4), rep(1, 40))), "1800 moderate")
+  expect_equal(label(c(40, 12, rep(2, 5), rep(1, 38))), "1802 high")
 })
 
 test_that("nothing reported gives a warning and the same columns", {

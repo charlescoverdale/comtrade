@@ -57,6 +57,8 @@ These faults are in version 0.1.2:
 * Shares in `ct_top_products()` and `ct_top_partners()` are of the total that the country
   reported. `ct_hhi()` uses exact shares, not rounded ones. Its new column
   `unspecified_pct` says how much trade had no partner or product named.
+* The labels of `ct_hhi()` follow the US merger guidelines of 2023: 1,000 to 1,800 is
+  moderate. They were 1,500 to 2,500. Only the label changes, not the index.
 * `ct_reporters()` had no name for most countries, and `ct_commodities("petroleum")`
   found nothing. Both now use the UN's own lists, which come with the package.
 

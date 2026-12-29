@@ -39,9 +39,10 @@ product: the sum of the squared percentage shares. It runs from near 0 (spread e
 over many) to 10,000 (all with one).
 }
 \details{
-\code{concentration} uses the cut-offs of 1,500 and 2,500 from the US merger guidelines of
-2010. Those were made for companies in a market, and the guidelines of 2023 use 1,000
-and 1,800, so take the label as a rough guide.
+\code{concentration} uses the cut-offs of the US merger guidelines of 2023: \code{"moderate"} from
+1,000 to 1,800, \code{"low"} below that and \code{"high"} above. They were made for companies in a
+market, so take the label as a rough guide. Version 0.1.2 used the cut-offs of the 2010
+guidelines, 1,500 and 2,500. The index itself is not affected.
 
 Trade with no partner or product named counts as if it were one more partner or
 product, which can raise the index. \code{unspecified_pct} says how much there is. It leaves
@@ -55,4 +56,9 @@ try({
 })
 options(op)
 }
+}
+\references{
+US Department of Justice and Federal Trade Commission (2023). \emph{Merger Guidelines}, section
+2.1. The cut-offs are on the department's page on the
+\href{https://www.justice.gov/atr/herfindahl-hirschman-index}{Herfindahl-Hirschman index}.
 }

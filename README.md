@@ -18,7 +18,7 @@ Neither has to be wrong. Every shipment is counted twice, once by the country it
 
 - **Countries have the UN's own numbers.** The United States is 842, not the 840 of the ISO standard. If you ask for 840 you get nothing, and no error
 - **Products have codes, at several levels.** Crude oil is 2709. It is also part of 27, mineral fuels, and of the total. Add up the wrong rows and you count it three times
-- **Totals come mixed with their parts,** such as trade by sea and by air, unless you ask for the totals alone
+- **The world is a partner but not a reporter.** Ask for the world's exports and you get nothing. You have to add up every country's
 - **Long replies are cut off.** Without a key you get the first 500 rows, and nothing says that there were more
 
 `comtrade` takes care of this. You get each trade once, and all of it, or an error that says why not.
@@ -30,7 +30,7 @@ You can ask the UN yourself. For everything that Australia exported in 2023, by 
 ```r
 # Without comtrade
 url <- paste0("https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=36&partnerCode=0",
-              "&cmdCode=AG4&flowCode=X&period=2023&partner2Code=0&customsCode=C00&motCode=0")
+              "&cmdCode=AG4&flowCode=X&period=2023")
 nrow(jsonlite::fromJSON(url)$data)
 #> [1] 500
 ```
@@ -130,7 +130,7 @@ hhi
 #>  2003  714           low     216    Japan         18.24            1.14
 #>  2008  958           low     218    Japan         22.87            1.31
 #>  2013 1608      moderate     211    China         34.63           12.86
-#>  2018 1413           low     213    China         29.13           19.35
+#>  2018 1413      moderate     213    China         29.13           19.35
 #>  2023 1554      moderate     211    China         32.56           17.86
 ```
 
