@@ -81,9 +81,6 @@ op <- options(comtrade.cache_dir = tempdir())
 try({
   ct_hhi("AUS", year = 2023)
 })
-#> Waiting 3s for throttling delay ■■■■■■■■■■                      
-#> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■■■■■■■           
-#> Waiting 3s for throttling delay ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
 #>   year  hhi concentration n_items top_item top_share_pct unspecified_pct
 #> 1 2023 1554      moderate     211    China         32.56           17.86
 options(op)
