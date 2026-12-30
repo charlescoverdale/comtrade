@@ -22,6 +22,17 @@ test_that("the revealed comparative advantage is right", {
   expect_equal(x$rca[match(c("26", "51", "02", "87"), x$commodity_code)], c(19.9851, 10.9828, 4.5698, 0.0523))
   expect_equal(c(sum(x$reporter_share), sum(x$world_share)), c(1, 1))
   expect_identical(x$has_advantage, x$reporter_share > x$world_share)
+  # An index just above 1 is an advantage, though it prints as 1
+  db <- un_db[un_db$cmdCode == "TOTAL" | nchar(un_db$cmdCode) == 2, ]
+  own <- db$reporterCode == 36 & db$partnerCode == 0 & db$flowCode == "X" & db$period == "2023"
+  world <- db$reporterCode == -2
+  value <- function(rows, code) db$primaryValue[rows & db$cmdCode == code]
+  db$primaryValue[own & db$cmdCode == "87"] <-
+    1.00002 * value(world, "87") / sum(db$primaryValue[world & db$cmdCode != "TOTAL"]) * value(own, "TOTAL")
+  fake_un(db)
+  y <- quiet(ct_rca("AUS", year = 2023))
+  y <- y[y$commodity_code == "87", ]
+  expect_equal(c(y$rca, y$has_advantage), c(1, 1))
   # A product that the country does not export has 0
   fake_un(un_db[!(un_db$reporterCode == 36 & un_db$cmdCode == "87"), ])
   x <- quiet(ct_rca("AUS", year = 2023))
