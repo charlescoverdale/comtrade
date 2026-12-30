@@ -21,6 +21,7 @@ test_that("the revealed comparative advantage is right", {
   expect_equal(x$commodity_code[1], "26")
   expect_equal(x$rca[match(c("26", "51", "02", "87"), x$commodity_code)], c(19.9851, 10.9828, 4.5698, 0.0523))
   expect_equal(c(sum(x$reporter_share), sum(x$world_share)), c(1, 1))
+  expect_identical(x$has_advantage, x$reporter_share > x$world_share)
   # A product that the country does not export has 0
   fake_un(un_db[!(un_db$reporterCode == 36 & un_db$cmdCode == "87"), ])
   x <- quiet(ct_rca("AUS", year = 2023))

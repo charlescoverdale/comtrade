@@ -1,5 +1,10 @@
 # comtrade (development version)
 
+## Comparative advantage
+
+* `ct_rca()` decides `has_advantage` before it rounds the index. An index between 1 and
+  1.00005 was `FALSE`.
+
 ## Cut to ten functions
 
 The package had 16 functions. It now does one thing: it gets the trade in goods that

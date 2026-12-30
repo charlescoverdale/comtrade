@@ -174,9 +174,11 @@ ct_rca <- function(reporter, year = NULL, level = 2L, cache = TRUE) {
     commodity_code = world$code, commodity_desc = world$desc,
     reporter_value = as.numeric(ifelse(is.na(i), 0, own$trade_value_usd[i])), world_value = world$value,
     reporter_share = as.numeric(share), world_share = world_share,
-    rca = as.numeric(round(ifelse(world_share > 0, share / world_share, NA), 4))
+    rca = as.numeric(ifelse(world_share > 0, share / world_share, NA))
   )
+  # Before rounding, so that an index just above 1 counts
   out$has_advantage <- out$rca > 1
+  out$rca <- round(out$rca, 4)
   out <- out[order(-out$rca, out$commodity_code), ]
   rownames(out) <- NULL
   out
