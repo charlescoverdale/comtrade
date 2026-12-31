@@ -113,6 +113,13 @@ ct_top_partners <- function(reporter, flow = "X", year = NULL, n = 20L,
 #' year from Russia was 2021 and from Bangladesh 2018. Bangladesh sells mostly clothes, so
 #' without it the index for clothes is a little too high for every other country.
 #'
+#' For the European Union (`"EUR"`) the two shares do not match, and a message says so. Its
+#' exports leave out trade between members. World exports include it, as they add up the
+#' members one by one. Without that trade in the total for 2023, the index of 39 of the 97
+#' chapters would move by more than a tenth, and that of meat would go from 0.92 to 1.07.
+#' The same holds for ASEAN (`"R4"`), where it matters less: one chapter would move by
+#' more than a tenth. Single countries, such as `"DEU"`, do not have this problem.
+#'
 #' At 4 and 6 digits, take care with codes that have changed. Countries move to a new
 #' edition of the Harmonised System in different years. World exports of a code that only
 #' one edition has are those of the countries that use that edition, which makes the index
@@ -153,6 +160,10 @@ ct_rca <- function(reporter, year = NULL, level = 2L, cache = TRUE) {
     year <- own$year[1L]
     if (year >= ct_this_year() - 2L) {
       cli::cli_inform("Not every country has reported for {year} yet. World exports, and so the index, will change.")
+    }
+    group <- c("97" = "the EU", "975" = "ASEAN")[as.character(own$reporter[1L])]
+    if (!is.na(group)) {
+      cli::cli_inform("The exports of {group} leave out trade between its members, and world exports include it, so the two shares do not match: see {.help ct_rca}.")
     }
     # The world is only ever a partner in Comtrade, so have the UN add up the reporters
     world <- ct_fetch("A", "HS", NULL, 0L, c(ct_level(level), "TOTAL"), "X", as.character(year),

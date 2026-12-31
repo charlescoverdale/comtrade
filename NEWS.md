@@ -4,6 +4,10 @@
 
 * `ct_rca()` decides `has_advantage` before it rounds the index. An index between 1 and
   1.00005 was `FALSE`.
+* `ct_rca()` gives a message for the European Union (`"EUR"`) and ASEAN (`"R4"`). Their
+  exports leave out trade between members and world exports include it, so the index is
+  only a rough guide, above all for the EU. The figures have not changed. The help page
+  says how much it matters.
 
 ## Cut to ten functions
 

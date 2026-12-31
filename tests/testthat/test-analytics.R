@@ -42,6 +42,20 @@ test_that("the revealed comparative advantage is right", {
   expect_error(quiet(ct_rca("AUS", year = 2023)), "not complete")
 })
 
+test_that("a message says that the index of a group of countries compares unlike totals", {
+  # Australia's rows under the EU's number, 97, and then ASEAN's, 975
+  db <- un_db
+  db$reporterCode[db$reporterCode == 36] <- 97
+  fake_un(db)
+  expect_message(x <- ct_rca("EUR", year = 2023), "exports of the EU leave out trade between its members")
+  db$reporterCode[db$reporterCode == 97] <- 975
+  fake_un(db)
+  expect_message(ct_rca("R4", year = 2023), "exports of ASEAN leave out trade between its members")
+  fake_un()
+  expect_no_message(y <- ct_rca("AUS", year = 2023), message = "between its members")
+  expect_equal(x, y)
+})
+
 test_that("the concentration index is right", {
   fake_un()
   x <- quiet(ct_hhi("AUS", year = 2023))
