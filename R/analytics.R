@@ -108,7 +108,7 @@ ct_top_partners <- function(reporter, flow = "X", year = NULL, n = 20L,
 #' Balassa (1965) looked at manufactured goods only. This function takes all goods.
 #'
 #' World exports are the sum over the countries that have reported for the year. The UN
-#' makes no estimate for the others. So for the last year or two the index changes as more
+#' makes no estimate for the others. So for the last two or three years the index changes as more
 #' countries report, and a message says so. Some have stopped: in December 2026 the last
 #' year from Russia was 2021 and from Bangladesh 2018. Bangladesh sells mostly clothes, so
 #' without it the index for clothes is a little too high for every other country.
@@ -158,7 +158,7 @@ ct_rca <- function(reporter, year = NULL, level = 2L, cache = TRUE) {
   own <- ct_ranked(reporter, "X", year, "product", level, cache)
   if (nrow(own)) {
     year <- own$year[1L]
-    if (year >= ct_this_year() - 2L) {
+    if (year >= ct_this_year() - 3L) {
       cli::cli_inform("Not every country has reported for {year} yet. World exports, and so the index, will change.")
     }
     group <- c("97" = "the EU", "975" = "ASEAN")[as.character(own$reporter[1L])]

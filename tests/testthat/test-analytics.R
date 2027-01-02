@@ -42,6 +42,15 @@ test_that("the revealed comparative advantage is right", {
   expect_error(quiet(ct_rca("AUS", year = 2023)), "not complete")
 })
 
+test_that("a message says that a year is not complete, for three years", {
+  # In January 2027, 18 of the countries that reported for 2023 were missing for 2024
+  fake_un()
+  local_mocked_bindings(ct_this_year = function() 2026L)
+  expect_message(ct_rca("AUS", year = 2023), "Not every country has reported for 2023")
+  local_mocked_bindings(ct_this_year = function() 2027L)
+  expect_no_message(ct_rca("AUS", year = 2023), message = "Not every country")
+})
+
 test_that("a message says that the index of a group of countries compares unlike totals", {
   # Australia's rows under the EU's number, 97, and then ASEAN's, 975
   db <- un_db
