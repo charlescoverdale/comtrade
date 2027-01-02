@@ -8,6 +8,10 @@
   decides `has_advantage` before it rounds the index. An index between 1
   and 1.00005 was `FALSE`.
 - [`ct_rca()`](https://charlescoverdale.github.io/comtrade/reference/ct_rca.md)
+  gives a message that world exports are not complete for the last three
+  years. In January 2027, 18 countries that reported for 2023 were still
+  missing for 2024.
+- [`ct_rca()`](https://charlescoverdale.github.io/comtrade/reference/ct_rca.md)
   gives a message for the European Union (`"EUR"`) and ASEAN (`"R4"`).
   Their exports leave out trade between members and world exports
   include it, so the index is only a rough guide, above all for the EU.
